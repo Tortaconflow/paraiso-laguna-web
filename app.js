@@ -1781,7 +1781,47 @@ function enhanceGalleryKeyboard() {
     });
 }
 
+// Medianoche en Oaxaca (UTC−06 en ambas fechas). También actualiza pestañas abiertas.
+const HOLIDAY_ENABLED = true;
+function initLagoonSeason(lang) {
+    const hero = document.querySelector('.hero-inner');
+    const primary = document.getElementById('hero-btn-primary');
+    if (!HOLIDAY_ENABLED || !hero || !primary) return;
+    const start = Date.parse('2026-12-17T00:00:00-06:00');
+    const end = Date.parse('2027-01-07T00:00:00-06:00');
+    const [welcome, action, message] = {
+        es: ['Feliz Navidad desde Manialtepec', 'Consultar disponibilidad', '¡Hola! ¿Qué fechas tienen disponibles para visitar la laguna estas fiestas?'],
+        en: ['Merry Christmas from Manialtepec', 'Check availability', 'Hello! Which dates are available for a lagoon visit this holiday season?'],
+        fr: ['Joyeux Noël de Manialtepec', 'Voir les disponibilités', 'Bonjour ! Quelles dates sont disponibles pour visiter la lagune pendant les fêtes ?']
+    }[lang];
+    const banner = document.createElement('a');
+    banner.className = 'lagoon-season';
+    banner.target = '_blank';
+    banner.rel = 'noopener noreferrer';
+    const url = new URL(primary.href);
+    url.searchParams.set('text', message);
+    banner.href = url.href;
+    const label = document.createElement('strong');
+    label.textContent = action;
+    banner.append(welcome, label);
+    let timer;
+    function refresh() {
+        clearTimeout(timer);
+        const now = Date.now();
+        const active = now >= start && now < end;
+        document.documentElement.classList.toggle('lagoon-holidays', active);
+        if (active && !banner.isConnected) hero.prepend(banner);
+        if (!active) banner.remove();
+        const delay = (active ? end : start) - now;
+        if (delay > 0 && delay <= 2147483647) timer = setTimeout(refresh, delay);
+    }
+    refresh();
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', refresh);
+}
+
 function initApp() {
+    initLagoonSeason(getCurrentLang());
     const lang = getCurrentLang();
 
     const revealElements = document.querySelectorAll('.reveal');

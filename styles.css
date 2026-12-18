@@ -4690,3 +4690,54 @@ body.ui-overlay-open .wa-widget-container { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
     #mobile-drawer, a.mobile-sticky-cta { transition: none !important; }
 }
+
+/* Navidad en Manialtepec · reflejos y hojas de mangle */
+.lagoon-holidays .hero-coords { display: none; }
+.lagoon-holidays #main-header {
+    border-bottom: 1px solid #e6bf76;
+    box-shadow: 0 3px 18px #42e7da30;
+}
+.lagoon-holidays #header-logo-link { position: relative; }
+.lagoon-holidays #header-logo-link::after {
+    content: '✦';
+    position: absolute;
+    top: -4px;
+    right: -9px;
+    color: #986110;
+    text-shadow: 0 0 6px #ffda81;
+}
+.lagoon-season {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    max-width: 100%;
+    position: relative;
+    margin-bottom: .8rem;
+    padding: .48rem 1rem .48rem 2.65rem;
+    border: 1px solid #e9c68180;
+    border-radius: 1.2rem .5rem 1.2rem .5rem;
+    background: radial-gradient(ellipse at 12% 105%, #12878980, transparent 45%), #062329e8;
+    color: #ffe1a2;
+    font-size: .84rem;
+    line-height: 1.45;
+    text-align: left;
+    text-decoration: none;
+}
+.lagoon-season::before, .lagoon-season::after {
+    content: '';
+    position: absolute;
+    left: .85rem;
+    top: 28%;
+    width: .54rem;
+    height: 1rem;
+    border-radius: 100% 0;
+    background: linear-gradient(#ffe2a2, #58e6cc);
+    transform: rotate(-55deg);
+    box-shadow: 0 0 10px #77fff877;
+}
+.lagoon-season::after { left: 1.42rem; top: 44%; transform: rotate(16deg); }
+.lagoon-season strong { color: #abfff3; text-decoration: underline; text-underline-offset: 3px; }
+.lagoon-season:is(:hover,:focus-visible) { border-color: #ffe4a0; box-shadow: 0 0 16px #40dcca55; }
+@media (prefers-reduced-motion: no-preference) {
+    .lagoon-season { transition: box-shadow .22s, border-color .22s; }
+}
