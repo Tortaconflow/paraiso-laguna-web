@@ -4706,45 +4706,90 @@ body.ui-overlay-open .wa-widget-container { visibility: hidden; }
     color: #986110;
     text-shadow: 0 0 6px #ffda81;
 }
-.lagoon-season {
-    display: flex;
-    flex-direction: column;
-    width: fit-content;
-    max-width: 100%;
-    position: relative;
-    margin-bottom: .8rem;
-    padding: .48rem 1rem .48rem 2.65rem;
-    border: 1px solid #e9c68180;
-    border-radius: 1.2rem .5rem 1.2rem .5rem;
-    background: radial-gradient(ellipse at 12% 105%, #12878980, transparent 45%), #062329e8;
-    color: #ffe1a2;
-    font-size: .84rem;
-    line-height: 1.45;
-    text-align: left;
-    text-decoration: none;
-}
-.lagoon-season::before, .lagoon-season::after {
-    content: '';
-    position: absolute;
-    left: .85rem;
-    top: 28%;
-    width: .54rem;
-    height: 1rem;
-    border-radius: 100% 0;
-    background: linear-gradient(#ffe2a2, #58e6cc);
-    transform: rotate(-55deg);
-    box-shadow: 0 0 10px #77fff877;
-}
-.lagoon-season::after { left: 1.42rem; top: 44%; transform: rotate(16deg); }
-.lagoon-season strong { color: #abfff3; text-decoration: underline; text-underline-offset: 3px; }
-.lagoon-season:is(:hover,:focus-visible) { border-color: #ffe4a0; box-shadow: 0 0 16px #40dcca55; }
-@media (prefers-reduced-motion: no-preference) {
-    .lagoon-season { transition: box-shadow .22s, border-color .22s; }
-}
-
 /* Opacity and pointer-events alone leave hidden dialog controls tabbable. */
 #tour-modal:not(.active), #lightbox-modal:not(.active) { visibility: hidden; }
 
 @media (max-width: 768px) {
     .trust-bar li { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
+}
+
+/* Posada en la laguna. The star is outside the reading column. */
+.lagoon-holidays .hero-scrim {
+    background: linear-gradient(90deg, #02181fd9, #04171e55 75%),
+        linear-gradient(0deg, #02171e 0%, transparent 55%, #02161970);
+}
+.lagoon-holidays .hero-inner { position: static; z-index: 2; }
+.posada-star {
+    position: absolute;
+    right: 12%;
+    top: 84px;
+    width: clamp(128px, 15vw, 210px);
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px #ffb34188);
+}
+.posada-star svg { display: block; width: 100%; }
+.lagoon-season {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: fit-content;
+    min-height: 48px;
+    gap: .22rem;
+    margin-bottom: 1rem;
+    color: #ffe6aa;
+    text-decoration: none;
+}
+.lagoon-season span { font: italic 600 clamp(1.15rem, 2vw, 1.7rem)/1.2 'Playfair Display', Georgia, serif; }
+.lagoon-season strong { font-size: .84rem; color: #92f8e6; text-decoration: underline; text-underline-offset: 4px; }
+.lagoon-season strong::after { content: ' →'; }
+.lagoon-season:is(:hover,:focus-visible) strong { color: white; }
+.lagoon-holidays #hero-main-title em { color: #ffda8b !important; -webkit-text-fill-color: #ffda8b; }
+.lagoon-holidays #hero-btn-primary {
+    background: linear-gradient(110deg,#afffe5,#56e7c6) !important;
+    color: #032d2d !important;
+    box-shadow: 0 6px 28px #20d5ac33;
+}
+.lagoon-holidays .hero-live-widget {
+    background: linear-gradient(140deg,#104043e8,#041b24f2);
+    border: 1px solid #80ebd569;
+}
+.lagoon-holidays .hero-live-widget-head { color: #ffe6ad; }
+.lagoon-holidays .hero-live-widget-list strong { overflow-wrap: anywhere; white-space: normal; }
+.lagoon-holidays #mobile-drawer .drawer-header { border-bottom: 1px solid #eac67a66; }
+.lagoon-holidays #mobile-drawer .drawer-header .logo::after { content: ' ✦'; color: #ffd989; }
+@media (max-width: 1000px) {
+    .posada-star { right: 2%; width: 115px; }
+}
+@media (max-width: 768px) {
+    .lagoon-holidays .hero { padding-top: 6rem !important; }
+    .posada-star { top: 56px; right: 2%; width: clamp(76px, 24vw, 115px); }
+    .lagoon-season { max-width: 73%; margin-bottom: 1.15rem; }
+    .lagoon-season span { font-size: clamp(1.15rem, 5.1vw, 1.45rem); text-wrap: balance; }
+    .lagoon-holidays .hero-live-widget-list li { min-width: 0; background: #ffffff0c; }
+    .lagoon-holidays .hero-live-widget-list li span { color: #c1ddde; }
+    .lagoon-holidays button.hero-live-widget-action { color: #9dfae9 !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .posada-star { transform-origin: top center; animation: posada-sway 6s ease-in-out 2 alternate; }
+    @keyframes posada-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+}
+.lagoon-holidays .hero::after {
+    content: '';
+    position: absolute;
+    top: 100px;
+    left: 0;
+    right: 0;
+    height: 28px;
+    z-index: 2;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='172' height='28' viewBox='0 0 172 28'%3E%3Cpath d='M0 0Q86 31 172 0' fill='none' stroke='%23eeba666b'/%3E%3Cg fill='%23ffda87'%3E%3Ccircle cx='13' cy='5' r='1.6'/%3E%3Ccircle cx='51' cy='14' r='2'/%3E%3Ccircle cx='121' cy='14' r='2'/%3E%3Ccircle cx='159' cy='5' r='1.6'/%3E%3C/g%3E%3Cpath fill='%23fff1b2' d='M86 11l1.5 5 4.5 1-4.5 1.5L86 24l-1.5-5.5L80 17l4.5-1z'/%3E%3C/svg%3E") repeat-x center top;
+    filter: drop-shadow(0 1px 3px #ffb345);
+}
+@media (max-width: 768px) {
+    .lagoon-holidays .hero::after { top: 67px; background-size: 139px auto; }
+    .lagoon-holidays .hero { padding-top: 6.25rem !important; }
+}
+@media (min-width: 769px) and (max-height: 740px) {
+    .posada-star { width: 120px; }
 }

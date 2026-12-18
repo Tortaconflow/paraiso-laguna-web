@@ -1794,6 +1794,33 @@ function enhanceGalleryKeyboard() {
     });
 }
 
+// Seven folded paper points and a fringe, drawn once with no external requests.
+function posadaStar() {
+    const ornament = document.createElement('span');
+    ornament.className = 'posada-star';
+    ornament.setAttribute('aria-hidden', 'true');
+    const points = Array.from({length: 7}, (_, i) => `
+        <g transform="rotate(${i * 360 / 7})">
+            <path fill="#ffdf8b" d="M0 0L-8 -16L0 -46Z"/>
+            <path fill="#d88435" d="M0 0L8 -16L0 -46Z"/>
+            <path stroke="#fff4c0" stroke-width="1.6" stroke-dasharray="2 3" d="M0 -14V-34"/>
+            <path stroke="#ffce70" fill="none" d="M-5 -24H5M-6 -21H6"/>
+        </g>`).join('');
+    ornament.innerHTML = `<svg viewBox="0 0 132 175" fill="none" focusable="false">
+        <path stroke="#efca83" d="M65 0V41M17 0V54M115 0V32"/>
+        <path fill="#ffe7ac" d="M17 47l2 7 6 2-6 2-2 8-2-8-6-2 6-2zM115 25l2 7 6 2-6 2-2 8-2-8-6-2 6-2zM112 115l2 7 6 2-6 2-2 8-2-8-6-2 6-2z"/>
+        <g transform="translate(65 87)">
+            <path stroke="#ffc768" stroke-width="2" d="M0 15V72M-5 13L-9 63M5 13L9 63"/>
+            <path stroke="#54dfca" stroke-width="3" d="M-3 16L-5 68M3 16L5 68"/>
+            ${points}
+            <circle r="16" fill="#126e70" stroke="#ffe3a4" stroke-width="2"/>
+            <circle r="12" stroke="#92f9dd" stroke-width="3" stroke-dasharray="2 3"/>
+            <path fill="#fff1af" d="M0 -10L3 -3 10 0 3 3 0 10 -3 3 -10 0 -3 -3Z"/>
+        </g>
+    </svg>`;
+    return ornament;
+}
+
 // Medianoche en Oaxaca (UTC−06 en ambas fechas). También actualiza pestañas abiertas.
 const HOLIDAY_ENABLED = true;
 function initLagoonSeason(lang) {
@@ -1816,15 +1843,18 @@ function initLagoonSeason(lang) {
     banner.href = url.href;
     const label = document.createElement('strong');
     label.textContent = action;
-    banner.append(welcome, label);
+    const ornament = posadaStar();
+    const greeting = document.createElement('span');
+    greeting.textContent = welcome;
+    banner.append(greeting, label);
     let timer;
     function refresh() {
         clearTimeout(timer);
         const now = Date.now();
         const active = now >= start && now < end;
         document.documentElement.classList.toggle('lagoon-holidays', active);
-        if (active && !banner.isConnected) hero.prepend(banner);
-        if (!active) banner.remove();
+        if (active && !banner.isConnected) hero.prepend(ornament, banner);
+        if (!active) { banner.remove(); ornament.remove(); }
         const delay = (active ? end : start) - now;
         if (delay > 0 && delay <= 2147483647) timer = setTimeout(refresh, delay);
     }
