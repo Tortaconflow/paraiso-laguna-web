@@ -1340,7 +1340,7 @@ function openWhatsAppIntent(tourLabel, source) {
     }
 
     window.open('https://api.whatsapp.com/send?phone=' + WHATSAPP_NUMBER +
-        '&text=' + encodeURIComponent(build(clean)), '_blank', 'noopener');
+        '&text=' + encodeURIComponent(withOrigin(build(clean), 'selección de tour')), '_blank', 'noopener');
 }
 
 /* Quita solo los emoji decorativos, conservando acentos y mayusculas. */
@@ -1395,7 +1395,14 @@ function selectTourAndScroll(tourName) {
     }
 
     announceSelection(matchedLabel);
-    scrollToSection('contacto');
+    const booking = document.getElementById('booking-form-box');
+    if (!booking) return scrollToSection('contacto');
+    booking.tabIndex = -1;
+    booking.focus({preventScroll: true});
+    booking.scrollIntoView({
+        block: 'start',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
 }
 
 /* Confirmacion visible de que la eleccion se traslado al formulario. */
@@ -1628,17 +1635,64 @@ function enhanceAccessibility() {
             burger.setAttribute('aria-expanded', open ? 'true' : 'false');
             burger.setAttribute('aria-label', open ? t.closeMenu : t.openMenu);
         };
-        burger.addEventListener('click', () => setTimeout(sync, 0));
-        drawer.querySelectorAll('a, .drawer-close-btn').forEach(el => el.addEventListener('click', () => setTimeout(sync, 0)));
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && drawer.classList.contains('active')) {
-                closeMobileMenu();
-                sync();
-                burger.focus();
+        drawer.setAttribute('role', 'dialog');
+        drawer.setAttribute('aria-modal', 'true');
+        drawer.setAttribute('aria-label', drawer.querySelector('nav > span')?.textContent.trim() || t.openMenu);
+        const close = drawer.querySelector('.drawer-close-btn');
+        document.addEventListener('focusin', event => {
+            if (drawer.classList.contains('active') && !drawer.contains(event.target)) {
+                close?.focus({preventScroll:true});
             }
+        });
+        close?.setAttribute('aria-label', t.closeMenu);
+        const languages = drawer.querySelector('.drawer-lang-switcher > span');
+        if (languages) languages.textContent = {es:'Idioma', en:'Language', fr:'Langue'}[lang];
+
+        new MutationObserver(() => {
+            sync();
+            if (drawer.classList.contains('active')) {
+                drawer.scrollTop = 0;
+                close?.focus({preventScroll:true});
+            } else if (burger.offsetWidth) {
+                burger.focus({preventScroll:true});
+            }
+        }).observe(drawer, {attributes:true, attributeFilter:['class']});
+        document.addEventListener('keydown', e => {
+            if (!drawer.classList.contains('active')) return;
+            if (e.key === 'Escape') closeMobileMenu();
+            else trapDialogFocus(drawer, e);
+        });
+        document.addEventListener('click', e => {
+            if (drawer.classList.contains('active') && !drawer.contains(e.target) &&
+                !burger.contains(e.target)) closeMobileMenu();
+        });
+        window.addEventListener('resize', () => {
+            if (!burger.offsetWidth && drawer.classList.contains('active')) closeMobileMenu();
         });
         sync();
     }
+
+    // Avoid covering the lunar panel or repeating the booking action.
+    const sticky = document.querySelector('.mobile-sticky-cta');
+    const inlineActions = document.querySelectorAll('#hero-btn-primary, #booking-form-box');
+    if (sticky && inlineActions.length && 'IntersectionObserver' in window) {
+        const visible = new Set();
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) visible.add(entry.target);
+                else visible.delete(entry.target);
+            }
+            sticky.classList.toggle('inline-reservation-visible', visible.size > 0);
+        }, {rootMargin:'-70px 0px 0px'});
+        inlineActions.forEach(el => observer.observe(el));
+    }
+
+    const overlays = document.querySelectorAll('#mobile-drawer, #tour-modal, #lightbox-modal');
+    const syncOverlays = new MutationObserver(() => {
+        document.body.classList.toggle('ui-overlay-open',
+            Array.from(overlays).some(el => el.classList.contains('active')));
+    });
+    overlays.forEach(el => syncOverlays.observe(el, {attributes:true, attributeFilter:['class']}));
 
     /* --- 4. Modal de tour: dialogo real (no cerraba con Escape) --- */
     const modal = document.getElementById('tour-modal');
@@ -1669,6 +1723,14 @@ function enhanceAccessibility() {
         lightbox.setAttribute('role', 'dialog');
         lightbox.setAttribute('aria-modal', 'true');
         lightbox.setAttribute('aria-label', t.gallery);
+        const [prev, next] = {
+            es: ['Foto anterior', 'Foto siguiente'],
+            en: ['Previous photo', 'Next photo'],
+            fr: ['Photo précédente', 'Photo suivante']
+        }[lang];
+        lightbox.querySelector('.lightbox-close')?.setAttribute('aria-label', t.closeDialog);
+        lightbox.querySelector('.lightbox-prev')?.setAttribute('aria-label', prev);
+        lightbox.querySelector('.lightbox-next')?.setAttribute('aria-label', next);
         document.addEventListener('keydown', (e) => {
             if (lightbox.classList.contains('active')) trapDialogFocus(lightbox, e);
         });
@@ -1739,7 +1801,190 @@ function enhanceGalleryKeyboard() {
     });
 }
 
+// Seven folded paper points and a fringe, drawn once with no external requests.
+function posadaStar() {
+    const ornament = document.createElement('span');
+    ornament.className = 'posada-star';
+    ornament.setAttribute('aria-hidden', 'true');
+    const points = Array.from({length: 7}, (_, i) => `
+        <g transform="rotate(${i * 360 / 7})">
+            <path fill="#ffdf8b" d="M0 0L-8 -16L0 -46Z"/>
+            <path fill="#d88435" d="M0 0L8 -16L0 -46Z"/>
+            <path stroke="#fff4c0" stroke-width="1.6" stroke-dasharray="2 3" d="M0 -14V-34"/>
+            <path stroke="#ffce70" fill="none" d="M-5 -24H5M-6 -21H6"/>
+        </g>`).join('');
+    ornament.innerHTML = `<svg viewBox="0 0 132 175" fill="none" focusable="false">
+        <path stroke="#efca83" d="M65 0V41M17 0V54M115 0V32"/>
+        <path fill="#ffe7ac" d="M17 47l2 7 6 2-6 2-2 8-2-8-6-2 6-2zM115 25l2 7 6 2-6 2-2 8-2-8-6-2 6-2zM112 115l2 7 6 2-6 2-2 8-2-8-6-2 6-2z"/>
+        <g transform="translate(65 87)">
+            <path stroke="#ffc768" stroke-width="2" d="M0 15V72M-5 13L-9 63M5 13L9 63"/>
+            <path stroke="#54dfca" stroke-width="3" d="M-3 16L-5 68M3 16L5 68"/>
+            ${points}
+            <circle r="16" fill="#126e70" stroke="#ffe3a4" stroke-width="2"/>
+            <circle r="12" stroke="#92f9dd" stroke-width="3" stroke-dasharray="2 3"/>
+            <path fill="#fff1af" d="M0 -10L3 -3 10 0 3 3 0 10 -3 3 -10 0 -3 -3Z"/>
+        </g>
+    </svg>`;
+    return ornament;
+}
+
+// Reflections are drawn once per size, independently of the lunar forecast.
+function lagoonReflections(section) {
+    const layer = document.createElement('canvas');
+    layer.className = 'posada-water';
+    layer.setAttribute('aria-hidden', 'true');
+    const paint = () => {
+        const ctx = layer.getContext('2d');
+        if (!ctx) return;
+        const w = section.clientWidth, h = section.clientHeight;
+        if (!w || !h) return;
+        layer.width = w;
+        layer.height = h;
+        let seed = 127;
+        const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+        const mobile = w <= 768;
+        for (let i = 0; i < Math.min(w * .7, 620); i++) {
+            const x = random() * w;
+            const wave = .42 + .055 * Math.sin(x / w * 8);
+            const y = h * (wave + (random() - .5) * random() * .45);
+            const size = .45 + random() ** 4 * 2.2;
+            ctx.globalAlpha = (x < w * (mobile ? .54 : .42) ? .17 : .85) * random();
+            ctx.fillStyle = i % 6 ? '#78fff8' : '#fff5bd';
+            ctx.shadowColor = '#00eeff';
+            ctx.shadowBlur = 5;
+            ctx.beginPath();
+            ctx.ellipse(x, y, size * 1.6, size * .64, -.14, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    };
+    const observer = new ResizeObserver(paint);
+    const ripple = event => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
+            event.target.closest('a,button,input,select,textarea') || !layer.animate) return;
+        const rect = section.getBoundingClientRect();
+        const ring = document.createElement('span');
+        ring.className = 'posada-ripple';
+        ring.style.left = event.clientX - rect.left + 'px';
+        ring.style.top = event.clientY - rect.top + 'px';
+        section.append(ring);
+        const pulse = ring.animate([{transform:'scale(.1)',opacity:.95},{transform:'scale(1)',opacity:0}],
+            {duration:1050,easing:'ease-out'});
+        pulse.onfinish = pulse.oncancel = () => ring.remove();
+    };
+    return active => {
+        if (active && !layer.isConnected) {
+            section.append(layer);
+            observer.observe(section);
+            section.addEventListener('pointerdown', ripple, {passive:true});
+        } else if (!active) {
+            observer.disconnect();
+            layer.remove();
+            section.removeEventListener('pointerdown', ripple);
+        }
+    };
+}
+
+// Medianoche en Oaxaca (UTC−06 en ambas fechas). También actualiza pestañas abiertas.
+const HOLIDAY_ENABLED = true;
+function initLagoonSeason(lang) {
+    const hero = document.querySelector('.hero-inner');
+    const primary = document.getElementById('hero-btn-primary');
+    if (!HOLIDAY_ENABLED || !hero || !primary) return;
+    const start = Date.parse('2026-12-17T00:00:00-06:00');
+    const end = Date.parse('2027-01-07T00:00:00-06:00');
+    const [welcome, action, message] = {
+        es: ['Feliz Navidad desde Manialtepec', 'Consultar disponibilidad', '¡Hola! ¿Qué fechas tienen disponibles para visitar la laguna estas fiestas?'],
+        en: ['Merry Christmas from Manialtepec', 'Check availability', 'Hello! Which dates are available for a lagoon visit this holiday season?'],
+        fr: ['Joyeux Noël de Manialtepec', 'Voir les disponibilités', 'Bonjour ! Quelles dates sont disponibles pour visiter la lagune pendant les fêtes ?']
+    }[lang];
+    const banner = document.createElement('a');
+    banner.className = 'lagoon-season';
+    banner.target = '_blank';
+    banner.rel = 'noopener noreferrer';
+    const url = new URL(primary.href);
+    url.searchParams.set('text', message);
+    banner.href = url.href;
+    const label = document.createElement('strong');
+    label.textContent = action;
+    const ornament = posadaStar();
+    const water = 'ResizeObserver' in window ? lagoonReflections(hero.closest('.hero')) : null;
+    const garland = document.createElement('span');
+    garland.className = 'posada-glass';
+    garland.setAttribute('aria-hidden', 'true');
+    garland.innerHTML = '<i></i><i></i><i></i><i></i>';
+    const greeting = document.createElement('span');
+    greeting.textContent = welcome;
+    banner.append(greeting, label);
+    let timer;
+    function refresh() {
+        clearTimeout(timer);
+        const now = Date.now();
+        const active = now >= start && now < end;
+        document.documentElement.classList.toggle('lagoon-holidays', active);
+        if (active && !banner.isConnected) hero.prepend(garland, ornament, banner);
+        if (!active) { banner.remove(); ornament.remove(); garland.remove(); }
+        water?.(active);
+        const delay = (active ? end : start) - now;
+        if (delay > 0 && delay <= 2147483647) timer = setTimeout(refresh, delay);
+    }
+    refresh();
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', refresh);
+}
+
+// Use only a known static page slug, never query strings, hashes or form data.
+function withOrigin(message, button) {
+    const lang = getCurrentLang().toUpperCase();
+    const path = location.pathname.replace(/^\/(en\/|fr\/)?/, '').replace(/(index)?\.html$|\/$/g, '');
+    const page = /^[a-z0-9/-]{1,80}$/.test(path) ? path.replace(/-/g, ' ') : 'Paraíso Laguna';
+    return message + '\n\n[' + lang + ' · ' + page + ' · ' + button + ']';
+}
+
+function initReservationLinks() {
+    const menu = document.querySelector('#mobile-drawer .submit-btn[href="#contacto"]');
+    const primary = document.getElementById('hero-btn-primary');
+    if (menu && primary) {
+        menu.href = primary.href;
+        menu.target = '_blank';
+        menu.rel = 'noopener noreferrer';
+        menu.textContent = primary.textContent.trim();
+    }
+    const labels = {
+        hero_cta:'portada', mobile_sticky_cta:'barra móvil', footer_whatsapp:'pie',
+        tour_hero_cta:'portada del tour', blog_moon_checker:'calendario lunar',
+        page_content_cta:'artículo', floating_bubble:'chat', direct_link:'enlace',
+        season:'Navidad', drawer:'menú'
+    };
+    function tag(link) {
+        const url = new URL(link.href);
+        if (!['wa.me','api.whatsapp.com'].includes(url.hostname)) return;
+        const message = url.searchParams.get('text');
+        if (!message || /\n\n\[(ES|EN|FR) · .*\]$/.test(message)) return;
+        const source = detectWhatsAppSource(link);
+        url.searchParams.set('text', withOrigin(message, labels[source] || source));
+        link.href = url.href;
+    }
+    document.querySelectorAll('a[href*="wa.me"], a[href*="api.whatsapp.com"]').forEach(tag);
+    // The lunar checker rebuilds its link when the travel date changes.
+    document.addEventListener('click', event => {
+        const link = event.target.closest('a[href]');
+        if (link) tag(link);
+    }, true);
+}
+
 function initApp() {
+    initLagoonSeason(getCurrentLang());
+    initReservationLinks();
+    // Keep the HTML anchor as a fallback without a second jump to Contact.
+    if (document.getElementById('booking-form-box')) {
+        document.querySelectorAll('a[href="#contacto"][onclick*="selectTourAndScroll"]').forEach(link => {
+            link.addEventListener('click', event => event.preventDefault());
+        });
+        document.getElementById('booking-experience')?.addEventListener('change', event => {
+            const field = event.currentTarget;
+            announceSelection(field.value ? field.selectedOptions[0].textContent.trim() : '');
+        });
+    }
     const lang = getCurrentLang();
 
     const revealElements = document.querySelectorAll('.reveal');
@@ -1888,7 +2133,7 @@ function initApp() {
 
             const whatsappNumber = '529541611334';
             const message = currentConfig.buildMessage(name, experience, guests, formattedDate, notes);
-            const encodedMessage = encodeURIComponent(message);
+            const encodedMessage = encodeURIComponent(withOrigin(message, 'cotizador'));
 
             if (typeof gtag === 'function') {
                 gtag('event', 'generate_lead', {
@@ -1924,7 +2169,7 @@ function initApp() {
 
             const whatsappNumber = '529541611334';
             const message = currentConfig.buildModalMessage(tour);
-            const encodedMessage = encodeURIComponent(message);
+            const encodedMessage = encodeURIComponent(withOrigin(message, 'ficha de tour'));
 
             if (typeof gtag === 'function') {
                 gtag('event', 'generate_lead', {
@@ -1966,6 +2211,8 @@ function initApp() {
  * Detecta la sección de origen para atribución granular en GA4.
  */
 function detectWhatsAppSource(el) {
+    if (el.matches('.lagoon-season')) return 'season';
+    if (el.closest('#mobile-drawer')) return 'drawer';
     if (el.id === 'hero-btn-primary' || el.closest('#inicio')) return 'hero_cta';
     if (el.classList.contains('mobile-sticky-cta')) return 'mobile_sticky_cta';
     if (el.classList.contains('wa-floating-bubble') || el.closest('#wa-chat-widget')) return 'floating_bubble';
