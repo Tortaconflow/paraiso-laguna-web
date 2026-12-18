@@ -1632,6 +1632,11 @@ function enhanceAccessibility() {
         drawer.setAttribute('aria-modal', 'true');
         drawer.setAttribute('aria-label', drawer.querySelector('nav > span')?.textContent.trim() || t.openMenu);
         const close = drawer.querySelector('.drawer-close-btn');
+        document.addEventListener('focusin', event => {
+            if (drawer.classList.contains('active') && !drawer.contains(event.target)) {
+                close?.focus({preventScroll:true});
+            }
+        });
         close?.setAttribute('aria-label', t.closeMenu);
         const languages = drawer.querySelector('.drawer-lang-switcher > span');
         if (languages) languages.textContent = {es:'Idioma', en:'Language', fr:'Langue'}[lang];
@@ -1711,6 +1716,14 @@ function enhanceAccessibility() {
         lightbox.setAttribute('role', 'dialog');
         lightbox.setAttribute('aria-modal', 'true');
         lightbox.setAttribute('aria-label', t.gallery);
+        const [prev, next] = {
+            es: ['Foto anterior', 'Foto siguiente'],
+            en: ['Previous photo', 'Next photo'],
+            fr: ['Photo précédente', 'Photo suivante']
+        }[lang];
+        lightbox.querySelector('.lightbox-close')?.setAttribute('aria-label', t.closeDialog);
+        lightbox.querySelector('.lightbox-prev')?.setAttribute('aria-label', prev);
+        lightbox.querySelector('.lightbox-next')?.setAttribute('aria-label', next);
         document.addEventListener('keydown', (e) => {
             if (lightbox.classList.contains('active')) trapDialogFocus(lightbox, e);
         });

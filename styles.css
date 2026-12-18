@@ -4741,3 +4741,6 @@ body.ui-overlay-open .wa-widget-container { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
     .lagoon-season { transition: box-shadow .22s, border-color .22s; }
 }
+
+/* Opacity and pointer-events alone leave hidden dialog controls tabbable. */
+#tour-modal:not(.active), #lightbox-modal:not(.active) { visibility: hidden; }
