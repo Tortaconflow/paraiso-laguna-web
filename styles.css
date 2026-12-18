@@ -4793,3 +4793,51 @@ body.ui-overlay-open .wa-widget-container { visibility: hidden; }
 @media (min-width: 769px) and (max-height: 740px) {
     .posada-star { width: 120px; }
 }
+
+/* Leave the form heading visible below the fixed navigation. */
+#booking-form-box { scroll-margin-top: calc(7rem + env(safe-area-inset-top, 0px)); }
+#booking-form-box:focus-visible { outline: 3px solid #087868; outline-offset: 3px; }
+.lagoon-holidays #grid-tours-wrapper .exp-card,
+.lagoon-holidays #booking-form-box {
+    border: 1px solid #c9dfd9 !important;
+    box-shadow: 0 12px 32px #073f4212 !important;
+}
+.lagoon-holidays #grid-tours-wrapper .exp-card .exp-link,
+.lagoon-holidays #btn-submit-booking-flow {
+    color: #fff !important;
+    background: linear-gradient(110deg,#06515a,#006459) !important;
+    border: 1px solid #085849;
+    min-height: 48px;
+    white-space: normal;
+    text-align: center;
+}
+.lagoon-holidays #grid-tours-wrapper .exp-card .exp-details-link {
+    color: #075b5d !important;
+    text-decoration: underline;
+    text-underline-offset: .24em;
+}
+.lagoon-holidays #grid-tours-wrapper .exp-card-actions :focus-visible,
+.lagoon-holidays #booking-form-box .form-control:focus {
+    outline: 3px solid #087868;
+    outline-offset: 2px;
+}
+.lagoon-holidays #booking-form-box h3::before {
+    content: '✦';
+    display: block;
+    margin-bottom: .45rem;
+    color: #975d0a;
+    background: linear-gradient(90deg, transparent, #dfbc7c 37%, transparent 37% 63%, #dfbc7c 63%, transparent) center / 10rem 1px no-repeat;
+}
+.lagoon-holidays #booking-selection-note.active {
+    background: #e3f6f0;
+    color: #07453f;
+    border-left: 3px solid #087868;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 768px) {
+    #booking-form-box { scroll-margin-top: calc(5rem + env(safe-area-inset-top, 0px)); }
+    .lagoon-holidays #booking-form-box { padding: 1.25rem !important; min-width: 0; }
+    .lagoon-holidays #booking-form-box .form-control { min-height: 48px; max-width: 100%; min-width: 0; }
+    .lagoon-holidays #btn-submit-booking-flow { padding-inline: .65rem; font-size: .94rem; }
+}
+#booking-experience { text-overflow: ellipsis; }

@@ -1395,7 +1395,14 @@ function selectTourAndScroll(tourName) {
     }
 
     announceSelection(matchedLabel);
-    scrollToSection('contacto');
+    const booking = document.getElementById('booking-form-box');
+    if (!booking) return scrollToSection('contacto');
+    booking.tabIndex = -1;
+    booking.focus({preventScroll: true});
+    booking.scrollIntoView({
+        block: 'start',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
 }
 
 /* Confirmacion visible de que la eleccion se traslado al formulario. */
@@ -1667,7 +1674,7 @@ function enhanceAccessibility() {
 
     // Avoid covering the lunar panel or repeating the booking action.
     const sticky = document.querySelector('.mobile-sticky-cta');
-    const inlineActions = document.querySelectorAll('#hero-btn-primary, #btn-submit-booking-flow');
+    const inlineActions = document.querySelectorAll('#hero-btn-primary, #booking-form-box');
     if (sticky && inlineActions.length && 'IntersectionObserver' in window) {
         const visible = new Set();
         const observer = new IntersectionObserver(entries => {
@@ -1906,6 +1913,16 @@ function initReservationLinks() {
 function initApp() {
     initLagoonSeason(getCurrentLang());
     initReservationLinks();
+    // Keep the HTML anchor as a fallback without a second jump to Contact.
+    if (document.getElementById('booking-form-box')) {
+        document.querySelectorAll('a[href="#contacto"][onclick*="selectTourAndScroll"]').forEach(link => {
+            link.addEventListener('click', event => event.preventDefault());
+        });
+        document.getElementById('booking-experience')?.addEventListener('change', event => {
+            const field = event.currentTarget;
+            announceSelection(field.value ? field.selectedOptions[0].textContent.trim() : '');
+        });
+    }
     const lang = getCurrentLang();
 
     const revealElements = document.querySelectorAll('.reveal');
