@@ -4744,3 +4744,7 @@ body.ui-overlay-open .wa-widget-container { visibility: hidden; }
 
 /* Opacity and pointer-events alone leave hidden dialog controls tabbable. */
 #tour-modal:not(.active), #lightbox-modal:not(.active) { visibility: hidden; }
+
+@media (max-width: 768px) {
+    .trust-bar li { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
+}
