@@ -1340,7 +1340,7 @@ function openWhatsAppIntent(tourLabel, source) {
     }
 
     window.open('https://api.whatsapp.com/send?phone=' + WHATSAPP_NUMBER +
-        '&text=' + encodeURIComponent(build(clean)), '_blank', 'noopener');
+        '&text=' + encodeURIComponent(withOrigin(build(clean), 'selección de tour')), '_blank', 'noopener');
 }
 
 /* Quita solo los emoji decorativos, conservando acentos y mayusculas. */
@@ -1820,8 +1820,49 @@ function initLagoonSeason(lang) {
     document.addEventListener('visibilitychange', refresh);
 }
 
+// Use only a known static page slug, never query strings, hashes or form data.
+function withOrigin(message, button) {
+    const lang = getCurrentLang().toUpperCase();
+    const path = location.pathname.replace(/^\/(en\/|fr\/)?/, '').replace(/(index)?\.html$|\/$/g, '');
+    const page = /^[a-z0-9/-]{1,80}$/.test(path) ? path.replace(/-/g, ' ') : 'Paraíso Laguna';
+    return message + '\n\n[' + lang + ' · ' + page + ' · ' + button + ']';
+}
+
+function initReservationLinks() {
+    const menu = document.querySelector('#mobile-drawer .submit-btn[href="#contacto"]');
+    const primary = document.getElementById('hero-btn-primary');
+    if (menu && primary) {
+        menu.href = primary.href;
+        menu.target = '_blank';
+        menu.rel = 'noopener noreferrer';
+        menu.textContent = primary.textContent.trim();
+    }
+    const labels = {
+        hero_cta:'portada', mobile_sticky_cta:'barra móvil', footer_whatsapp:'pie',
+        tour_hero_cta:'portada del tour', blog_moon_checker:'calendario lunar',
+        page_content_cta:'artículo', floating_bubble:'chat', direct_link:'enlace',
+        season:'Navidad', drawer:'menú'
+    };
+    function tag(link) {
+        const url = new URL(link.href);
+        if (!['wa.me','api.whatsapp.com'].includes(url.hostname)) return;
+        const message = url.searchParams.get('text');
+        if (!message || /\n\n\[(ES|EN|FR) · .*\]$/.test(message)) return;
+        const source = detectWhatsAppSource(link);
+        url.searchParams.set('text', withOrigin(message, labels[source] || source));
+        link.href = url.href;
+    }
+    document.querySelectorAll('a[href*="wa.me"], a[href*="api.whatsapp.com"]').forEach(tag);
+    // The lunar checker rebuilds its link when the travel date changes.
+    document.addEventListener('click', event => {
+        const link = event.target.closest('a[href]');
+        if (link) tag(link);
+    }, true);
+}
+
 function initApp() {
     initLagoonSeason(getCurrentLang());
+    initReservationLinks();
     const lang = getCurrentLang();
 
     const revealElements = document.querySelectorAll('.reveal');
@@ -1970,7 +2011,7 @@ function initApp() {
 
             const whatsappNumber = '529541611334';
             const message = currentConfig.buildMessage(name, experience, guests, formattedDate, notes);
-            const encodedMessage = encodeURIComponent(message);
+            const encodedMessage = encodeURIComponent(withOrigin(message, 'cotizador'));
 
             if (typeof gtag === 'function') {
                 gtag('event', 'generate_lead', {
@@ -2006,7 +2047,7 @@ function initApp() {
 
             const whatsappNumber = '529541611334';
             const message = currentConfig.buildModalMessage(tour);
-            const encodedMessage = encodeURIComponent(message);
+            const encodedMessage = encodeURIComponent(withOrigin(message, 'ficha de tour'));
 
             if (typeof gtag === 'function') {
                 gtag('event', 'generate_lead', {
@@ -2048,6 +2089,8 @@ function initApp() {
  * Detecta la sección de origen para atribución granular en GA4.
  */
 function detectWhatsAppSource(el) {
+    if (el.matches('.lagoon-season')) return 'season';
+    if (el.closest('#mobile-drawer')) return 'drawer';
     if (el.id === 'hero-btn-primary' || el.closest('#inicio')) return 'hero_cta';
     if (el.classList.contains('mobile-sticky-cta')) return 'mobile_sticky_cta';
     if (el.classList.contains('wa-floating-bubble') || el.closest('#wa-chat-widget')) return 'floating_bubble';
