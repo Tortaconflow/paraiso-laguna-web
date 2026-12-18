@@ -4635,3 +4635,58 @@ button.hero-live-widget-action {
     text-align: center;
     line-height: 1.5;
 }
+
+/* Posventa · navegación compacta, desplazable incluso en horizontal */
+#mobile-drawer {
+    visibility: hidden;
+    transition: transform .25s ease, visibility 0s .25s;
+    overscroll-behavior: contain;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+             calc(.75rem + env(safe-area-inset-bottom, 0px)) 0;
+}
+#mobile-drawer.active { visibility: visible; transition-delay: 0s; }
+#mobile-drawer > * { flex: none; padding: .65rem 1rem !important; }
+#mobile-drawer .drawer-close-btn { min-width: 44px; min-height: 44px; }
+#mobile-drawer .drawer-nav > span {
+    margin-bottom: .6rem !important;
+    color: #bbd3d8 !important;
+}
+#mobile-drawer ul { gap: .15rem !important; }
+#mobile-drawer li { animation: none; opacity: 1; transform: none; }
+#mobile-drawer li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: clamp(1.12rem, 5.8vw, 1.65rem) !important;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+#mobile-drawer nav > div { margin-top: .8rem !important; }
+#mobile-drawer .submit-btn, a.mobile-sticky-cta {
+    color: #04221c !important;
+    background: linear-gradient(115deg, #61ef9a, #39d5b6) !important;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+}
+#mobile-drawer .drawer-lang-switcher {
+    display: block;
+    border-radius: 0;
+    margin-top: .4rem !important;
+    background: transparent;
+}
+#mobile-drawer .drawer-lang-switcher > span { color: #bbd3d8 !important; }
+#mobile-drawer .drawer-lang-switcher > div { flex-wrap: wrap; }
+#mobile-drawer .drawer-lang-btn { min-height: 44px; padding-inline: .35rem; color: white; }
+#mobile-drawer .drawer-lang-btn.active { background: #116071 !important; }
+#mobile-drawer :focus-visible { outline: 3px solid #ffdc91; outline-offset: 2px; }
+body.ui-overlay-open .mobile-sticky-cta,
+a.mobile-sticky-cta.inline-reservation-visible,
+body.ui-overlay-open .wa-widget-container { visibility: hidden; }
+@media (max-width: 768px) {
+    html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+    #whatsapp-booking-form :is(input, select, textarea) { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #mobile-drawer, a.mobile-sticky-cta { transition: none !important; }
+}

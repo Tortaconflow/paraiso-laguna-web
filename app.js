@@ -1628,17 +1628,59 @@ function enhanceAccessibility() {
             burger.setAttribute('aria-expanded', open ? 'true' : 'false');
             burger.setAttribute('aria-label', open ? t.closeMenu : t.openMenu);
         };
-        burger.addEventListener('click', () => setTimeout(sync, 0));
-        drawer.querySelectorAll('a, .drawer-close-btn').forEach(el => el.addEventListener('click', () => setTimeout(sync, 0)));
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && drawer.classList.contains('active')) {
-                closeMobileMenu();
-                sync();
-                burger.focus();
+        drawer.setAttribute('role', 'dialog');
+        drawer.setAttribute('aria-modal', 'true');
+        drawer.setAttribute('aria-label', drawer.querySelector('nav > span')?.textContent.trim() || t.openMenu);
+        const close = drawer.querySelector('.drawer-close-btn');
+        close?.setAttribute('aria-label', t.closeMenu);
+        const languages = drawer.querySelector('.drawer-lang-switcher > span');
+        if (languages) languages.textContent = {es:'Idioma', en:'Language', fr:'Langue'}[lang];
+
+        new MutationObserver(() => {
+            sync();
+            if (drawer.classList.contains('active')) {
+                drawer.scrollTop = 0;
+                close?.focus({preventScroll:true});
+            } else if (burger.offsetWidth) {
+                burger.focus({preventScroll:true});
             }
+        }).observe(drawer, {attributes:true, attributeFilter:['class']});
+        document.addEventListener('keydown', e => {
+            if (!drawer.classList.contains('active')) return;
+            if (e.key === 'Escape') closeMobileMenu();
+            else trapDialogFocus(drawer, e);
+        });
+        document.addEventListener('click', e => {
+            if (drawer.classList.contains('active') && !drawer.contains(e.target) &&
+                !burger.contains(e.target)) closeMobileMenu();
+        });
+        window.addEventListener('resize', () => {
+            if (!burger.offsetWidth && drawer.classList.contains('active')) closeMobileMenu();
         });
         sync();
     }
+
+    // Avoid covering the lunar panel or repeating the booking action.
+    const sticky = document.querySelector('.mobile-sticky-cta');
+    const inlineActions = document.querySelectorAll('#hero-btn-primary, #btn-submit-booking-flow');
+    if (sticky && inlineActions.length && 'IntersectionObserver' in window) {
+        const visible = new Set();
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) visible.add(entry.target);
+                else visible.delete(entry.target);
+            }
+            sticky.classList.toggle('inline-reservation-visible', visible.size > 0);
+        }, {rootMargin:'-70px 0px 0px'});
+        inlineActions.forEach(el => observer.observe(el));
+    }
+
+    const overlays = document.querySelectorAll('#mobile-drawer, #tour-modal, #lightbox-modal');
+    const syncOverlays = new MutationObserver(() => {
+        document.body.classList.toggle('ui-overlay-open',
+            Array.from(overlays).some(el => el.classList.contains('active')));
+    });
+    overlays.forEach(el => syncOverlays.observe(el, {attributes:true, attributeFilter:['class']}));
 
     /* --- 4. Modal de tour: dialogo real (no cerraba con Escape) --- */
     const modal = document.getElementById('tour-modal');
