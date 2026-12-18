@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=2.8.5">
+    <link rel="stylesheet" href="/styles.css?v=2.9.0">
     <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 
     <!-- JSON-LD Schema: TouristTrip + FAQPage + BreadcrumbList -->
@@ -241,11 +241,34 @@
                     <div><strong>📍 Départ</strong><span>Puerto Escondido</span></div>
                     </div>
                     <p class="tour-hero-includes">Comprend : Croisière guidée, gilet de sauvetage, assurance voyageur, guide certifié et transport hôtel A/R.</p>
+                    <p class="conversion-nature-note">L’intensité de la lueur varie selon les conditions naturelles ; le calendrier lunaire est indicatif, sans garantie de visibilité.</p>
+                    <p class="conversion-tour-price"><strong>Tarif et disponibilités</strong> · Demandez un devis pour votre visite. Notre équipe confirme tarif, transport et disponibilités sur WhatsApp.</p>
                     <a href="https://wa.me/529541611334?text=Bonjour%20Para%C3%ADso%20Laguna%20%21%20%F0%9F%8C%85%20J%27aimerais%20r%C3%A9server%20le%20Coucher%20de%20Soleil%20%26%20Feu%20de%20Camp%20%C3%A0%20Manialtepec.%20Quelles%20sont%20vos%20disponibilit%C3%A9s%20%3F" target="_blank" rel="noopener noreferrer" class="btn-hero btn-hero-primary">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.324 5.328 0 11.832 0c3.152.001 6.116 1.229 8.349 3.463 2.233 2.235 3.46 5.201 3.46 8.354-.003 6.507-5.329 11.83-11.833 11.83-2.007-.001-3.98-.512-5.724-1.488L0 24zm6.09-3.722c1.677.995 3.325 1.52 5.679 1.522 5.378 0 9.756-4.374 9.759-9.754.002-2.607-1.012-5.059-2.857-6.905C16.828 3.292 14.382 2.28 11.782 2.28c-5.38 0-9.759 4.374-9.762 9.754-.001 2.254.587 4.453 1.705 6.382l-.991 3.614 3.708-.972z"/></svg>
-                        Réserver via WhatsApp
+                        Demander tarif et disponibilités
                     </a>
+                    <a class="conversion-tour-jump" href="#consulta-tour">Ajouter date et participants →</a>
                 </div>
+            </section>
+
+
+            <section class="conversion-tour-panel" id="consulta-tour" aria-labelledby="consulta-tour-title">
+                <div class="conversion-tour-copy">
+                    <h2 id="consulta-tour-title">Préparez votre visite</h2>
+                    <p>Si vous connaissez votre date ou le nombre de participants, ajoutez ces précisions. Vous pouvez aussi nous écrire sans remplir ces champs.</p>
+                    <p class="conversion-practical">Confirmez le point de rendez-vous, le transport et les prestations avec notre équipe.</p>
+                    <a class="conversion-reviews" href="/fr/#testimonios">Lire les avis des voyageurs →</a>
+                </div>
+                <form class="conversion-query-form" data-tour-query data-tour-title="Coucher de Soleil à Manialtepec : Mangroves, Feu de Camp &amp; Lueur" data-tour-key="coucher-soleil-lagune-manialtepec" data-moon-sensitive="true" hidden>
+                    <div class="conversion-query-fields">
+                        <div class="form-group"><label for="tour-query-date">Date souhaitée (facultatif)</label><input class="form-control" type="date" id="tour-query-date"></div>
+                        <div class="form-group"><label for="tour-query-guests">Participants (facultatif)</label><select class="form-control" id="tour-query-guests"><option value="">Je ne sais pas encore</option><option value="1">1 personne</option><option value="2">2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option><option value="5">5 personnes</option><option value="6">6 à 10 personnes</option><option value="11">Plus de 10 personnes</option></select></div>
+                    </div>
+                    <p class="conversion-moon-note">La phase lunaire est indicative ; elle ne garantit ni la lueur ni les disponibilités.</p><div class="moon-date-preview" data-query-moon aria-live="polite"></div>
+                    <button type="submit" class="btn btn-primary conversion-query-submit">Préparer ma demande WhatsApp →</button>
+                    <p class="conversion-query-hint">Vous décidez d’envoyer le message. Notre équipe confirme la réservation.</p>
+                </form>
+                <noscript><a href="https://wa.me/529541611334?text=Bonjour%20Para%C3%ADso%20Laguna%20%21%20Je%20souhaite%20me%20renseigner%20sur%20vos%20exp%C3%A9riences%2C%20tarifs%20et%20disponibilit%C3%A9s." target="_blank" rel="noopener noreferrer">Je préfère écrire directement</a></noscript>
             </section>
 
             <!-- Main Content (SEO Dense) -->
@@ -482,12 +505,12 @@
     </div>
 
     <!-- Scripts -->
-    <script src="/app.js?v=2.8.5"></script>
+    <script src="/app.js?v=2.9.0"></script>
 
     <!-- Persistent Mobile WhatsApp CTA -->
-    <a href="https://wa.me/529541611334?text=Bonjour%20Para%C3%ADso%20Laguna%20%21%20%F0%9F%8C%85%20J%27aimerais%20r%C3%A9server%20le%20Coucher%20de%20Soleil%20%26%20Feu%20de%20Camp%20%C3%A0%20Manialtepec.%20Quelles%20sont%20vos%20disponibilit%C3%A9s%20%3F" target="_blank" rel="noopener noreferrer" class="mobile-sticky-cta" aria-label="Réserver sur WhatsApp">
+    <a href="https://wa.me/529541611334?text=Bonjour%20Para%C3%ADso%20Laguna%20%21%20%F0%9F%8C%85%20J%27aimerais%20r%C3%A9server%20le%20Coucher%20de%20Soleil%20%26%20Feu%20de%20Camp%20%C3%A0%20Manialtepec.%20Quelles%20sont%20vos%20disponibilit%C3%A9s%20%3F" target="_blank" rel="noopener noreferrer" class="mobile-sticky-cta" aria-label="Échanger sur WhatsApp">
         <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.324 5.328 0 11.832 0c3.152.001 6.116 1.229 8.349 3.463 2.233 2.235 3.46 5.201 3.46 8.354-.003 6.507-5.329 11.83-11.833 11.83-2.007-.001-3.98-.512-5.724-1.488L0 24zm6.09-3.722c1.677.995 3.325 1.52 5.679 1.522 5.378 0 9.756-4.374 9.759-9.754.002-2.607-1.012-5.059-2.857-6.905C16.828 3.292 14.382 2.28 11.782 2.28c-5.38 0-9.759 4.374-9.762 9.754-.001 2.254.587 4.453 1.705 6.382l-.991 3.614 3.708-.972z"/></svg>
-        <span>Réserver sur WhatsApp</span>
+        <span>Échanger sur WhatsApp</span>
     </a>
 </body>
 </html>

@@ -147,38 +147,30 @@ const MOON_PHASES_I18N = {
     ]
 };
 
+// These categories describe the estimated lunar illumination, not water activity.
 const GLOW_POTENTIAL_I18N = {
-    es: { high: 'Alto', medium: 'Medio', low: 'Bajo — luna brillante' },
-    en: { high: 'High', medium: 'Moderate', low: 'Low — bright moon' },
-    fr: { high: 'Élevé', medium: 'Moyen', low: 'Faible — lune brillante' }
+    es: { high: 'Baja', medium: 'Moderada', low: 'Alta' },
+    en: { high: 'Low', medium: 'Moderate', low: 'High' },
+    fr: { high: 'Faible', medium: 'Modérée', low: 'Forte' }
 };
-
-/* ==========================================================================
-   PREDICTOR LUNAR POR FECHA DE VIAJE
-   app.js invocaba calculateMoonData() sin que la funcion existiera en ningun
-   archivo: al elegir una fecha se lanzaba "ReferenceError: calculateMoonData
-   is not defined" y la prevision nunca aparecia. Aqui queda implementada
-   reutilizando el mismo ciclo sinodico que ya usa el widget del hero, para
-   que ambos datos coincidan siempre.
-   ========================================================================== */
 const MOON_TIPS_I18N = {
     es: {
-        high: 'Noche oscura: es cuando mejor se ve el brillo del agua.',
-        medium: 'Se ve bien si salimos antes de que suba la luna. Lo confirmamos por WhatsApp.',
-        low: 'La luna estará muy brillante y opaca el destello. Te proponemos fechas cercanas mejores.',
-        other: 'Esta fecha funciona para esta experiencia. La luna solo condiciona la bioluminiscencia.'
+        high: 'Poca luz lunar estimada. El brillo real depende de condiciones naturales; confirma con el guía.',
+        medium: 'Luz lunar moderada estimada. Consulta las condiciones con el equipo.',
+        low: 'Luz lunar alta estimada; puede dificultar la observación. Consulta otras fechas si lo deseas.',
+        other: 'Proyección lunar orientativa; la fecha y el cupo de cada experiencia los confirma el equipo.'
     },
     en: {
-        high: 'Dark night: this is when the glow shows best.',
-        medium: 'Good if we head out before moonrise. We confirm the time over WhatsApp.',
-        low: 'A bright moon will wash out the glow. We can suggest better dates close by.',
-        other: 'This date works for this experience. The moon only affects bioluminescence.'
+        high: 'Low estimated moonlight. Actual glow depends on natural conditions; check with your guide.',
+        medium: 'Moderate estimated moonlight. Ask our team about conditions.',
+        low: 'High estimated moonlight may make the glow harder to see. Ask about other dates if you wish.',
+        other: 'Lunar estimate only; our team confirms dates and availability for each experience.'
     },
     fr: {
-        high: 'Nuit noire : c’est la meilleure condition pour voir la lueur.',
-        medium: 'Bien si nous partons avant le lever de la lune. Nous confirmons par WhatsApp.',
-        low: 'Une lune brillante atténue la lueur. Nous pouvons proposer de meilleures dates proches.',
-        other: 'Cette date convient à cette expérience. La lune ne concerne que la bioluminescence.'
+        high: 'Faible clarté lunaire estimée. La lueur réelle dépend des conditions naturelles ; renseignez-vous auprès du guide.',
+        medium: 'Clarté lunaire modérée estimée. Consultez notre équipe pour les conditions.',
+        low: 'Une forte clarté lunaire peut gêner l’observation. Demandez d’autres dates si vous le souhaitez.',
+        other: 'Estimation lunaire à titre indicatif ; notre équipe confirme les dates et les disponibilités.'
     }
 };
 
@@ -240,105 +232,130 @@ const MOON_SENSITIVE_TOURS = [
 
 const I18N_FORM = {
     es: {
-        alertMsg: "Por favor completa los campos principales (Experiencia, Personas y Fecha)",
-        locale: "es-MX",
-        soon: "pronto",
-        person: "persona",
-        people: "personas",
-        buildMessage: function(name, exp, guests, formattedDate, notes) {
-            let msg = "¡Hola, Paraíso Laguna! 🌴✨\n\n";
-            if (name) {
-                msg += "Mi nombre es *" + name + "* y me he enamorado de sus tours en la web. 😍\n\n";
-            } else {
-                msg += "Me he enamorado de sus tours en la web y me encantaría vivir la experiencia. 😍\n\n";
-            }
-            msg += "Quiero solicitar una *cotización y reservar* una fecha:\n";
-            msg += "🔹 *Aventura:* " + exp + "\n";
-            msg += "🔹 *Integrantes:* " + guests + " " + (guests == 1 ? "persona" : "personas") + "\n";
-            msg += "🔹 *Fecha deseada:* " + formattedDate + "\n";
-            if (notes) {
-                msg += "🔹 *Detalles adicionales:* \"" + notes + "\"\n";
-            }
-            msg += "\n¿Me podrían dar disponibilidad, confirmar precios y detalles para amarrar la reserva? ¡Muchas gracias! 🛶🐊🌌";
-            return msg;
-        },
-        buildModalMessage: function(tour) {
-            let msg = "¡Hola, Paraíso Laguna! 🌴✨\n\n";
-            msg += "Quiero solicitar información y *reservar* la siguiente aventura:\n";
-            msg += "🔹 *Aventura:* " + tour.title + "\n";
-            msg += "🔹 *Duración:* " + tour.duration + "\n";
-            msg += "🔹 *Horario:* " + tour.time + "\n\n";
-            msg += "¿Me podrían dar disponibilidad y el precio especial para nuestro grupo? ¡Muchas gracias! 🛶🐊🌌";
-            return msg;
-        }
+        locale: 'es-MX',
+        greeting: '¡Hola, Paraíso Laguna!',
+        name: 'Mi nombre es',
+        interested: 'Me interesa',
+        general: 'Me gustaría conocer sus experiencias.',
+        group: 'Personas:',
+        date: 'Fecha de interés:',
+        question: '¿Me comparten el precio, la disponibilidad y los detalles del transporte? ¡Gracias!',
+        moonTitle: 'Fase lunar estimada',
+        quote: 'Consultar precio y disponibilidad',
+        lunarNote: 'Es una estimación lunar: no garantiza el brillo ni el cupo.'
     },
     en: {
-        alertMsg: "Please complete the main fields (Experience, Guests, and Date)",
-        locale: "en-US",
-        soon: "soon",
-        person: "guest",
-        people: "guests",
-        buildMessage: function(name, exp, guests, formattedDate, notes) {
-            let msg = "Hello, Paraíso Laguna! 🌴✨\n\n";
-            if (name) {
-                msg += "My name is *" + name + "* and I would love to book one of your tours from your website. 😍\n\n";
-            } else {
-                msg += "I saw your tours on your website and would love to experience one. 😍\n\n";
-            }
-            msg += "I would like to request a *quote and reserve* a date:\n";
-            msg += "🔹 *Adventure:* " + exp + "\n";
-            msg += "🔹 *Guests:* " + guests + " " + (guests == 1 ? "guest" : "guests") + "\n";
-            msg += "🔹 *Desired Date:* " + formattedDate + "\n";
-            if (notes) {
-                msg += "🔹 *Additional details:* \"" + notes + "\"\n";
-            }
-            msg += "\nCould you please confirm availability and provide details for our group? Thank you so much! 🛶🐊🌌";
-            return msg;
-        },
-        buildModalMessage: function(tour) {
-            let msg = "Hello, Paraíso Laguna! 🌴✨\n\n";
-            msg += "I would like to request information and *book* the following adventure:\n";
-            msg += "🔹 *Adventure:* " + tour.title + "\n";
-            msg += "🔹 *Duration:* " + tour.duration + "\n";
-            msg += "🔹 *Schedule:* " + tour.time + "\n\n";
-            msg += "Could you please share availability and the best quote for our group? Thank you so much! 🛶🐊🌌";
-            return msg;
-        }
+        locale: 'en-US',
+        greeting: 'Hello, Paraíso Laguna!',
+        name: 'My name is',
+        interested: 'I’m interested in',
+        general: 'I’d like to learn about your experiences.',
+        group: 'Guests:',
+        date: 'Preferred date:',
+        question: 'Could you share the price, availability and transport details? Thank you!',
+        moonTitle: 'Estimated moon phase',
+        quote: 'Ask about price & availability',
+        lunarNote: 'Lunar estimate only: no guarantee of glow or availability.'
     },
     fr: {
-        alertMsg: "Veuillez remplir les champs principaux (Expérience, Personnes et Date)",
-        locale: "fr-FR",
-        soon: "bientôt",
-        person: "personne",
-        people: "personnes",
-        buildMessage: function(name, exp, guests, formattedDate, notes) {
-            let msg = "Bonjour Paraíso Laguna ! 🌴✨\n\n";
-            if (name) {
-                msg += "Je m'appelle *" + name + "* et j'aimerais réserver une expérience découverte sur votre site. 😍\n\n";
-            } else {
-                msg += "J'ai découvert vos excursions sur votre site et j'aimerais vivre l'expérience. 😍\n\n";
-            }
-            msg += "Je souhaite demander un *devis et réserver* une date :\n";
-            msg += "🔹 *Aventure :* " + exp + "\n";
-            msg += "🔹 *Nombre de personnes :* " + guests + " " + (guests == 1 ? "personne" : "personnes") + "\n";
-            msg += "🔹 *Date souhaitée :* " + formattedDate + "\n";
-            if (notes) {
-                msg += "🔹 *Détails supplémentaires :* \"" + notes + "\"\n";
-            }
-            msg += "\nPourriez-vous m'indiquer la disponibilité et le tarif pour notre groupe ? Merci beaucoup ! 🛶🐊🌌";
-            return msg;
-        },
-        buildModalMessage: function(tour) {
-            let msg = "Bonjour Paraíso Laguna ! 🌴✨\n\n";
-            msg += "Je souhaite me renseigner et *réserver* l'excursion suivante :\n";
-            msg += "🔹 *Aventure :* " + tour.title + "\n";
-            msg += "🔹 *Durée :* " + tour.duration + "\n";
-            msg += "🔹 *Horaire :* " + tour.time + "\n\n";
-            msg += "Pourriez-vous me confirmer la disponibilité et le tarif pour notre groupe ? Merci beaucoup ! 🛶🐊🌌";
-            return msg;
-        }
+        locale: 'fr-FR',
+        greeting: 'Bonjour Paraíso Laguna !',
+        name: 'Je m’appelle',
+        interested: 'Je souhaite me renseigner sur',
+        general: 'J’aimerais découvrir vos excursions.',
+        group: 'Participants :',
+        date: 'Date souhaitée :',
+        question: 'Pouvez-vous m’indiquer le tarif, les disponibilités et les détails du transport ? Merci !',
+        moonTitle: 'Phase lunaire estimée',
+        quote: 'Demander tarif et disponibilités',
+        lunarNote: 'Estimation lunaire uniquement : aucune garantie de lueur ni de disponibilité.'
     }
 };
+
+function oaxacaToday() {
+    // Use the destination date rather than the visitor's time zone.
+    const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    const get = type => parts.find(p => p.type === type).value;
+    return get('year') + '-' + get('month') + '-' + get('day');
+}
+
+function buildInquiryMessage(lang, details = {}) {
+    const t = I18N_FORM[lang] || I18N_FORM.es;
+    const lines = [t.greeting];
+    if (details.name) lines.push(t.name + ' ' + details.name + '.');
+    lines.push(details.tour ? t.interested + ' ' + details.tour + '.' : t.general);
+    if (details.guests) lines.push(t.group + ' ' + details.guests);
+    if (details.date) {
+        const dateObj = new Date(details.date + 'T12:00:00Z');
+        if (!Number.isNaN(dateObj.getTime())) {
+            lines.push(t.date + ' ' + new Intl.DateTimeFormat(t.locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(dateObj));
+        }
+    }
+    if (details.notes) lines.push(details.notes);
+    lines.push(t.question);
+    return lines.join('\n');
+}
+
+function selectedLabel(select) {
+    return select?.value ? normalizeTourNameDisplay(select.selectedOptions[0]?.textContent || '') : '';
+}
+
+// Track the intent, never the text, date, guest count, name or notes.
+function trackWhatsAppIntent(tour, source) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', 'whatsapp_click', {
+        event_category: 'Conversion',
+        tour_name: tour || 'general',
+        source_section: source,
+        page_path: window.location.pathname,
+        language: getCurrentLang()
+    });
+}
+
+function sendInquiry(lang, details, source, tourKey, origin) {
+    const message = withOrigin(buildInquiryMessage(lang, details), origin);
+    trackWhatsAppIntent(tourKey, source);
+    window.open('https://api.whatsapp.com/send?phone=' + WHATSAPP_NUMBER + '&text=' + encodeURIComponent(message), '_blank', 'noopener');
+}
+
+function renderLunarEstimate(box, date, lang, relevant) {
+    if (!date) {
+        box.className = 'moon-date-preview';
+        box.textContent = '';
+        return null;
+    }
+    const data = calculateMoonData(date + 'T12:00:00-06:00', lang, relevant);
+    const t = I18N_FORM[lang] || I18N_FORM.es;
+    box.className = 'moon-date-preview active ' + data.previewClass;
+    box.innerHTML = `
+        <div class="moon-preview-header">
+            <span>🌙 ${t.moonTitle}: <strong>${data.phaseName}</strong></span>
+            <span class="moon-preview-badge ${data.badgeClass}">${data.illumination}%</span>
+        </div>
+        <p class="moon-preview-tip">${data.tip} ${t.lunarNote}</p>`;
+    return data;
+}
+
+function initTourInquiry(lang) {
+    const form = document.querySelector('[data-tour-query]');
+    if (!form) return;
+    const date = form.querySelector('input[type="date"]');
+    const guests = form.querySelector('select');
+    const moon = form.querySelector('[data-query-moon]');
+    date.min = oaxacaToday();
+    function update() {
+        if (moon) renderLunarEstimate(moon, date.validity.valid ? date.value : '', lang, true);
+    }
+    date.addEventListener('input', update);
+    date.addEventListener('change', update);
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        sendInquiry(lang, { tour: form.dataset.tourTitle, guests: selectedLabel(guests), date: date.value },
+            'tour_inquiry', form.dataset.tourKey, 'consulta de tour');
+    });
+    form.hidden = false;
+}
 
 const TOURS_DATA_I18N = {
     es: {
@@ -1331,13 +1348,7 @@ function openWhatsAppIntent(tourLabel, source) {
     const build = CONTACT_INTENT_I18N[lang] || CONTACT_INTENT_I18N.es;
     const clean = tourLabel ? normalizeTourNameDisplay(tourLabel) : '';
 
-    if (typeof gtag === 'function') {
-        gtag('event', 'whatsapp_click', {
-            'tour_name': clean || 'general',
-            'source_section': source || 'unknown',
-            'language': lang
-        });
-    }
+    trackWhatsAppIntent(clean || 'general', source || 'inline_cta');
 
     window.open('https://api.whatsapp.com/send?phone=' + WHATSAPP_NUMBER +
         '&text=' + encodeURIComponent(withOrigin(build(clean), 'selección de tour')), '_blank', 'noopener');
@@ -1437,7 +1448,7 @@ function updateExperienceFilterStatus(category) {
     const status = document.getElementById('exp-filter-status');
     if (!status) return;
     const t = EXP_FILTER_I18N[getCurrentLang()] || EXP_FILTER_I18N.es;
-    const all = document.querySelectorAll('#grid-tours-wrapper .exp-card');
+    const all = document.querySelectorAll('#grid-tours-wrapper .exp-card, #secondary-tours-wrapper .sec-exp-card');
     const shown = Array.from(all).filter(c => c.dataset.filteredOut !== 'true').length;
 
     if (category === 'all') {
@@ -1450,57 +1461,39 @@ function updateExperienceFilterStatus(category) {
     status.innerHTML = '<span>' + label + '</span> <button type="button" onclick="filterExperiences(\'all\')">' + t.clear + '</button>';
 }
 
+// Classification by interest uses the existing tour IDs; it never implies availability.
+const EXPERIENCE_CATEGORIES = {
+    nature: ['turtles', 'dolphins', 'chacahua', 'kayak', 'laguna-sunset'],
+    adventure: ['horse', 'kayak', 'chacahua', 'cascadas', 'tirolesa', 'termales'],
+    night: ['biolum', 'horse', 'laguna-sunset'],
+    daytrip: ['chacahua', 'cascadas', 'tirolesa', 'termales', 'mazunte']
+};
+
 function filterExperiences(category) {
-    const filterButtons = document.querySelectorAll('#exp-category-filters .filter-btn');
-    filterButtons.forEach(btn => {
-        const onclickAttr = btn.getAttribute('onclick') || '';
-        const isActive = onclickAttr.includes("'" + category + "'");
+    const chosen = Object.prototype.hasOwnProperty.call(EXPERIENCE_CATEGORIES, category) ? category : 'all';
+    document.querySelectorAll('#exp-category-filters .filter-btn').forEach(btn => {
+        const isActive = (btn.getAttribute('onclick') || '').includes("'" + chosen + "'");
         btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        btn.setAttribute('aria-pressed', String(isActive));
     });
-
-    /* Las expediciones de dia completo son otro nivel de catalogo: si hay un
-       filtro activo se ocultan para que el resultado sea coherente. */
-    const secondaryGrid = document.getElementById('secondary-tours-wrapper');
-    const secondaryTitle = document.querySelector('.secondary-experiences-title');
-    const mostrarTodo = (category === 'all' || !category);
-    [secondaryGrid, secondaryTitle].forEach(el => {
-        if (!el) return;
-        /* .secondary-experiences-grid lleva "display: grid !important", asi que
-           un style inline normal no lo oculta: hay que igualar la prioridad. */
-        if (mostrarTodo) el.style.removeProperty('display');
-        else el.style.setProperty('display', 'none', 'important');
-    });
-
-    const cards = document.querySelectorAll('#grid-tours-wrapper .exp-card');
+    const cards = Array.from(document.querySelectorAll('#grid-tours-wrapper .exp-card, #secondary-tours-wrapper .sec-exp-card'));
     cards.forEach(card => {
-        const cardId = card.id;
-        let matches = false;
-        if (category === 'all') matches = true;
-        else if (category === 'nature') matches = (cardId === 'tour-card-turtles' || cardId === 'tour-card-dolphins');
-        else if (category === 'adventure') matches = (cardId === 'tour-card-kayak' || cardId === 'tour-card-chacahua');
-        else if (category === 'night') matches = (cardId === 'tour-card-biolum' || cardId === 'tour-card-horse');
-        
-        card.dataset.filteredOut = matches ? 'false' : 'true';
-
-        if (matches) {
-            card.style.display = 'flex';
-            card.removeAttribute('aria-hidden');
-            setTimeout(() => {
-                card.style.opacity = '1';
-                card.style.transform = 'translateY(0)';
-            }, 50);
-        } else {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
-            card.setAttribute('aria-hidden', 'true');
-            setTimeout(() => {
-                card.style.display = 'none';
-            }, 300);
-        }
+        const key = card.id.replace('tour-card-', '');
+        const matches = chosen === 'all' || EXPERIENCE_CATEGORIES[chosen].includes(key);
+        card.dataset.filteredOut = String(!matches);
+        card.hidden = !matches;
+        card.toggleAttribute('inert', !matches);
+        if (matches) card.removeAttribute('aria-hidden');
+        else card.setAttribute('aria-hidden', 'true');
     });
-
-    updateExperienceFilterStatus(category);
+    const primary = document.getElementById('grid-tours-wrapper');
+    const secondary = document.getElementById('secondary-tours-wrapper');
+    const title = document.querySelector('.secondary-experiences-title');
+    if (primary) primary.hidden = !cards.some(card => primary.contains(card) && !card.hidden);
+    const secondaryVisible = secondary && cards.some(card => secondary.contains(card) && !card.hidden);
+    if (secondary) secondary.hidden = !secondaryVisible;
+    if (title) title.hidden = !secondaryVisible;
+    updateExperienceFilterStatus(chosen);
 }
 
 function toggleMobileMenu() {
@@ -1674,7 +1667,7 @@ function enhanceAccessibility() {
 
     // Avoid covering the lunar panel or repeating the booking action.
     const sticky = document.querySelector('.mobile-sticky-cta');
-    const inlineActions = document.querySelectorAll('#hero-btn-primary, #booking-form-box');
+    const inlineActions = document.querySelectorAll('#hero-btn-primary, #booking-form-box, .tour-hero .btn-hero-primary, .conversion-tour-panel');
     if (sticky && inlineActions.length && 'IntersectionObserver' in window) {
         const visible = new Set();
         const observer = new IntersectionObserver(entries => {
@@ -1751,12 +1744,9 @@ function enhanceAccessibility() {
         btn.innerHTML = widgetAction.innerHTML;
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            const contacto = document.getElementById('contacto');
-            if (contacto) contacto.scrollIntoView({ behavior: 'smooth' });
-            setTimeout(() => {
-                const d = document.getElementById('booking-date');
-                if (d) d.focus();
-            }, 600);
+            selectTourAndScroll('Tour Bioluminiscencia');
+            const date = document.getElementById('booking-date');
+            if (date) date.focus({preventScroll: true});
         });
         widgetAction.replaceWith(btn);
 
@@ -1953,7 +1943,8 @@ function initReservationLinks() {
         hero_cta:'portada', mobile_sticky_cta:'barra móvil', footer_whatsapp:'pie',
         tour_hero_cta:'portada del tour', blog_moon_checker:'calendario lunar',
         page_content_cta:'artículo', floating_bubble:'chat', direct_link:'enlace',
-        season:'Navidad', drawer:'menú'
+        season:'Navidad', drawer:'menú', journey_in_destination:'ya en Puerto',
+        journey_planning:'planeación', booking_direct:'consulta directa', catalog_inquiry:'catálogo'
     };
     function tag(link) {
         const url = new URL(link.href);
@@ -1975,6 +1966,7 @@ function initReservationLinks() {
 function initApp() {
     initLagoonSeason(getCurrentLang());
     initReservationLinks();
+    initTourInquiry(getCurrentLang());
     // Keep the HTML anchor as a fallback without a second jump to Contact.
     if (document.getElementById('booking-form-box')) {
         document.querySelectorAll('a[href="#contacto"][onclick*="selectTourAndScroll"]').forEach(link => {
@@ -2001,29 +1993,11 @@ function initApp() {
     });
     revealElements.forEach(el => revealObserver.observe(el));
 
-    const SYNODIC = 29.53058867;
-    const moonAge = ((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % SYNODIC;
-    const phaseList = MOON_PHASES_I18N[lang] || MOON_PHASES_I18N.es;
-    const matchedPhase = phaseList.find(([limit]) => moonAge <= limit);
-    const moonName = matchedPhase ? matchedPhase[1] : phaseList[0][1];
+    const moonDataToday = calculateMoonData(oaxacaToday() + 'T12:00:00-06:00', lang, true);
     const moonEl = document.getElementById('moon-phase');
-    if (moonEl) moonEl.textContent = moonName;
-
-    const moonIllum = (1 - Math.cos((moonAge / SYNODIC) * 2 * Math.PI)) / 2;
+    if (moonEl) moonEl.textContent = moonDataToday.phaseName;
     const glowEl = document.getElementById('glow-potential');
-    const glowTexts = GLOW_POTENTIAL_I18N[lang] || GLOW_POTENTIAL_I18N.es;
-    if (glowEl) {
-        if (moonIllum < 0.35) {
-            glowEl.textContent = glowTexts.high;
-            glowEl.style.color = 'var(--accent-green, #00A86B)';
-        } else if (moonIllum < 0.7) {
-            glowEl.textContent = glowTexts.medium;
-            glowEl.style.color = '';
-        } else {
-            glowEl.textContent = glowTexts.low;
-            glowEl.style.color = 'var(--accent-orange, #FF7A00)';
-        }
-    }
+    if (glowEl) glowEl.textContent = moonDataToday.illumination + '%';
 
     const faqItems = document.querySelectorAll('.faq-item');
     faqItems.forEach(item => {
@@ -2055,45 +2029,14 @@ function initApp() {
 
     function updateDateMoonPreview() {
         if (!dateInput || !moonPreview) return;
-        const selectedDate = dateInput.value;
-        if (!selectedDate) {
-            moonPreview.classList.remove('active', 'glow-high', 'glow-med', 'glow-low');
-            moonPreview.innerHTML = '';
-            lastCalculatedMoon = null;
-            window.lastCalculatedMoon = null;
-            return;
-        }
-
         const chosenTour = expSelect ? expSelect.value : '';
-        const moonSensitive = !chosenTour || MOON_SENSITIVE_TOURS.indexOf(chosenTour) !== -1;
-
-        const moonData = calculateMoonData(selectedDate + 'T12:00:00', lang, moonSensitive);
-        lastCalculatedMoon = moonData;
-        window.lastCalculatedMoon = moonData;
-
-        const headingText = lang === 'en' ? '🌙 Projected Moon for this date' :
-                            lang === 'fr' ? '🌙 Prévision lunaire pour cette date' :
-                            '🌙 Proyección lunar para esta fecha';
-
-        moonPreview.className = 'moon-date-preview active ' + moonData.previewClass;
-        moonPreview.innerHTML = `
-            <div class="moon-preview-header">
-                <span>${headingText}: <strong>${moonData.phaseName}</strong></span>
-                <span class="moon-preview-badge ${moonData.badgeClass}">${moonData.glowLabel}</span>
-            </div>
-            <p class="moon-preview-tip">${moonData.tip}</p>
-        `;
+        const moonSensitive = !chosenTour || MOON_SENSITIVE_TOURS.includes(chosenTour);
+        lastCalculatedMoon = renderLunarEstimate(moonPreview, dateInput.validity.valid ? dateInput.value : '', lang, moonSensitive);
+        window.lastCalculatedMoon = lastCalculatedMoon;
     }
 
     if (dateInput) {
-        /* El campo aceptaba fechas pasadas: se ancla el minimo al dia de hoy
-           en hora local para no enviar una solicitud imposible por WhatsApp. */
-        if (!dateInput.getAttribute('min')) {
-            const now = new Date();
-            const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
-                .toISOString().slice(0, 10);
-            dateInput.setAttribute('min', localToday);
-        }
+        dateInput.min = oaxacaToday();
         dateInput.addEventListener('change', updateDateMoonPreview);
         dateInput.addEventListener('input', updateDateMoonPreview);
     }
@@ -2107,45 +2050,15 @@ function initApp() {
     if (bookingForm) {
         bookingForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const currentConfig = I18N_FORM[lang] || I18N_FORM.es;
-            
-            const name = (document.getElementById('booking-name')?.value || '').trim();
-            const expSelectEl = document.getElementById('booking-experience');
-            const rawExperience = expSelectEl?.value || '';
-            const experience = rawExperience
-                ? normalizeTourNameDisplay(expSelectEl.options[expSelectEl.selectedIndex]?.textContent || rawExperience)
-                : '';
-            const guests = document.getElementById('booking-guests')?.value || '';
-            const date = document.getElementById('booking-date')?.value || '';
-            const notes = (document.getElementById('booking-notes')?.value || '').trim();
-
-            if (!experience || !guests || !date) {
-                alert(currentConfig.alertMsg);
-                return;
-            }
-
-            let formattedDate = currentConfig.soon;
-            if (date) {
-                const dateObj = new Date(date + 'T00:00:00');
-                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-                formattedDate = dateObj.toLocaleDateString(currentConfig.locale, options);
-            }
-
-            const whatsappNumber = '529541611334';
-            const message = currentConfig.buildMessage(name, experience, guests, formattedDate, notes);
-            const encodedMessage = encodeURIComponent(withOrigin(message, 'cotizador'));
-
-            if (typeof gtag === 'function') {
-                gtag('event', 'generate_lead', {
-                    'event_category': 'Engagement',
-                    'event_label': 'Formulario Contacto: ' + experience,
-                    'language': lang,
-                    'value': 1
-                });
-            }
-
-            const whatsappUrl = 'https://api.whatsapp.com/send?phone=' + whatsappNumber + '&text=' + encodedMessage;
-            window.open(whatsappUrl, '_blank');
+            if (!bookingForm.reportValidity()) return;
+            const selected = document.getElementById('booking-experience');
+            sendInquiry(lang, {
+                tour: selectedLabel(selected),
+                guests: selectedLabel(document.getElementById('booking-guests')),
+                date: dateInput?.value || '',
+                name: (document.getElementById('booking-name')?.value || '').trim(),
+                notes: (document.getElementById('booking-notes')?.value || '').trim()
+            }, 'booking_form', selected?.value || 'general', 'cotizador');
         });
     }
 
@@ -2165,23 +2078,8 @@ function initApp() {
             if (!activeTourKey) return;
             const langTours = TOURS_DATA_I18N[lang] || TOURS_DATA_I18N.es;
             const tour = langTours[activeTourKey] || TOURS_DATA_I18N.es[activeTourKey];
-            const currentConfig = I18N_FORM[lang] || I18N_FORM.es;
-
-            const whatsappNumber = '529541611334';
-            const message = currentConfig.buildModalMessage(tour);
-            const encodedMessage = encodeURIComponent(withOrigin(message, 'ficha de tour'));
-
-            if (typeof gtag === 'function') {
-                gtag('event', 'generate_lead', {
-                    'event_category': 'Engagement',
-                    'event_label': 'Modal Cotizar: ' + tour.title,
-                    'language': lang,
-                    'value': 1
-                });
-            }
-
-            const whatsappUrl = 'https://api.whatsapp.com/send?phone=' + whatsappNumber + '&text=' + encodedMessage;
-            window.open(whatsappUrl, '_blank');
+            if (!tour) return;
+            sendInquiry(lang, { tour: tour.title }, 'tour_modal', activeTourKey, 'ficha de tour');
         });
     }
 
@@ -2211,6 +2109,8 @@ function initApp() {
  * Detecta la sección de origen para atribución granular en GA4.
  */
 function detectWhatsAppSource(el) {
+    const custom = el.dataset.waSource;
+    if (['journey_in_destination', 'journey_planning', 'booking_direct', 'catalog_inquiry'].includes(custom)) return custom;
     if (el.matches('.lagoon-season')) return 'season';
     if (el.closest('#mobile-drawer')) return 'drawer';
     if (el.id === 'hero-btn-primary' || el.closest('#inicio')) return 'hero_cta';
@@ -2306,8 +2206,7 @@ function initWhatsAppClickTracking() {
             'tour_name': extractWhatsAppTourName(targetEl, rawUrl),
             'source_section': sourceSection,
             'page_path': window.location.pathname,
-            'language': getCurrentLang(),
-            'link_url': directLink ? rawUrl : (rawUrl || window.location.href)
+            'language': getCurrentLang()
         });
     });
 }
@@ -2319,37 +2218,29 @@ function initBlogMoonChecker() {
 
     const lang = getCurrentLang();
 
-    if (!input.getAttribute('min')) {
-        const now = new Date();
-        const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-        input.setAttribute('min', localToday);
-        if (!input.value) input.value = localToday;
-    }
+    input.min = oaxacaToday();
+    if (!input.value) input.value = input.min;
 
     function update() {
-        if (!input.value) return;
-        const data = calculateMoonData(input.value + 'T12:00:00', lang, true);
+        if (!input.value || !input.validity.valid) { resultBox.className = 'moon-date-preview'; resultBox.textContent = ''; return; }
+        const data = calculateMoonData(input.value + 'T12:00:00-06:00', lang, true);
         const heading = lang === 'en' ? 'Projected Moon for this date' :
                         lang === 'fr' ? 'Prévision lunaire pour cette date' :
                         'Proyección lunar para esta fecha';
         const illumLabel = lang === 'en' ? 'Illumination' :
                            lang === 'fr' ? 'Illumination' :
                            'Iluminación';
-        const bookBtnText = lang === 'en' ? 'Book for this date on WhatsApp ➔' :
-                            lang === 'fr' ? 'Réserver pour cette date sur WhatsApp ➔' :
-                            'Apartar esta fecha por WhatsApp ➔';
-
-        const waMsg = lang === 'en' ? `Hello Paraíso Laguna! 🌴 I checked your moon calendar for ${input.value} (${data.phaseName}, ${data.glowLabel}) and would like to book the Bioluminescence Tour.` :
-                      lang === 'fr' ? `Bonjour Paraíso Laguna ! 🌴 J'ai vérifié le calendrier lunaire pour le ${input.value} (${data.phaseName}, ${data.glowLabel}) et je souhaite réserver le tour de bioluminescence.` :
-                      `¡Hola Paraíso Laguna! 🌴 Revisé su calendario lunar para el ${input.value} (${data.phaseName}, ${data.glowLabel}) y quiero reservar el Tour de Bioluminiscencia.`;
+        const bookBtnText = (I18N_FORM[lang] || I18N_FORM.es).quote + ' →';
+        const tour = lang === 'en' ? 'Bioluminescence Tour' : lang === 'fr' ? 'la bioluminescence' : 'el tour de bioluminiscencia';
+        const waMsg = buildInquiryMessage(lang, {tour, date: input.value});
 
         resultBox.className = 'moon-date-preview active ' + data.previewClass;
         resultBox.innerHTML = `
             <div class="moon-preview-header">
                 <span>🌙 ${heading}: <strong>${data.phaseName}</strong> (${illumLabel}: ${data.illumination}%)</span>
-                <span class="moon-preview-badge ${data.badgeClass}">${data.glowLabel}</span>
+                <span class="moon-preview-badge ${data.badgeClass}">${data.illumination}%</span>
             </div>
-            <p class="moon-preview-tip" style="margin: 0.5rem 0 1rem 0;">${data.tip}</p>
+            <p class="moon-preview-tip" style="margin: 0.5rem 0 1rem 0;">${data.tip} ${(I18N_FORM[lang] || I18N_FORM.es).lunarNote}</p>
             <a href="https://wa.me/529541611334?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.85rem; padding:0.5rem 1.25rem; min-height:40px; background: linear-gradient(135deg, #25D366, #128C7E); box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);">
                 ${bookBtnText}
             </a>

@@ -4961,3 +4961,239 @@ body.ui-overlay-open .wa-widget-container { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .lagoon-holidays .posada-star { animation: none; }
 }
+
+/* 2.9.0 · Conversión turística. Componentes independientes del tema estacional. */
+.conversion-discovery {
+    padding-top: 2.2rem;
+    padding-bottom: 1rem;
+}
+.conversion-discovery-inner {
+    border: 1px solid #bfdcda;
+    border-radius: 24px;
+    padding: clamp(1.1rem, 3.2vw, 2.2rem);
+    background: radial-gradient(ellipse at 100% 0%, #d4f0e8 0, transparent 55%), #f4faf8;
+    box-shadow: 0 12px 40px #174d4b12;
+    color: #163d3c;
+}
+.conversion-discovery-copy h2 {
+    text-align: left;
+    font-size: clamp(1.55rem, 3vw, 2.3rem);
+    margin: 0 0 .45rem;
+    color: #183c3b;
+}
+.conversion-discovery-copy p {
+    margin: 0 0 1rem;
+    color: #365b58;
+    font-weight: 500;
+}
+.conversion-journey-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+}
+.conversion-journey {
+    display: flex;
+    flex-direction: column;
+    gap: .36rem;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid #accfca;
+    border-radius: 16px;
+    background: #fff;
+    text-decoration: none;
+    color: #163d3c;
+    transition: border-color .2s, background-color .2s;
+}
+.conversion-journey strong { font-size: 1.07rem; }
+.conversion-journey > span { color: #315c57; font-size: .9rem; line-height: 1.5; }
+.conversion-journey:hover { border-color: #087b72; background: #eaf8f2; }
+.conversion-proof {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .25rem .8rem;
+    margin-top: 1rem;
+    font-size: .88rem;
+    color: #365b58;
+}
+.conversion-proof a, .conversion-catalog-link a, .conversion-reviews, .conversion-direct {
+    color: #096d61;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+.conversion-proof a { display: inline-flex; align-items: center; min-height: 44px; gap: .3rem; }
+.conversion-catalog-link { text-align: center; margin: 1.5rem auto 0; }
+.conversion-catalog-link a { display: inline-flex; align-items: center; min-height: 44px; }
+#grid-tours-wrapper[hidden], #secondary-tours-wrapper[hidden],
+#grid-tours-wrapper .exp-card[hidden], #secondary-tours-wrapper .sec-exp-card[hidden],
+.secondary-experiences-title[hidden], .conversion-query-form[hidden] { display: none !important; }
+
+.conversion-quote-copy {
+    color: var(--text-secondary);
+    line-height: 1.55;
+    font-size: .96rem;
+    margin: 0 0 1.25rem;
+}
+.conversion-more {
+    border-top: 1px solid var(--border-glass);
+    border-bottom: 1px solid var(--border-glass);
+    margin: 0 0 1rem;
+}
+.conversion-more summary {
+    display: list-item;
+    cursor: pointer;
+    padding: .8rem 0;
+    min-height: 44px;
+    font-size: .92rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+.conversion-more[open] > .form-group { margin-top: .85rem; }
+.conversion-direct {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    text-align: center;
+    margin: .55rem auto 0;
+    font-size: .9rem;
+}
+.booking-hint { text-align: center; color: var(--text-secondary); line-height: 1.5; margin-top: .75rem; font-size: .86rem; }
+#booking-guests, #booking-experience, #booking-date { min-width: 0; max-width: 100%; }
+
+.conversion-tour-price {
+    background: #052d35e8;
+    border: 1px solid #b1e9df69;
+    border-radius: 13px;
+    padding: .85rem 1rem;
+    margin: 0 0 1rem;
+    font-size: .92rem;
+    line-height: 1.55;
+    color: #f1fffd;
+    max-width: 64ch;
+}
+.conversion-tour-price strong { color: #b5f9e7; }
+.tour-hero .btn-hero-primary {
+    max-width: 100%;
+    min-width: 0;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.conversion-tour-jump {
+    color: #f0fffc;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: .91rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    margin-left: .85rem;
+}
+.conversion-tour-panel, .conversion-directory {
+    color: #143b39;
+    border: 1px solid #b3d7cf;
+    background: linear-gradient(135deg, #f5fbf7, #e9f6f1);
+    border-radius: 22px;
+    padding: clamp(1.2rem, 3vw, 2rem);
+    margin: 0 0 2.75rem;
+    box-shadow: 0 12px 36px #16433e12;
+    scroll-margin-top: 7rem;
+}
+.conversion-tour-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(1.2rem, 3vw, 2rem);
+}
+.conversion-tour-copy h2, .conversion-directory h2 {
+    text-align: left;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    color: #163d3b;
+    margin: 0 0 .65rem;
+}
+.conversion-tour-copy p, .conversion-directory p {
+    margin: 0 0 .7rem;
+    color: #365b58;
+    font-size: .98rem;
+    line-height: 1.6;
+}
+.conversion-practical { font-weight: 600; }
+.conversion-reviews { display: inline-flex; align-items: center; min-height: 44px; }
+.conversion-query-form { min-width: 0; }
+.conversion-query-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+.conversion-query-form .form-group { margin-bottom: .8rem; min-width: 0; }
+.conversion-query-form label { display: block; color: #163d3c; font-weight: 600; font-size: .9rem; }
+.conversion-query-form .form-control {
+    box-sizing: border-box;
+    color: #163d3c;
+    background: #fff;
+    border: 1px solid #8ab6b0;
+    font-size: 16px;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    min-height: 46px;
+}
+.conversion-query-submit {
+    min-height: 46px;
+    width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: #fff;
+    background: #087568;
+    border: 1px solid #087568;
+}
+.conversion-query-submit:hover { background: #075b51; }
+.conversion-query-hint, .conversion-moon-note {
+    color: #365b58;
+    font-size: .84rem;
+    line-height: 1.5;
+    margin: .45rem 0 .8rem;
+}
+.conversion-directory .btn { min-height: 44px; }
+.conversion-discovery :focus-visible, .conversion-tour-panel :focus-visible,
+.conversion-directory :focus-visible, .conversion-more summary:focus-visible,
+.conversion-direct:focus-visible { outline: 3px solid #087568; outline-offset: 3px; }
+.conversion-tour-jump:focus-visible { outline: 3px solid #b5f9e7; outline-offset: 3px; }
+.lagoon-holidays .conversion-discovery-inner {
+    background: radial-gradient(ellipse at top right, #d9eee2, transparent 70%), #f6faf5;
+    border-color: #c6d6ba;
+}
+@media (max-width: 768px) {
+    .conversion-discovery { padding-top: 1.5rem; }
+    .conversion-tour-panel { grid-template-columns: minmax(0, 1fr); scroll-margin-top: 5rem; }
+    .conversion-tour-jump { display: flex; margin-left: 0; }
+    .conversion-tour-price { padding: .75rem; font-size: .87rem; }
+}
+@media (max-width: 479px) {
+    .conversion-journey-grid, .conversion-query-fields { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+    .conversion-discovery-inner { border-radius: 17px; }
+    .conversion-journey { padding: .85rem .9rem; }
+    .conversion-tour-panel, .conversion-directory { border-radius: 16px; margin-bottom: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .conversion-journey { transition: none; }
+}
+.conversion-nature-note {
+    color: #f1fffd;
+    font-size: .9rem;
+    line-height: 1.5;
+    background: #052d35d9;
+    border-left: 3px solid #7dead4;
+    padding: .65rem .85rem;
+    margin-bottom: .8rem;
+    max-width: 64ch;
+}
+@media (max-width: 768px) {
+    body:has(.conversion-query-form:focus-within) .mobile-sticky-cta {
+        transform: translateY(150%) !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+}

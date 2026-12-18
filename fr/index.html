@@ -50,7 +50,7 @@
     <link rel="preload" href="/assets/images/logo.jpg" as="image" type="image/jpeg">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="/styles.css?v=2.8.5">
+    <link rel="stylesheet" href="/styles.css?v=2.9.0">
     
     <!-- Favicon (Prepared for custom asset) -->
     <link rel="icon" type="image/png" href="/assets/images/favicon.png">
@@ -90,7 +90,6 @@
       "url": "https://paraisolaguna.com",
       "logo": "https://paraisolaguna.com/assets/images/logo.jpg",
       "image": "https://paraisolaguna.com/assets/images/tours/bioluminiscencia/bioluminiscencia-laguna-manialtepec.webp",
-      "email": "reilyvica@gmail.com",
       "telephone": "+529541611334",
       "priceRange": "$$",
       "description": "Paraíso Laguna est une agence locale haut de gamme d'écotourisme et d'aventure à Puerto Escondido, Oaxaca. Spécialiste de la bioluminescence, l'observation des dauphins et baleines, la libération des tortues marines et le kayak en mangrove.",
@@ -412,25 +411,25 @@
                 <div class="hero-actions" id="hero-cta-wrapper">
                     <a href="https://wa.me/529541611334?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20une%20excursion%20avec%20Para%C3%ADso%20Laguna" target="_blank" rel="noopener noreferrer" class="btn-hero btn-hero-primary" id="hero-btn-primary">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.324 5.328 0 11.832 0c3.152.001 6.116 1.229 8.349 3.463 2.233 2.235 3.46 5.201 3.46 8.354-.003 6.507-5.329 11.83-11.833 11.83-2.007-.001-3.98-.512-5.724-1.488L0 24zm6.09-3.722c1.677.995 3.325 1.52 5.679 1.522 5.378 0 9.756-4.374 9.759-9.754.002-2.607-1.012-5.059-2.857-6.905C16.828 3.292 14.382 2.28 11.782 2.28c-5.38 0-9.759 4.374-9.762 9.754-.001 2.254.587 4.453 1.705 6.382l-.991 3.614 3.708-.972zm11.378-5.395c-.328-.164-1.942-.959-2.242-1.069-.3-.11-.518-.165-.736.165-.219.329-.848 1.069-1.039 1.288-.19.219-.382.247-.71.082-.328-.164-1.386-.511-2.641-1.63-1.04-.927-1.742-2.073-1.946-2.402-.204-.329-.022-.507.142-.671.147-.148.328-.384.492-.575.164-.192.219-.329.328-.549.11-.219.055-.411-.027-.575-.082-.164-.736-1.77-.996-2.42-.266-.65-.558-.56-.763-.571-.19-.01-.41-.012-.628-.012-.218 0-.573.082-.873.411-.3.329-1.147 1.123-1.147 2.738 0 1.616 1.173 3.178 1.337 3.397.164.22 2.307 3.524 5.59 4.945.781.338 1.39.54 1.867.691.784.249 1.498.214 2.062.13.629-.094 1.942-.795 2.216-1.56.273-.767.273-1.424.19-1.56-.081-.137-.3-.219-.628-.383z"/></svg>
-                        Réserver via WhatsApp
+                        Échanger sur WhatsApp
                     </a>
-                    <a href="#experiencias" class="btn-hero btn-hero-secondary" id="hero-btn-secondary">Découvrir toutes les excursions</a>
+                    <a href="#experiencias" class="btn-hero btn-hero-secondary" id="hero-btn-secondary">Découvrir les 11 excursions</a>
                 </div>
 
                 <p class="hero-trust-line">Guides locaux certifiés &nbsp;·&nbsp; Petits groupes &nbsp;·&nbsp; Transport inclus</p>
             </div>
 
             <!-- Live Lagoon Widget (dato real, no inventado — calculado en app.js) -->
-            <a href="#nosotros" class="hero-live-widget" aria-label="Voir l'état actuel de la lagune">
+            <a href="#contacto" class="hero-live-widget" aria-label="Consulter une date de bioluminescence">
                 <div class="hero-live-widget-head">
                     <span class="live-dot" aria-hidden="true"></span>
-                    <span>État en direct de la lagune</span>
+                    <span>Calendrier lunaire du jour</span>
                 </div>
                 <ul class="hero-live-widget-list">
                     <li><span>Phase lunaire</span><strong id="moon-phase">—</strong></li>
-                    <li><span>Potentiel lumineux</span><strong id="glow-potential">—</strong></li>
+                    <li><span>Clarté lunaire estimée</span><strong id="glow-potential">—</strong></li>
                 </ul>
-                <div class="hero-live-widget-action" onclick="event.preventDefault(); event.stopPropagation(); document.getElementById('contacto').scrollIntoView({behavior:'smooth'}); setTimeout(()=>document.getElementById('booking-date').focus(), 600);">📅 Vérifier ma date de voyage ➔</div>
+                <div class="hero-live-widget-action">📅 Consulter ma date →</div>
             </a>
 
             <a href="#experiencias" class="hero-scroll-cue" aria-label="Défiler pour découvrir les excursions">
@@ -444,6 +443,21 @@
              Paquetes, Galeria) -> Trust (Comunidad, Reseñas, FAQ) -> Book
              ============================================================ -->
 
+
+        <section class="conversion-discovery container" aria-labelledby="conversion-discovery-title">
+            <div class="conversion-discovery-inner">
+                <div class="conversion-discovery-copy">
+                    <h2 id="conversion-discovery-title">Trouvez votre prochaine aventure</h2>
+                    <p>Déjà à Puerto Escondido ou en train de préparer votre séjour ?</p>
+                </div>
+                <div class="conversion-journey-grid">
+                    <a class="conversion-journey" href="https://wa.me/529541611334?text=Bonjour%20Para%C3%ADso%20Laguna%20%21%20Je%20suis%20d%C3%A9j%C3%A0%20%C3%A0%20Puerto%20Escondido.%20Pouvez-vous%20me%20renseigner%20sur%20les%20exp%C3%A9riences%20disponibles%20et%20leurs%20tarifs%20pour%20les%20prochains%20jours%20%3F" target="_blank" rel="noopener noreferrer" data-wa-source="journey_in_destination" data-tour="general"><strong>Je suis déjà à Puerto</strong><span>Demandez les options pour les prochains jours. <span aria-hidden="true">↗</span></span></a>
+                    <a class="conversion-journey" href="https://wa.me/529541611334?text=Bonjour%20Para%C3%ADso%20Laguna%20%21%20Je%20pr%C3%A9pare%20mon%20voyage%20%C3%A0%20Puerto%20Escondido.%20Pouvez-vous%20m%E2%80%99aider%20%C3%A0%20choisir%20des%20exp%C3%A9riences%20et%20conna%C3%AEtre%20les%20tarifs%20%3F" target="_blank" rel="noopener noreferrer" data-wa-source="journey_planning" data-tour="general"><strong>Je prépare mon voyage</strong><span>Organisez les expériences de vos vacances. <span aria-hidden="true">↗</span></span></a>
+                </div>
+                <div class="conversion-proof"><a href="#testimonios">Lire les avis des voyageurs <span aria-hidden="true">→</span></a><span>Découvrez les expériences de nos visiteurs.</span></div>
+            </div>
+        </section>
+
         <section id="experiencias" class="container reveal">
             <h2>Six façons de s'évader sur cette côte</h2>
             <p class="section-subtitle-center" style="text-align: center; max-width: 620px; margin: -1.5rem auto 3rem auto; font-weight: 300; color: var(--text-secondary);">Chaque expérience éveille un sens différent. Choisissez la vôtre.</p>
@@ -454,6 +468,7 @@
                 <button type="button" class="filter-btn" onclick="filterExperiences('nature')">🐢 Faune & Nature</button>
                 <button type="button" class="filter-btn" onclick="filterExperiences('adventure')">🛶 Aventure & Kayak</button>
                 <button type="button" class="filter-btn" onclick="filterExperiences('night')">🌌 Nuit & Coucher du Soleil</button>
+                <button type="button" class="filter-btn" onclick="filterExperiences('daytrip')">☀️ Journée complète</button>
             </div>
 
             <div class="experiences-grid" id="grid-tours-wrapper">
@@ -799,6 +814,7 @@
                     </div>
                 </div>
             </div>
+            <p class="conversion-catalog-link"><a href="/fr/puerto-escondido-excursions/">Voir toutes les excursions →</a></p>
         </section>
 
         <section id="paquetes" class="container reveal">
@@ -1205,18 +1221,14 @@
 
                 <!-- Right column: The Glassmorphic Interactive Form -->
                 <div class="glass-card booking-box" id="booking-form-box">
-                    <h3>Demandez Votre Devis en 1-Clic</h3>
+                    <h3>Renseignements pour votre séjour</h3>
+                    <p class="conversion-quote-copy">Le devis dépend de la date, du groupe et des expériences. Notre équipe confirme tarif, transport et disponibilités sur WhatsApp.</p>
                     <form id="whatsapp-booking-form">
-                        
-                        <div class="form-group">
-                            <label for="booking-name">Votre Prénom et Nom</label>
-                            <input type="text" id="booking-name" class="form-control" placeholder="Ex. Jean Dupont" required>
-                        </div>
 
                         <div class="form-group">
                             <label for="booking-experience">Expérience Souhaitée</label>
-                                                        <select id="booking-experience" class="form-control" required>
-                                <option value="" disabled selected>Choisissez votre excursion...</option>
+                                                        <select id="booking-experience" class="form-control">
+                                <option value="" selected>Je n’ai pas encore choisi d’expérience</option>
                                 <option value="Tour Bioluminiscencia">🌌 Bioluminescence à Manialtepec</option>
                                 <option value="Libération des Tortues">🐢 Libération des Tortues Marines</option>
                                 <option value="Avistamiento de Delfines">🐬 Observation des Dauphins &amp; Baleines</option>
@@ -1236,35 +1248,30 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="booking-guests">Nombre de Personnes</label>
-                            <select id="booking-guests" class="form-control" required>
-                                <option value="1">1 Personne</option>
-                                <option value="2" selected>2 Personnes</option>
-                                <option value="3">3 Personnes</option>
-                                <option value="4">4 Personnes</option>
-                                <option value="5">5 Personnes</option>
-                                <option value="6">6 à 10 Personnes</option>
-                                <option value="11">Plus de 10 Personnes (Grand Groupe)</option>
-                            </select>
+                            <label for="booking-guests">Participants (facultatif)</label>
+                            <select id="booking-guests" class="form-control"><option value="">Je ne sais pas encore</option><option value="1">1 personne</option><option value="2">2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option><option value="5">5 personnes</option><option value="6">6 à 10 personnes</option><option value="11">Plus de 10 personnes</option></select>
                         </div>
 
                         <div class="form-group">
-                            <label for="booking-date">Date de l'Excursion</label>
-                            <input type="date" id="booking-date" class="form-control" required>
+                            <label for="booking-date">Date souhaitée (facultatif)</label>
+                            <input type="date" id="booking-date" class="form-control">
                             <div id="booking-moon-preview" class="moon-date-preview" aria-live="polite"></div>
                         </div>
 
+                        <details class="conversion-more"><summary>Ajouter un nom ou une question (facultatif)</summary>
+                        <div class="form-group"><label for="booking-name">Nom (facultatif)</label><input type="text" id="booking-name" class="form-control" autocomplete="given-name" maxlength="80" placeholder="Votre nom, si vous souhaitez le partager"></div>
                         <div class="form-group">
                             <label for="booking-notes">Demandes Spécifiques ou Questions (Optionnel)</label>
                             <textarea id="booking-notes" class="form-control" rows="3" placeholder="Ex. Hôtel de départ / excursion privée"></textarea>
                         </div>
+                        </details>
 
                         <button type="submit" class="btn btn-primary submit-btn" id="btn-submit-booking-flow">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 0.25rem"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.324 5.328 0 11.832 0c3.152.001 6.116 1.229 8.349 3.463 2.233 2.235 3.46 5.201 3.46 8.354-.003 6.507-5.329 11.83-11.833 11.83-2.007-.001-3.98-.512-5.724-1.488L0 24zm6.09-3.722c1.677.995 3.325 1.52 5.679 1.522 5.378 0 9.756-4.374 9.759-9.754.002-2.607-1.012-5.059-2.857-6.905C16.828 3.292 14.382 2.28 11.782 2.28c-5.38 0-9.759 4.374-9.762 9.754-.001 2.254.587 4.453 1.705 6.382l-.991 3.614 3.708-.972zm11.378-5.395c-.328-.164-1.942-.959-2.242-1.069-.3-.11-.518-.165-.736.165-.219.329-.848 1.069-1.039 1.288-.19.219-.382.247-.71.082-.328-.164-1.386-.511-2.641-1.63-1.04-.927-1.742-2.073-1.946-2.402-.204-.329-.022-.507.142-.671.147-.148.328-.384.492-.575.164-.192.219-.329.328-.549.11-.219.055-.411-.027-.575-.082-.164-.736-1.77-.996-2.42-.266-.65-.558-.56-.763-.571-.19-.01-.41-.012-.628-.012-.218 0-.573.082-.873.411-.3.329-1.147 1.123-1.147 2.738 0 1.616 1.173 3.178 1.337 3.397.164.22 2.307 3.524 5.59 4.945.781.338 1.39.54 1.867.691.784.249 1.498.214 2.062.13.629-.094 1.942-.795 2.216-1.56.273-.767.273-1.424.19-1.56-.081-.137-.3-.219-.628-.383z"/></svg>
-                            Réserver via WhatsApp
+                            Préparer ma demande WhatsApp
                         </button>
-                        <p class="cta-trust-microcopy">⚡ Réponse moyenne en moins de 10 min · Sans acompte · Tarifs de groupe</p>
-                        <p class="booking-hint" style="text-align: center; font-size: 0.85rem; color: var(--text-secondary); margin-top: 1rem;">Ouvre votre WhatsApp avec le message pré-rempli. Aucun paiement immédiat requis.</p>
+                        <p class="cta-trust-microcopy">Confirmation directe avec notre équipe locale</p>
+                        <p class="booking-hint">Vous décidez d’envoyer le message. Notre équipe confirme la réservation.</p><a class="conversion-direct" href="https://wa.me/529541611334?text=Bonjour%20Para%C3%ADso%20Laguna%20%21%20Je%20souhaite%20me%20renseigner%20sur%20vos%20exp%C3%A9riences%2C%20tarifs%20et%20disponibilit%C3%A9s." target="_blank" rel="noopener noreferrer" data-wa-source="booking_direct" data-tour="general">Je préfère écrire directement →</a>
                         <p class="booking-privacy-note" style="text-align: center; font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.4rem;">En continuant, vous acceptez de recevoir votre devis sur WhatsApp. <a href="/fr/politique-confidentialite/" style="color: var(--accent-cyan-text); text-decoration: underline;">Confidentialité</a>.</p>
                     </form>
                 </div>
@@ -1329,7 +1336,6 @@
                 <address class="footer-address" style="font-style: normal; font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; line-height: 1.7; text-align: left;">
                     📍 Laguna de Manialtepec, Km 16 Carr. Federal 200, Puerto Escondido, Oaxaca. C.P. 71980<br>
                     💬 <a href="https://wa.me/529541611334" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: none;">+52 954 161 1334</a><br>
-                    ✉️ <a href="mailto:reilyvica@gmail.com" style="color: var(--accent-cyan); text-decoration: none;">reilyvica@gmail.com</a>
                 </address>
             </div>
         </div>
@@ -1461,6 +1467,6 @@
     </div>
 
     <!-- Scripts -->
-    <script src="/app.js?v=2.8.5" defer></script>
+    <script src="/app.js?v=2.9.0" defer></script>
 </body>
 </html>

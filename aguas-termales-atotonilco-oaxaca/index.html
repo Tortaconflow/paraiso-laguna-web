@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=2.8.5">
+    <link rel="stylesheet" href="/styles.css?v=2.9.0">
     <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 
     <!-- JSON-LD Schema: TouristTrip + FAQPage + BreadcrumbList -->
@@ -241,11 +241,33 @@
                     <div><strong>📍 Salida</strong><span>Puerto Escondido</span></div>
                     </div>
                     <p class="tour-hero-includes">Incluye: Paseo a caballo, seguro de viajero, guía certificado local y transporte viaje redondo.</p>
+                    <p class="conversion-tour-price"><strong>Precio y disponibilidad</strong> · Consulta la tarifa para tu visita. El equipo confirma precio, transporte y disponibilidad por WhatsApp.</p>
                     <a href="https://wa.me/529541611334?text=%C2%A1Hola%20Para%C3%ADso%20Laguna%21%20%E2%99%A8%EF%B8%8F%20Quiero%20reservar%20el%20tour%20a%20las%20Aguas%20Termales%20de%20Atotonilco.%20%C2%BFQu%C3%A9%20d%C3%ADas%20hay%20salidas%3F" target="_blank" rel="noopener noreferrer" class="btn-hero btn-hero-primary">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.324 5.328 0 11.832 0c3.152.001 6.116 1.229 8.349 3.463 2.233 2.235 3.46 5.201 3.46 8.354-.003 6.507-5.329 11.83-11.833 11.83-2.007-.001-3.98-.512-5.724-1.488L0 24zm6.09-3.722c1.677.995 3.325 1.52 5.679 1.522 5.378 0 9.756-4.374 9.759-9.754.002-2.607-1.012-5.059-2.857-6.905C16.828 3.292 14.382 2.28 11.782 2.28c-5.38 0-9.759 4.374-9.762 9.754-.001 2.254.587 4.453 1.705 6.382l-.991 3.614 3.708-.972z"/></svg>
-                        Reservar por WhatsApp
+                        Consultar precio y disponibilidad
                     </a>
+                    <a class="conversion-tour-jump" href="#consulta-tour">Añadir fecha y personas →</a>
                 </div>
+            </section>
+
+
+            <section class="conversion-tour-panel" id="consulta-tour" aria-labelledby="consulta-tour-title">
+                <div class="conversion-tour-copy">
+                    <h2 id="consulta-tour-title">Planea tu visita</h2>
+                    <p>Si ya tienes una fecha o sabes cuántas personas van, añade esos datos a tu consulta. También puedes preguntar sin completar nada.</p>
+                    <p class="conversion-practical">Confirma el punto de encuentro, transporte e inclusiones con nuestro equipo.</p>
+                    <a class="conversion-reviews" href="/#testimonios">Leer opiniones de viajeros →</a>
+                </div>
+                <form class="conversion-query-form" data-tour-query data-tour-title="Aguas Termales de Atotonilco: Spa Natural en la Selva desde Puerto Escondido" data-tour-key="aguas-termales-atotonilco-oaxaca" data-moon-sensitive="false" hidden>
+                    <div class="conversion-query-fields">
+                        <div class="form-group"><label for="tour-query-date">Fecha de interés (opcional)</label><input class="form-control" type="date" id="tour-query-date"></div>
+                        <div class="form-group"><label for="tour-query-guests">Personas (opcional)</label><select class="form-control" id="tour-query-guests"><option value="">Aún no lo sé</option><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option><option value="6">6 a 10 personas</option><option value="11">Más de 10 personas</option></select></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary conversion-query-submit">Preparar consulta en WhatsApp →</button>
+                    <p class="conversion-query-hint">Tú decides si envías el mensaje. La reserva se confirma con nuestro equipo.</p>
+                </form>
+                <noscript><a href="https://wa.me/529541611334?text=%C2%A1Hola%2C%20Para%C3%ADso%20Laguna%21%20Me%20gustar%C3%ADa%20consultar%20las%20opciones%2C%20precios%20y%20disponibilidad%20de%20sus%20experiencias." target="_blank" rel="noopener noreferrer">Prefiero escribir directamente</a></noscript>
             </section>
 
             <!-- Main Content (SEO Dense) -->
@@ -482,12 +504,12 @@
     </div>
 
     <!-- Scripts -->
-    <script src="/app.js?v=2.8.5"></script>
+    <script src="/app.js?v=2.9.0"></script>
 
     <!-- Persistent Mobile WhatsApp CTA -->
-    <a href="https://wa.me/529541611334?text=%C2%A1Hola%20Para%C3%ADso%20Laguna%21%20%E2%99%A8%EF%B8%8F%20Quiero%20reservar%20el%20tour%20a%20las%20Aguas%20Termales%20de%20Atotonilco.%20%C2%BFQu%C3%A9%20d%C3%ADas%20hay%20salidas%3F" target="_blank" rel="noopener noreferrer" class="mobile-sticky-cta" aria-label="Reservar por WhatsApp">
+    <a href="https://wa.me/529541611334?text=%C2%A1Hola%20Para%C3%ADso%20Laguna%21%20%E2%99%A8%EF%B8%8F%20Quiero%20reservar%20el%20tour%20a%20las%20Aguas%20Termales%20de%20Atotonilco.%20%C2%BFQu%C3%A9%20d%C3%ADas%20hay%20salidas%3F" target="_blank" rel="noopener noreferrer" class="mobile-sticky-cta" aria-label="Consultar por WhatsApp">
         <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.324 5.328 0 11.832 0c3.152.001 6.116 1.229 8.349 3.463 2.233 2.235 3.46 5.201 3.46 8.354-.003 6.507-5.329 11.83-11.833 11.83-2.007-.001-3.98-.512-5.724-1.488L0 24zm6.09-3.722c1.677.995 3.325 1.52 5.679 1.522 5.378 0 9.756-4.374 9.759-9.754.002-2.607-1.012-5.059-2.857-6.905C16.828 3.292 14.382 2.28 11.782 2.28c-5.38 0-9.759 4.374-9.762 9.754-.001 2.254.587 4.453 1.705 6.382l-.991 3.614 3.708-.972z"/></svg>
-        <span>Reservar por WhatsApp</span>
+        <span>Consultar por WhatsApp</span>
     </a>
 </body>
 </html>

@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=2.8.5">
+    <link rel="stylesheet" href="/styles.css?v=2.9.0">
     <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 
     <!-- JSON-LD Schema: TouristTrip + FAQPage + BreadcrumbList -->
@@ -241,11 +241,33 @@
                     <div><strong>📍 Departure</strong><span>Puerto Escondido</span></div>
                     </div>
                     <p class="tour-hero-includes">Includes: Scenic horseback ride section, traveler insurance, certified local guide, roundtrip hotel transport.</p>
+                    <p class="conversion-tour-price"><strong>Price and availability</strong> · Ask for a quote for your visit. Our team confirms price, transport and availability on WhatsApp.</p>
                     <a href="https://wa.me/529541611334?text=Hello%20Para%C3%ADso%20Laguna%21%20%E2%99%A8%EF%B8%8F%20I%20want%20to%20book%20the%20Atotonilco%20Hot%20Springs%20Tour.%20Which%20days%20are%20available%3F" target="_blank" rel="noopener noreferrer" class="btn-hero btn-hero-primary">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.324 5.328 0 11.832 0c3.152.001 6.116 1.229 8.349 3.463 2.233 2.235 3.46 5.201 3.46 8.354-.003 6.507-5.329 11.83-11.833 11.83-2.007-.001-3.98-.512-5.724-1.488L0 24zm6.09-3.722c1.677.995 3.325 1.52 5.679 1.522 5.378 0 9.756-4.374 9.759-9.754.002-2.607-1.012-5.059-2.857-6.905C16.828 3.292 14.382 2.28 11.782 2.28c-5.38 0-9.759 4.374-9.762 9.754-.001 2.254.587 4.453 1.705 6.382l-.991 3.614 3.708-.972z"/></svg>
-                        Book via WhatsApp
+                        Ask about price &amp; availability
                     </a>
+                    <a class="conversion-tour-jump" href="#consulta-tour">Add date and guests →</a>
                 </div>
+            </section>
+
+
+            <section class="conversion-tour-panel" id="consulta-tour" aria-labelledby="consulta-tour-title">
+                <div class="conversion-tour-copy">
+                    <h2 id="consulta-tour-title">Plan your visit</h2>
+                    <p>If you have a date or know your group size, add those details to your inquiry. You can also ask without filling anything in.</p>
+                    <p class="conversion-practical">Confirm meeting point, transport and inclusions with our team.</p>
+                    <a class="conversion-reviews" href="/en/#testimonios">Read traveler reviews →</a>
+                </div>
+                <form class="conversion-query-form" data-tour-query data-tour-title="Atotonilco Hot Springs near Puerto Escondido: Open-Air Jungle Spa" data-tour-key="atotonilco-hot-springs-oaxaca" data-moon-sensitive="false" hidden>
+                    <div class="conversion-query-fields">
+                        <div class="form-group"><label for="tour-query-date">Preferred date (optional)</label><input class="form-control" type="date" id="tour-query-date"></div>
+                        <div class="form-group"><label for="tour-query-guests">Guests (optional)</label><select class="form-control" id="tour-query-guests"><option value="">Not sure yet</option><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 to 10 guests</option><option value="11">More than 10 guests</option></select></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary conversion-query-submit">Prepare WhatsApp inquiry →</button>
+                    <p class="conversion-query-hint">You decide whether to send the message. Our team confirms your booking.</p>
+                </form>
+                <noscript><a href="https://wa.me/529541611334?text=Hello%2C%20Para%C3%ADso%20Laguna%21%20I%20would%20like%20to%20ask%20about%20your%20experiences%2C%20prices%20and%20availability." target="_blank" rel="noopener noreferrer">I prefer to message directly</a></noscript>
             </section>
 
             <!-- Main Content (SEO Dense) -->
@@ -482,12 +504,12 @@
     </div>
 
     <!-- Scripts -->
-    <script src="/app.js?v=2.8.5"></script>
+    <script src="/app.js?v=2.9.0"></script>
 
     <!-- Persistent Mobile WhatsApp CTA -->
-    <a href="https://wa.me/529541611334?text=Hello%20Para%C3%ADso%20Laguna%21%20%E2%99%A8%EF%B8%8F%20I%20want%20to%20book%20the%20Atotonilco%20Hot%20Springs%20Tour.%20Which%20days%20are%20available%3F" target="_blank" rel="noopener noreferrer" class="mobile-sticky-cta" aria-label="Book on WhatsApp">
+    <a href="https://wa.me/529541611334?text=Hello%20Para%C3%ADso%20Laguna%21%20%E2%99%A8%EF%B8%8F%20I%20want%20to%20book%20the%20Atotonilco%20Hot%20Springs%20Tour.%20Which%20days%20are%20available%3F" target="_blank" rel="noopener noreferrer" class="mobile-sticky-cta" aria-label="Ask on WhatsApp">
         <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.324 5.328 0 11.832 0c3.152.001 6.116 1.229 8.349 3.463 2.233 2.235 3.46 5.201 3.46 8.354-.003 6.507-5.329 11.83-11.833 11.83-2.007-.001-3.98-.512-5.724-1.488L0 24zm6.09-3.722c1.677.995 3.325 1.52 5.679 1.522 5.378 0 9.756-4.374 9.759-9.754.002-2.607-1.012-5.059-2.857-6.905C16.828 3.292 14.382 2.28 11.782 2.28c-5.38 0-9.759 4.374-9.762 9.754-.001 2.254.587 4.453 1.705 6.382l-.991 3.614 3.708-.972z"/></svg>
-        <span>Book on WhatsApp</span>
+        <span>Ask on WhatsApp</span>
     </a>
 </body>
 </html>
