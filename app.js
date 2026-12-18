@@ -1828,6 +1828,62 @@ function posadaStar() {
     return ornament;
 }
 
+// Reflections are drawn once per size, independently of the lunar forecast.
+function lagoonReflections(section) {
+    const layer = document.createElement('canvas');
+    layer.className = 'posada-water';
+    layer.setAttribute('aria-hidden', 'true');
+    const paint = () => {
+        const ctx = layer.getContext('2d');
+        if (!ctx) return;
+        const w = section.clientWidth, h = section.clientHeight;
+        if (!w || !h) return;
+        layer.width = w;
+        layer.height = h;
+        let seed = 127;
+        const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+        const mobile = w <= 768;
+        for (let i = 0; i < Math.min(w * .7, 620); i++) {
+            const x = random() * w;
+            const wave = .42 + .055 * Math.sin(x / w * 8);
+            const y = h * (wave + (random() - .5) * random() * .45);
+            const size = .45 + random() ** 4 * 2.2;
+            ctx.globalAlpha = (x < w * (mobile ? .54 : .42) ? .17 : .85) * random();
+            ctx.fillStyle = i % 6 ? '#78fff8' : '#fff5bd';
+            ctx.shadowColor = '#00eeff';
+            ctx.shadowBlur = 5;
+            ctx.beginPath();
+            ctx.ellipse(x, y, size * 1.6, size * .64, -.14, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    };
+    const observer = new ResizeObserver(paint);
+    const ripple = event => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
+            event.target.closest('a,button,input,select,textarea') || !layer.animate) return;
+        const rect = section.getBoundingClientRect();
+        const ring = document.createElement('span');
+        ring.className = 'posada-ripple';
+        ring.style.left = event.clientX - rect.left + 'px';
+        ring.style.top = event.clientY - rect.top + 'px';
+        section.append(ring);
+        const pulse = ring.animate([{transform:'scale(.1)',opacity:.95},{transform:'scale(1)',opacity:0}],
+            {duration:1050,easing:'ease-out'});
+        pulse.onfinish = pulse.oncancel = () => ring.remove();
+    };
+    return active => {
+        if (active && !layer.isConnected) {
+            section.append(layer);
+            observer.observe(section);
+            section.addEventListener('pointerdown', ripple, {passive:true});
+        } else if (!active) {
+            observer.disconnect();
+            layer.remove();
+            section.removeEventListener('pointerdown', ripple);
+        }
+    };
+}
+
 // Medianoche en Oaxaca (UTC−06 en ambas fechas). También actualiza pestañas abiertas.
 const HOLIDAY_ENABLED = true;
 function initLagoonSeason(lang) {
@@ -1851,6 +1907,11 @@ function initLagoonSeason(lang) {
     const label = document.createElement('strong');
     label.textContent = action;
     const ornament = posadaStar();
+    const water = 'ResizeObserver' in window ? lagoonReflections(hero.closest('.hero')) : null;
+    const garland = document.createElement('span');
+    garland.className = 'posada-glass';
+    garland.setAttribute('aria-hidden', 'true');
+    garland.innerHTML = '<i></i><i></i><i></i><i></i>';
     const greeting = document.createElement('span');
     greeting.textContent = welcome;
     banner.append(greeting, label);
@@ -1860,8 +1921,9 @@ function initLagoonSeason(lang) {
         const now = Date.now();
         const active = now >= start && now < end;
         document.documentElement.classList.toggle('lagoon-holidays', active);
-        if (active && !banner.isConnected) hero.prepend(ornament, banner);
-        if (!active) { banner.remove(); ornament.remove(); }
+        if (active && !banner.isConnected) hero.prepend(garland, ornament, banner);
+        if (!active) { banner.remove(); ornament.remove(); garland.remove(); }
+        water?.(active);
         const delay = (active ? end : start) - now;
         if (delay > 0 && delay <= 2147483647) timer = setTimeout(refresh, delay);
     }
