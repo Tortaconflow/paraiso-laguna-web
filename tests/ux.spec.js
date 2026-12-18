@@ -106,8 +106,7 @@ test.describe('A1 · Predictor lunar por fecha', () => {
     test('la fase mostrada coincide con la del widget del hero para hoy', async ({ page }) => {
         await ir(page, '/');
         const hoy = await page.evaluate(() => {
-            const n = new Date();
-            return new Date(n.getTime() - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+            return oaxacaToday();
         });
         const faseWidget = (await page.locator('#moon-phase').innerText()).trim();
         await page.locator('#booking-date').scrollIntoViewIfNeeded();
@@ -121,8 +120,7 @@ test.describe('A1 · Predictor lunar por fecha', () => {
         const min = await page.locator('#booking-date').getAttribute('min');
         expect(min).toBeTruthy();
         const hoy = await page.evaluate(() => {
-            const n = new Date();
-            return new Date(n.getTime() - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+            return oaxacaToday();
         });
         expect(min).toBe(hoy);
     });
@@ -351,10 +349,11 @@ test.describe('Filtro de experiencias', () => {
 
         const estado = page.locator('#exp-filter-status');
         await expect(estado).toBeVisible();
-        await expect(estado).toContainText('2');
+        await expect(estado).toContainText('5 de 11');
 
-        // Las expediciones de dia completo no deben seguir visibles bajo filtro
-        await expect(page.locator('#secondary-tours-wrapper')).toBeHidden();
+        // Incluir las experiencias secundarias que sí corresponden a la categoría.
+        await expect(page.locator('#tour-card-laguna-sunset')).toBeVisible();
+        await expect(page.locator('#tour-card-cascadas')).toBeHidden();
 
         await estado.locator('button').click();
         await expect(estado).toBeHidden();
@@ -558,7 +557,7 @@ test.describe('v2.8 · Codificación limpia, tarjetas mobile-first y sticky inte
         await expect(sticky).toHaveCSS('pointer-events', 'auto');
 
         // 2. CTA oculto al enfocar un campo de #whatsapp-booking-form
-        const nameInput = page.locator('#whatsapp-booking-form #booking-name');
+        const nameInput = page.locator('#whatsapp-booking-form #booking-experience');
         await nameInput.scrollIntoViewIfNeeded();
         await nameInput.focus();
         await expect(sticky).toHaveCSS('opacity', '0');

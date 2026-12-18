@@ -63,10 +63,12 @@ for (const vp of viewports) {
 
         test('el formulario genera un enlace de WhatsApp', async ({ page, context }) => {
             await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+            await page.locator('#whatsapp-booking-form details summary').click();
             await page.locator('#booking-name').scrollIntoViewIfNeeded();
             await page.fill('#booking-name', 'Prueba QA');
             await page.selectOption('#booking-experience', { index: 1 });
-            await page.fill('#booking-date', '2027-01-15');
+            await page.fill('#booking-date', await page.locator('#booking-date').getAttribute('min'));
+            await context.route('https://api.whatsapp.com/**', route => route.fulfill({status:200,body:'QA only'}));
             const popupPromise = context.waitForEvent('page');
             await page.locator('#whatsapp-booking-form button[type="submit"]').click();
             const popup = await popupPromise;
