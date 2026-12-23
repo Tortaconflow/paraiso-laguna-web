@@ -1233,7 +1233,16 @@ function openTourModal(tourKey) {
             modal.classList.add('active');
             /* El foco entraba y se quedaba en <body>: se lleva al cerrar del dialogo. */
             const firstStop = document.getElementById('modal-close');
-            if (firstStop) firstStop.focus();
+            /* La transicion tambien anima visibility: los primeros cuadros el boton
+               sigue oculto y rechaza el foco, asi que se reintenta hasta 30 cuadros. */
+            const enfocar = (intentos) => {
+                if (!firstStop || !modal.classList.contains('active')) return;
+                firstStop.focus();
+                if (document.activeElement !== firstStop && intentos > 0) {
+                    requestAnimationFrame(() => enfocar(intentos - 1));
+                }
+            };
+            enfocar(30);
         }, 10);
     }
 

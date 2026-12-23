@@ -86,8 +86,12 @@ for (const vp of viewports) {
 test.describe('Conversión móvil (barra sticky)', () => {
     test.use({ viewport: { width: 375, height: 667 } });
 
-    test('la barra sticky de WhatsApp es visible y la burbuja flotante no', async ({ page }) => {
+    test('la barra sticky de WhatsApp releva al boton de la portada y la burbuja flotante no aparece', async ({ page }) => {
         await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+        // Mientras se ve el boton principal, la barra se retira para no duplicarlo
+        await expect(page.locator('#hero-btn-primary')).toBeInViewport();
+        await expect(page.locator('.mobile-sticky-cta')).toBeHidden();
+        await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
         await expect(page.locator('.mobile-sticky-cta')).toBeVisible();
         await expect(page.locator('.wa-widget-container')).toBeHidden();
     });
