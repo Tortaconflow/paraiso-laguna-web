@@ -360,6 +360,40 @@ test.describe('Filtro de experiencias', () => {
         await expect(estado).toBeHidden();
         await expect(page.locator('#secondary-tours-wrapper')).toBeVisible();
     });
+
+    for (const [nombre, viewport] of [['celular', { width: 375, height: 667 }], ['escritorio', { width: 1280, height: 720 }]]) {
+        test(`las tarjetas filtradas no dejan hueco en ${nombre}`, async ({ page }) => {
+            await page.setViewportSize(viewport);
+            const casos = {
+                adventure: ['tour-card-kayak', 'tour-card-chacahua'],
+                nature: ['tour-card-turtles', 'tour-card-dolphins'],
+                night: ['tour-card-biolum', 'tour-card-horse'],
+            };
+            for (const ruta of ['/', '/en/', '/fr/']) {
+                await ir(page, ruta);
+                const tarjetas = page.locator('#grid-tours-wrapper .exp-card');
+                for (const [filtro, ids] of Object.entries(casos)) {
+                    await page.locator(`#exp-category-filters .filter-btn[onclick*="'${filtro}'"]`).click();
+                    await expect(tarjetas.filter({ visible: true })).toHaveCount(2);
+                    for (const id of ids) await expect(page.locator('#' + id)).toBeVisible();
+                    // La primera tarjeta visible arranca donde arranca la rejilla
+                    const hueco = await page.evaluate(() => {
+                        const g = document.querySelector('#grid-tours-wrapper');
+                        const c = [...g.querySelectorAll('.exp-card')].filter(e => e.offsetHeight);
+                        return Math.min(...c.map(e => e.offsetTop)) - g.offsetTop;
+                    });
+                    expect(Math.abs(hueco)).toBeLessThan(60);
+                }
+            }
+        });
+    }
+
+    test('cambiar rapido de filtro no esconde tarjetas que deben verse', async ({ page }) => {
+        await ir(page, '/');
+        await page.evaluate(() => { filterExperiences('adventure'); filterExperiences('all'); });
+        await page.waitForTimeout(500);
+        await expect(page.locator('#grid-tours-wrapper .exp-card').filter({ visible: true })).toHaveCount(6);
+    });
 });
 
 // ---------------------------------------------------------------------------

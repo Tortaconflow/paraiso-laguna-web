@@ -1495,7 +1495,11 @@ function filterExperiences(category) {
             card.style.transform = 'translateY(20px)';
             card.setAttribute('aria-hidden', 'true');
             setTimeout(() => {
-                card.style.display = 'none';
+                /* Si el filtro cambio durante la transicion, esta tarjeta ya
+                   debe verse. El CSS lleva "display: flex !important": sin
+                   igualar la prioridad quedaba invisible ocupando su hueco. */
+                if (card.dataset.filteredOut !== 'true') return;
+                card.style.setProperty('display', 'none', 'important');
             }, 300);
         }
     });
