@@ -4961,3 +4961,753 @@ body.ui-overlay-open .wa-widget-container { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .lagoon-holidays .posada-star { animation: none; }
 }
+
+
+/* ==========================================================================
+   v2.9 · LA FOTO MANDA
+   Paleta de marca: Laguna Nocturna #0A1E26, Pacífico Profundo #043549,
+   Bruma #F3F7F9, Marea (texto) var(--accent-cyan-text). Sin naranja fuera del logo.
+   ========================================================================== */
+:root {
+    --noche: #0A1E26;
+    --pacifico: #043549;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Encabezados de sección alineados a la izquierda --- */
+#experiencias > h2,
+#paquetes > h2,
+#galeria > h2,
+#nosotros > h2,
+.day-head h2 {
+    text-align: left;
+    max-width: 18ch;
+    margin: 0 0 1rem 0;
+    font-size: clamp(2rem, 4.6vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+#experiencias > .section-subtitle-center,
+#paquetes > .section-subtitle-center,
+#galeria > .section-subtitle-center,
+#nosotros > .section-subtitle-center {
+    text-align: left !important;
+    margin: 0 0 2rem 0 !important;
+    max-width: 60ch !important;
+    font-size: 1.0625rem;
+    font-weight: 400 !important;
+}
+
+/* --- Botones y filtros: un solo color de acción --- */
+.btn-primary {
+    background: var(--accent-cyan-text);
+    box-shadow: 0 8px 24px rgba(4, 53, 73, 0.22);
+}
+
+.btn-primary:hover {
+    background: var(--pacifico);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(4, 53, 73, 0.28);
+}
+
+#exp-category-filters {
+    margin: 0 0 2rem 0 !important;
+}
+
+.gallery-filters {
+    justify-content: flex-start;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid rgba(10, 30, 38, 0.22);
+    color: var(--text-primary);
+    min-height: 2.75rem;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.filter-btn:hover {
+    background: rgba(10, 30, 38, 0.07);
+    border-color: var(--noche);
+    box-shadow: none;
+}
+
+.filter-btn.active {
+    background: var(--noche);
+    border-color: var(--noche);
+    box-shadow: none;
+}
+
+/* --- Tours principales: foto alta con el nombre encima --- */
+#grid-tours-wrapper {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem 1.5rem;
+}
+
+#grid-tours-wrapper .exp-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    transform: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+#grid-tours-wrapper .exp-card .exp-img-container {
+    grid-area: 1 / 1;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 5;
+    margin: 0 !important;
+    border-radius: 1rem !important;
+}
+
+#grid-tours-wrapper .exp-card .exp-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 900ms var(--ease-out);
+}
+
+#grid-tours-wrapper .exp-card:hover .exp-img {
+    transform: scale(1.04);
+}
+
+#grid-tours-wrapper .exp-card .exp-img-container::after {
+    background: linear-gradient(180deg, rgba(10, 30, 38, 0.38) 0%, transparent 26%, transparent 48%, rgba(10, 30, 38, 0.86) 100%) !important;
+    opacity: 1 !important;
+}
+
+#grid-tours-wrapper .exp-card .exp-badge-float {
+    position: absolute;
+    display: flex;
+    gap: 0.5rem;
+    top: 1rem !important;
+    left: 1rem !important;
+    right: 1rem !important;
+    justify-content: flex-start;
+    z-index: 2;
+}
+
+#grid-tours-wrapper .exp-card .exp-badge-item {
+    padding: 0.25rem 0.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(10, 30, 38, 0.66);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #F3F7F9;
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+#grid-tours-wrapper .exp-card h3 {
+    grid-area: 1 / 1;
+    align-self: end;
+    z-index: 2;
+    margin: 0 !important;
+    padding: 1.5rem;
+    color: #F3F7F9 !important;
+    font-size: clamp(1.625rem, 2.4vw, 2rem) !important;
+    line-height: 1.1 !important;
+    pointer-events: none;
+}
+
+#grid-tours-wrapper .exp-card > p {
+    grid-row: 2;
+    margin: 1rem 0 0.75rem 0 !important;
+    font-size: 1rem !important;
+}
+
+#grid-tours-wrapper .exp-card .exp-hover-drawer {
+    grid-row: 3;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 0 1rem 0 !important;
+}
+
+#grid-tours-wrapper .exp-card .exp-drawer-spec-item {
+    font-size: 0.875rem !important;
+}
+
+#grid-tours-wrapper .exp-card .exp-card-actions {
+    grid-row: 4;
+    align-self: end;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0;
+    justify-content: flex-start !important;
+    gap: 1rem !important;
+}
+
+#grid-tours-wrapper .exp-card .exp-link {
+    background: var(--accent-cyan-text);
+    color: #fff !important;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: background-color 200ms ease;
+}
+
+#grid-tours-wrapper .exp-card .exp-link:hover {
+    background: var(--pacifico);
+}
+
+#grid-tours-wrapper .exp-card .exp-details-link {
+    font-size: 0.9375rem !important;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+}
+
+/* --- Rutas de día completo: 2 arriba, 3 abajo, sin huecos --- */
+.secondary-experiences-title {
+    text-align: left !important;
+    margin: 5rem 0 2rem 0 !important;
+}
+
+.secondary-experiences-title p {
+    margin: 0.5rem 0 0 0 !important;
+    font-weight: 400 !important;
+}
+
+.secondary-experiences-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 1.5rem !important;
+}
+
+.sec-exp-card {
+    grid-column: span 2;
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 12px 32px rgba(10, 30, 38, 0.08);
+}
+
+.sec-exp-card:nth-child(-n+2) {
+    grid-column: span 3;
+}
+
+.sec-exp-card:nth-child(-n+2) .sec-card-media {
+    height: 20rem;
+}
+
+.sec-exp-card:hover {
+    transform: none;
+    box-shadow: 0 16px 40px rgba(10, 30, 38, 0.16);
+}
+
+.sec-exp-card:hover .sec-card-img {
+    transform: scale(1.04);
+}
+
+.sec-exp-card:hover .sec-card-more {
+    color: var(--pacifico);
+}
+
+.sec-card-badge {
+    background: rgba(10, 30, 38, 0.72);
+    border: 0;
+    box-shadow: none;
+    font-weight: 500;
+    letter-spacing: 0;
+    font-size: 0.8125rem;
+}
+
+.sec-card-tag {
+    color: var(--accent-cyan-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.sec-card-more {
+    color: var(--accent-cyan-text);
+}
+
+.sec-card-route {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.sec-card-route span + span::before {
+    content: '';
+    display: inline-block;
+    width: 1rem;
+    height: 1px;
+    margin-right: 0.35rem;
+    vertical-align: middle;
+    background: currentColor;
+}
+
+/* --- Un día en la laguna: la pieza de firma --- */
+.day-strip {
+    background: linear-gradient(180deg, var(--pacifico) 0%, var(--noche) 60%);
+    color: #F3F7F9;
+    padding: 5rem 0;
+    margin: 4rem 0;
+}
+
+.day-head {
+    max-width: 1200px;
+    margin: 0 auto 2.5rem auto;
+    padding: 0 1.5rem;
+}
+
+.day-head h2 {
+    color: #F3F7F9;
+    max-width: 22ch;
+}
+
+.day-head p {
+    max-width: 52ch;
+    margin: 0;
+    color: #C3D3DA;
+    font-size: 1.0625rem;
+}
+
+.day-track {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0 0.5rem;
+    list-style: none;
+}
+
+.day-moment {
+    flex: 1 1 0;
+    min-width: 0;
+    height: min(38rem, 78vh);
+    transition: flex-grow 700ms var(--ease-out);
+}
+
+.day-moment a {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    color: #F3F7F9;
+    text-decoration: none;
+}
+
+.day-moment img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.day-moment a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(10, 30, 38, 0.9) 100%);
+}
+
+.day-copy {
+    position: absolute;
+    z-index: 1;
+    left: 1.5rem;
+    bottom: 1.5rem;
+    width: min(15rem, calc(100% - 3rem));
+    display: grid;
+    gap: 0.25rem;
+}
+
+.day-when {
+    font-size: 0.9375rem;
+    color: #DCE7EB;
+}
+
+.day-copy strong {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.day-tour {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+}
+
+.day-moment a:focus-visible,
+.day-track:focus-visible {
+    outline: 3px solid #F3F7F9;
+    outline-offset: -5px;
+    border-radius: 0.75rem;
+}
+
+@media (min-width: 901px) {
+    .day-moment:hover,
+    .day-moment:focus-within {
+        flex-grow: 2.1;
+    }
+}
+
+@media (max-width: 900px) {
+    .day-track {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 1.25rem;
+        padding: 0 1.25rem 0.75rem 1.25rem;
+        gap: 0.75rem;
+        scrollbar-width: thin;
+        scrollbar-color: #5C7A86 transparent;
+    }
+
+    .day-moment {
+        flex: 0 0 min(74vw, 20rem);
+        height: 27rem;
+        scroll-snap-align: start;
+    }
+}
+
+/* --- Paquetes: cada uno abre con su foto --- */
+.pkg-grid {
+    gap: 1.5rem;
+}
+
+.pkg-card {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    overflow: hidden;
+    background: #FDFEFE;
+    border: 0;
+    border-radius: 1.25rem;
+    box-shadow: 0 12px 32px rgba(10, 30, 38, 0.08);
+}
+
+.pkg-photo {
+    display: block;
+    width: calc(100% + 3rem);
+    max-width: none;
+    height: 15rem;
+    margin: 0 -1.5rem 1.5rem -1.5rem;
+    object-fit: cover;
+}
+
+.pkg-card .exp-tag {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--accent-cyan-text);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.pkg-card h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.75rem;
+    margin: 0.25rem 0 0.75rem 0;
+}
+
+.pkg-featured {
+    background: var(--noche);
+    box-shadow: 0 16px 40px rgba(10, 30, 38, 0.24);
+}
+
+.pkg-featured h3 {
+    color: #F3F7F9;
+}
+
+.pkg-featured .exp-tag,
+.pkg-featured > p,
+.pkg-featured .pkg-list li {
+    color: #C3D3DA;
+}
+
+.pkg-featured .pkg-btn {
+    background: #F3F7F9;
+    color: var(--noche);
+    box-shadow: none;
+}
+
+.pkg-featured .pkg-btn:hover {
+    background: #DCE7EB;
+}
+
+.pkg-flag {
+    top: 1rem;
+    left: 1rem;
+    transform: none;
+    background: #F3F7F9;
+    color: var(--noche);
+    box-shadow: none;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+/* --- Galería: mosaico cerrado, pie siempre legible --- */
+.gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(11rem, 20vw, 17.5rem);
+    grid-auto-flow: dense;
+    gap: 0.5rem;
+}
+
+.gallery-item {
+    grid-column: span var(--fill, 1);
+    border-radius: 0.5rem;
+    box-shadow: none;
+}
+
+.gallery-item.mosaic-lead {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.gallery-item.mosaic-tall {
+    grid-row: span 2;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+.gallery-overlay {
+    opacity: 1;
+    align-items: flex-start;
+    text-align: left;
+    padding: 1rem;
+    background: linear-gradient(to top, rgba(10, 30, 38, 0.84) 0%, rgba(10, 30, 38, 0) 55%);
+    backdrop-filter: none;
+}
+
+.gallery-overlay p {
+    transform: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.gallery-overlay span.photo-tag {
+    display: none;
+}
+
+/* --- Nosotros: texto abierto en vez de cajas --- */
+#nosotros .trust-bar {
+    justify-content: flex-start;
+    margin: 0 0 3rem 0;
+    padding: 0;
+    max-width: none;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+
+.why-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.why-card {
+    padding: 1.25rem 0 0 0;
+    background: none;
+    border: 0;
+    border-top: 2px solid var(--noche);
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.why-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.why-card h3 {
+    font-size: 1.25rem;
+}
+
+.stats-strip {
+    border: 0;
+    border-radius: 1.25rem;
+    background: var(--noche);
+    box-shadow: none;
+}
+
+.stat-item strong {
+    color: #F3F7F9;
+}
+
+.stat-item span {
+    color: #C3D3DA;
+}
+
+@media (max-width: 1024px) {
+    #grid-tours-wrapper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery-filters {
+        justify-content: flex-start !important;
+        padding: 0 !important;
+    }
+
+    #grid-tours-wrapper {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 2.5rem !important;
+    }
+
+    #grid-tours-wrapper .exp-card .exp-img-container {
+        aspect-ratio: 1 / 1;
+        height: auto !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    /* Rutas de día completo en fila: foto a la izquierda, texto a la derecha */
+    .secondary-experiences-title {
+        margin-top: 3.5rem !important;
+    }
+
+    .secondary-experiences-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 0.75rem !important;
+    }
+
+    .sec-exp-card,
+    .sec-exp-card:nth-child(-n+2) {
+        grid-column: auto;
+        display: grid;
+        grid-template-columns: 38% minmax(0, 1fr);
+        min-height: 10rem;
+    }
+
+    .sec-exp-card .sec-card-media,
+    .sec-exp-card:nth-child(-n+2) .sec-card-media {
+        height: 100%;
+    }
+
+    .sec-exp-card .sec-card-img {
+        position: absolute;
+        inset: 0;
+    }
+
+    .sec-exp-card .sec-card-badge {
+        inset: auto 0.5rem 0.5rem 0.5rem;
+        padding: 0;
+        background: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        line-height: 1.3;
+    }
+
+    .sec-exp-card .sec-card-body {
+        padding: 1rem;
+        justify-content: center;
+    }
+
+    .sec-exp-card .sec-card-body p,
+    .sec-exp-card .sec-card-route {
+        display: none;
+    }
+
+    .sec-exp-card .sec-card-header h4 {
+        font-size: 1.125rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .sec-exp-card .sec-card-footer {
+        padding: 0;
+        border: 0;
+    }
+
+    .day-strip {
+        padding: 3.5rem 0;
+        margin: 2rem 0;
+    }
+
+    .day-head {
+        padding: 0 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-rows: 44vw !important;
+        gap: 0.375rem !important;
+    }
+
+    .gallery-item {
+        grid-column: span var(--fill-m, 1) !important;
+    }
+
+    .gallery-item.mosaic-lead {
+        grid-column: span 2 !important;
+        grid-row: span 2 !important;
+    }
+
+    .gallery-item.mosaic-tall {
+        grid-row: span 2 !important;
+    }
+
+    .gallery-overlay {
+        padding: 0.75rem;
+    }
+
+    .gallery-overlay p {
+        font-size: 0.8125rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .why-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .day-moment,
+    #grid-tours-wrapper .exp-card .exp-img {
+        transition: none;
+    }
+
+    .gallery-item {
+        animation: none;
+    }
+}
+
+/* La capa de temporada no debe volver a encajonar las tarjetas */
+html body #experiencias #grid-tours-wrapper .glass-card.exp-card {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: none !important;
+}
+
+@media (min-width: 1025px) {
+    #nosotros .why-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+}

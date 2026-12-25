@@ -50,7 +50,7 @@
     <link rel="preload" href="/assets/images/logo.jpg" as="image" type="image/jpeg">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="/styles.css?v=2.8.5">
+    <link rel="stylesheet" href="/styles.css?v=2.9.0">
     
     <!-- Favicon (Prepared for custom asset) -->
     <link rel="icon" type="image/png" href="/assets/images/favicon.png">
@@ -430,7 +430,7 @@
                     <li><span>Phase lunaire</span><strong id="moon-phase">—</strong></li>
                     <li><span>Potentiel lumineux</span><strong id="glow-potential">—</strong></li>
                 </ul>
-                <div class="hero-live-widget-action" onclick="event.preventDefault(); event.stopPropagation(); document.getElementById('contacto').scrollIntoView({behavior:'smooth'}); setTimeout(()=>document.getElementById('booking-date').focus(), 600);">📅 Vérifier ma date de voyage ➔</div>
+                <div class="hero-live-widget-action" onclick="event.preventDefault(); event.stopPropagation(); document.getElementById('contacto').scrollIntoView({behavior:'smooth'}); setTimeout(()=>document.getElementById('booking-date').focus(), 600);">Vérifier ma date de voyage</div>
             </a>
 
             <a href="#experiencias" class="hero-scroll-cue" aria-label="Défiler pour découvrir les excursions">
@@ -450,10 +450,10 @@
 
             <!-- Experiences Category Filters -->
             <div class="gallery-filters" id="exp-category-filters" style="margin-top: -1.5rem; margin-bottom: 3rem;">
-                <button type="button" class="filter-btn active" onclick="filterExperiences('all')">🌴 Toutes les excursions</button>
-                <button type="button" class="filter-btn" onclick="filterExperiences('nature')">🐢 Faune & Nature</button>
-                <button type="button" class="filter-btn" onclick="filterExperiences('adventure')">🛶 Aventure & Kayak</button>
-                <button type="button" class="filter-btn" onclick="filterExperiences('night')">🌌 Nuit & Coucher du Soleil</button>
+                <button type="button" class="filter-btn active" onclick="filterExperiences('all')">Toutes les excursions</button>
+                <button type="button" class="filter-btn" onclick="filterExperiences('nature')">Faune & Nature</button>
+                <button type="button" class="filter-btn" onclick="filterExperiences('adventure')">Aventure & Kayak</button>
+                <button type="button" class="filter-btn" onclick="filterExperiences('night')">Nuit & Coucher du Soleil</button>
             </div>
 
             <div class="experiences-grid" id="grid-tours-wrapper">
@@ -464,23 +464,22 @@
                              srcset="/assets/images/tours/bioluminiscencia/bioluminiscencia-laguna-manialtepec-400w.webp 400w,
                                      /assets/images/tours/bioluminiscencia/bioluminiscencia-laguna-manialtepec-800w.webp 800w,
                                      /assets/images/tours/bioluminiscencia/bioluminiscencia-laguna-manialtepec.webp 1200w"
-                             sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 350px"
+                             sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px"
                              alt="Bioluminescence dans la lagune de Manialtepec" class="exp-img" loading="lazy" width="800" height="533">
                         <!-- Floating Spec Badge -->
-                        <div class="exp-badge-float" style="position: absolute; top: 1.5rem; right: 1.5rem; display: flex; gap: 0.5rem; z-index: 2;">
-                            <span class="exp-badge-item" style="background: rgba(5, 19, 26, 0.7); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 30px; font-size: 0.75rem; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,0.15);">🕒 3 Heures</span>
-                            <span class="exp-badge-item" style="background: rgba(29, 112, 184, 0.75); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 30px; font-size: 0.75rem; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,0.15);">🌌 Nuit</span>
+                        <div class="exp-badge-float">
+                            <span class="exp-badge-item">3 Heures</span>
+                            <span class="exp-badge-item">Nuit</span>
                         </div>
                     </div>
-                    <span class="exp-tag">Expérience Nocturne</span>
                     <h3>Bioluminescence Magique</h3>
                     <p>Plongez la main dans l'eau et observez-la scintiller de lumière bleue. Une nuit inoubliable.</p>
                     <div class="exp-card-actions" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 1rem;">
                         <a href="#contacto" onclick="selectTourAndScroll('Tour Bioluminiscencia')" class="exp-link" id="link-quote-biolum" aria-label="Sélectionner la Bioluminescence Magique dans le formulaire">
-                            Demander un devis ➔
+                            Demander un devis
                         </a>
                         <a href="/fr/bioluminescence-oaxaca/" onclick="openTourModal('biolum'); return false;" class="exp-details-link" style="color: var(--accent-cyan); font-size: 0.95rem; font-weight: 600;" aria-label="Voir les détails de la Bioluminescence Magique">
-                            Voir détails ➔
+                            Voir détails
                         </a>
                     </div>
 
@@ -488,9 +487,9 @@
                     <div class="exp-hover-drawer">
                         <div class="exp-drawer-title">Points Forts</div>
                         <ul class="exp-drawer-specs">
-                            <li class="exp-drawer-spec-item">👥 <strong>Capacité :</strong> Max 10-12 personnes par bateau</li>
-                            <li class="exp-drawer-spec-item">🧭 <strong>Guide :</strong> Naturaliste local certifié</li>
-                            <li class="exp-drawer-spec-item">🌱 <strong>Éco-Charte :</strong> Zéro produit chimique polluant</li>
+                            <li class="exp-drawer-spec-item"><strong>Capacité :</strong> Max 10-12 personnes par bateau</li>
+                            <li class="exp-drawer-spec-item"><strong>Guide :</strong> Naturaliste local certifié</li>
+                            <li class="exp-drawer-spec-item"><strong>Éco-Charte :</strong> Zéro produit chimique polluant</li>
                         </ul>
                     </div>
                 </article>
@@ -501,23 +500,22 @@
                         <img src="/assets/images/tours/tortugas/crias-caminando-amanecer.webp"
                              srcset="/assets/images/tours/tortugas/crias-caminando-amanecer-400w.webp 400w,
                                      /assets/images/tours/tortugas/crias-caminando-amanecer.webp 768w"
-                             sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 350px"
+                             sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px"
                              alt="Libération de tortues marines à Oaxaca" class="exp-img" loading="lazy" width="800" height="533">
                         <!-- Floating Spec Badge -->
-                        <div class="exp-badge-float" style="position: absolute; top: 1.5rem; right: 1.5rem; display: flex; gap: 0.5rem; z-index: 2;">
-                            <span class="exp-badge-item" style="background: rgba(5, 19, 26, 0.7); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 30px; font-size: 0.75rem; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,0.15);">🕒 2 Heures</span>
-                            <span class="exp-badge-item" style="background: rgba(242, 142, 43, 0.75); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 30px; font-size: 0.75rem; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,0.15);">🌅 Soirée</span>
+                        <div class="exp-badge-float">
+                            <span class="exp-badge-item">2 Heures</span>
+                            <span class="exp-badge-item">Soirée</span>
                         </div>
                     </div>
-                    <span class="exp-tag sunset">Écologie & Préservation</span>
                     <h3>Libération des Tortues Marines</h3>
                     <p>Accompagnez les bébés tortues vers le Pacifique et soutenez les sanctuaires officiels.</p>
                     <div class="exp-card-actions" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 1rem;">
                         <a href="#contacto" onclick="selectTourAndScroll('Libération des Tortues')" class="exp-link" id="link-quote-turtles" aria-label="Sélectionner la Libération des Tortues dans le formulaire">
-                            Demander un devis ➔
+                            Demander un devis
                         </a>
                         <a href="/fr/liberation-tortues-puerto-escondido/" onclick="openTourModal('tortugas'); return false;" class="exp-details-link" style="color: var(--accent-cyan); font-size: 0.95rem; font-weight: 600;" aria-label="Voir les détails de la Libération des Tortues">
-                            Voir détails ➔
+                            Voir détails
                         </a>
                     </div>
 
@@ -525,9 +523,9 @@
                     <div class="exp-hover-drawer">
                         <div class="exp-drawer-title">Points Forts</div>
                         <ul class="exp-drawer-specs">
-                            <li class="exp-drawer-spec-item">👥 <strong>Capacité :</strong> Groupe intime (Max 8 pers)</li>
-                            <li class="exp-drawer-spec-item">🧭 <strong>Guide :</strong> Biologiste / guide naturaliste certifié</li>
-                            <li class="exp-drawer-spec-item">🌱 <strong>Éco-Empreinte :</strong> Soutien direct aux sanctuaires officiels</li>
+                            <li class="exp-drawer-spec-item"><strong>Capacité :</strong> Groupe intime (Max 8 pers)</li>
+                            <li class="exp-drawer-spec-item"><strong>Guide :</strong> Biologiste / guide naturaliste certifié</li>
+                            <li class="exp-drawer-spec-item"><strong>Éco-Empreinte :</strong> Soutien direct aux sanctuaires officiels</li>
                         </ul>
                     </div>
                 </article>
@@ -539,23 +537,22 @@
                              srcset="/assets/images/tours/delfines-ballenas/ballenas-aereo-1-400w.webp 400w,
                                      /assets/images/tours/delfines-ballenas/ballenas-aereo-1-800w.webp 800w,
                                      /assets/images/tours/delfines-ballenas/ballenas-aereo-1.webp 1080w"
-                             sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 350px"
+                             sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px"
                              alt="Deux baleines à bosse vues du ciel devant Puerto Escondido" class="exp-img" loading="lazy" width="800" height="533">
                         <!-- Floating Spec Badge -->
-                        <div class="exp-badge-float" style="position: absolute; top: 1.5rem; right: 1.5rem; display: flex; gap: 0.5rem; z-index: 2;">
-                            <span class="exp-badge-item" style="background: rgba(5, 19, 26, 0.7); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 30px; font-size: 0.75rem; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,0.15);">🕒 4 Heures</span>
-                            <span class="exp-badge-item" style="background: rgba(46, 196, 182, 0.75); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 30px; font-size: 0.75rem; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,0.15);">🌅 Matin</span>
+                        <div class="exp-badge-float">
+                            <span class="exp-badge-item">4 Heures</span>
+                            <span class="exp-badge-item">Matin</span>
                         </div>
                     </div>
-                    <span class="exp-tag green">Aventure Marine</span>
                     <h3>Dauphins et Baleines</h3>
                     <p>Naviguez sur l'océan Pacifique au lever du soleil aux côtés de dauphins sauvages et de baleines.</p>
                     <div class="exp-card-actions" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 1rem;">
                         <a href="#contacto" onclick="selectTourAndScroll('Avistamiento de Delfines')" class="exp-link" id="link-quote-dolphins" aria-label="Sélectionner Dauphins et Baleines dans le formulaire">
-                            Demander un devis ➔
+                            Demander un devis
                         </a>
                         <a href="/fr/dauphins-baleines-puerto-escondido/" onclick="openTourModal('delfines'); return false;" class="exp-details-link" style="color: var(--accent-cyan); font-size: 0.95rem; font-weight: 600;" aria-label="Voir les détails Dauphins et Baleines">
-                            Voir détails ➔
+                            Voir détails
                         </a>
                     </div>
 
@@ -563,9 +560,9 @@
                     <div class="exp-hover-drawer">
                         <div class="exp-drawer-title">Points Forts</div>
                         <ul class="exp-drawer-specs">
-                            <li class="exp-drawer-spec-item">👥 <strong>Capacité :</strong> Bateau rapide pour 10 pers max</li>
-                            <li class="exp-drawer-spec-item">🧭 <strong>Guide :</strong> Capitaine local certifié</li>
-                            <li class="exp-drawer-spec-item">🌱 <strong>Éco-Empreinte :</strong> Observation éthique et respectueuse</li>
+                            <li class="exp-drawer-spec-item"><strong>Capacité :</strong> Bateau rapide pour 10 pers max</li>
+                            <li class="exp-drawer-spec-item"><strong>Guide :</strong> Capitaine local certifié</li>
+                            <li class="exp-drawer-spec-item"><strong>Éco-Empreinte :</strong> Observation éthique et respectueuse</li>
                         </ul>
                     </div>
                 </article>
@@ -577,23 +574,22 @@
                              srcset="/assets/images/tours/atardecer-caballo/atardecer-caballo-manialtepec-400w.webp 400w,
                                      /assets/images/tours/atardecer-caballo/atardecer-caballo-manialtepec-800w.webp 800w,
                                      /assets/images/tours/atardecer-caballo/atardecer-caballo-manialtepec.webp 1200w"
-                             sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 350px"
+                             sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px"
                              alt="Balade à cheval au coucher du soleil à Manialtepec" class="exp-img" loading="lazy" width="800" height="533">
                         <!-- Floating Spec Badge -->
-                        <div class="exp-badge-float" style="position: absolute; top: 1.5rem; right: 1.5rem; display: flex; gap: 0.5rem; z-index: 2;">
-                            <span class="exp-badge-item" style="background: rgba(5, 19, 26, 0.7); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 30px; font-size: 0.75rem; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,0.15);">🕒 3 Heures</span>
-                            <span class="exp-badge-item" style="background: rgba(242, 142, 43, 0.75); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 30px; font-size: 0.75rem; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,0.15);">🌅 Après-midi</span>
+                        <div class="exp-badge-float">
+                            <span class="exp-badge-item">3 Heures</span>
+                            <span class="exp-badge-item">Après-midi</span>
                         </div>
                     </div>
-                    <span class="exp-tag sunset">Aventure Unique</span>
                     <h3>Balade à Cheval au Coucher du Soleil</h3>
                     <p>Chevauchez le long du fleuve et observez les chevaux nageurs au crépuscule.</p>
                     <div class="exp-card-actions" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 1rem;">
                         <a href="#contacto" onclick="selectTourAndScroll('Cheval au Coucher du Soleil')" class="exp-link" id="link-quote-horse" aria-label="Sélectionner la Balade à Cheval dans le formulaire">
-                            Demander un devis ➔
+                            Demander un devis
                         </a>
                         <a href="/fr/balade-cheval-coucher-soleil/" onclick="openTourModal('cabalgata'); return false;" class="exp-details-link" style="color: var(--accent-cyan); font-size: 0.95rem; font-weight: 600;" aria-label="Voir les détails de la Balade à Cheval">
-                            Voir détails ➔
+                            Voir détails
                         </a>
                     </div>
 
@@ -601,9 +597,9 @@
                     <div class="exp-hover-drawer">
                         <div class="exp-drawer-title">Points Forts</div>
                         <ul class="exp-drawer-specs">
-                            <li class="exp-drawer-spec-item">👥 <strong>Capacité :</strong> Max 8 cavaliers par groupe</li>
-                            <li class="exp-drawer-spec-item">🧭 <strong>Guide :</strong> Cavalier guide natif d'El Aguaje</li>
-                            <li class="exp-drawer-spec-item">🌱 <strong>Éco-Empreinte :</strong> Préservation des sentiers naturels</li>
+                            <li class="exp-drawer-spec-item"><strong>Capacité :</strong> Max 8 cavaliers par groupe</li>
+                            <li class="exp-drawer-spec-item"><strong>Guide :</strong> Cavalier guide natif d'El Aguaje</li>
+                            <li class="exp-drawer-spec-item"><strong>Éco-Empreinte :</strong> Préservation des sentiers naturels</li>
                         </ul>
                     </div>
                 </article>
@@ -615,23 +611,22 @@
                              srcset="/assets/images/tours/kayak/kayak-silueta-amanecer-400w.webp 400w,
                                      /assets/images/tours/kayak/kayak-silueta-amanecer-800w.webp 800w,
                                      /assets/images/tours/kayak/kayak-silueta-amanecer.webp 1200w"
-                             sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 350px"
+                             sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px"
                              alt="Kayak au lever du soleil sur la lagune de Manialtepec" class="exp-img" loading="lazy" width="800" height="533">
                         <!-- Floating Spec Badge -->
-                        <div class="exp-badge-float" style="position: absolute; top: 1.5rem; right: 1.5rem; display: flex; gap: 0.5rem; z-index: 2;">
-                            <span class="exp-badge-item" style="background: rgba(5, 19, 26, 0.7); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 30px; font-size: 0.75rem; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,0.15);">🕒 1h30</span>
-                            <span class="exp-badge-item" style="background: rgba(46, 196, 182, 0.75); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 30px; font-size: 0.75rem; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,0.15);">☀️ Jour</span>
+                        <div class="exp-badge-float">
+                            <span class="exp-badge-item">1h30</span>
+                            <span class="exp-badge-item">Jour</span>
                         </div>
                     </div>
-                    <span class="exp-tag green">Aventure & Nature</span>
                     <h3>Kayak dans les Mangroves</h3>
                     <p>Glissez en silence sous les tunnels de palétuviers et admirez plus de 300 espèces d'oiseaux.</p>
                     <div class="exp-card-actions" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 1rem;">
                         <a href="#contacto" onclick="selectTourAndScroll('Paseo en Kayak')" class="exp-link" id="link-quote-kayak" aria-label="Sélectionner le Kayak dans le formulaire">
-                            Demander un devis ➔
+                            Demander un devis
                         </a>
                         <a href="/fr/kayak-lagune-manialtepec/" onclick="openTourModal('kayak'); return false;" class="exp-details-link" style="color: var(--accent-cyan); font-size: 0.95rem; font-weight: 600;" aria-label="Voir les détails du Kayak dans les Mangroves">
-                            Voir détails ➔
+                            Voir détails
                         </a>
                     </div>
 
@@ -639,9 +634,9 @@
                     <div class="exp-hover-drawer">
                         <div class="exp-drawer-title">Points Forts</div>
                         <ul class="exp-drawer-specs">
-                            <li class="exp-drawer-spec-item">👥 <strong>Capacité :</strong> Petits groupes de 6 pers max</li>
-                            <li class="exp-drawer-spec-item">🧭 <strong>Guide :</strong> Guide spécialiste ornithologique</li>
-                            <li class="exp-drawer-spec-item">🌱 <strong>Éco-Empreinte :</strong> Navigation écologique sans moteur</li>
+                            <li class="exp-drawer-spec-item"><strong>Capacité :</strong> Petits groupes de 6 pers max</li>
+                            <li class="exp-drawer-spec-item"><strong>Guide :</strong> Guide spécialiste ornithologique</li>
+                            <li class="exp-drawer-spec-item"><strong>Éco-Empreinte :</strong> Navigation écologique sans moteur</li>
                         </ul>
                     </div>
                 </article>
@@ -653,23 +648,22 @@
                              srcset="/assets/images/tours/chacahua/tour-chacahua-manglares-oaxaca-400w.webp 400w,
                                      /assets/images/tours/chacahua/tour-chacahua-manglares-oaxaca-800w.webp 800w,
                                      /assets/images/tours/chacahua/tour-chacahua-manglares-oaxaca.webp 1200w"
-                             sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 350px"
+                             sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 380px"
                              alt="Labyrinthes de mangroves du Parc National de Chacahua" class="exp-img" loading="lazy" width="800" height="533">
                         <!-- Floating Spec Badge -->
-                        <div class="exp-badge-float" style="position: absolute; top: 1.5rem; right: 1.5rem; display: flex; gap: 0.5rem; z-index: 2;">
-                            <span class="exp-badge-item" style="background: rgba(5, 19, 26, 0.7); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 30px; font-size: 0.75rem; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,0.15);">🕒 6 Heures</span>
-                            <span class="exp-badge-item" style="background: rgba(29, 112, 184, 0.75); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 30px; font-size: 0.75rem; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,0.15);">☀️ Jour</span>
+                        <div class="exp-badge-float">
+                            <span class="exp-badge-item">6 Heures</span>
+                            <span class="exp-badge-item">Jour</span>
                         </div>
                     </div>
-                    <span class="exp-tag sunset">Excursion Complète</span>
                     <h3>Parc National de Chacahua</h3>
                     <p>Labyrinthes de mangroves, iguanes sauvages et plages vierges du Pacifique à Chacahua.</p>
                     <div class="exp-card-actions" style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 1rem;">
                         <a href="#contacto" onclick="selectTourAndScroll('Tour Chacahua')" class="exp-link" id="link-quote-chacahua" aria-label="Sélectionner Chacahua dans le formulaire">
-                            Demander un devis ➔
+                            Demander un devis
                         </a>
                         <a href="/fr/parc-national-chacahua-tour/" onclick="openTourModal('chacahua'); return false;" class="exp-details-link" style="color: var(--accent-cyan); font-size: 0.95rem; font-weight: 600;" aria-label="Voir les détails du Parc National de Chacahua">
-                            Voir détails ➔
+                            Voir détails
                         </a>
                     </div>
 
@@ -677,9 +671,9 @@
                     <div class="exp-hover-drawer">
                         <div class="exp-drawer-title">Points Forts</div>
                         <ul class="exp-drawer-specs">
-                            <li class="exp-drawer-spec-item">👥 <strong>Capacité :</strong> Max 10 personnes par groupe</li>
-                            <li class="exp-drawer-spec-item">🧭 <strong>Guide :</strong> Guide natif Chatino de Chacahua</li>
-                            <li class="exp-drawer-spec-item">🌱 <strong>Éco-Empreinte :</strong> Bénéfice direct pour les communautés locales</li>
+                            <li class="exp-drawer-spec-item"><strong>Capacité :</strong> Max 10 personnes par groupe</li>
+                            <li class="exp-drawer-spec-item"><strong>Guide :</strong> Guide natif Chatino de Chacahua</li>
+                            <li class="exp-drawer-spec-item"><strong>Éco-Empreinte :</strong> Bénéfice direct pour les communautés locales</li>
                         </ul>
                     </div>
                 </article>
@@ -687,7 +681,6 @@
 
             <!-- Otras Aventuras Imperdibles Grid -->
             <div class="secondary-experiences-title" style="margin-top: 5.5rem; margin-bottom: 2.5rem; text-align: center;">
-                <span class="exp-tier-label" style="display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-gold, #D9B84A); margin-bottom: 0.5rem;">✧ EXPÉDITIONS D'UNE JOURNÉE COMPLÈTE & MONTAGNE</span>
                 <h3 style="font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 600;">Joyaux Cachés de la Côte & de la Sierra d'Oaxaca</h3>
                 <p style="color: var(--text-secondary); max-width: 680px; margin: 0.5rem auto 0 auto; font-weight: 300; font-size: 1rem; line-height: 1.6;">Itinéraires exclusifs pour les voyageurs en quête d'immersion totale : cascades secrètes dans la jungle, sources thermales minérales et côte bohème.</p>
             </div>
@@ -698,7 +691,7 @@
                 <div class="glass-card sec-exp-card" id="tour-card-cascadas" onclick="openTourModal('cascadas')">
                     <div class="sec-card-media">
                         <img src="/assets/images/tours/cascadas/cascadas-copalita-poza.webp" alt="Cascades Magiques de Copalita à San Juan Lachao" class="sec-card-img" loading="lazy" width="800" height="533">
-                        <div class="sec-card-badge">🕒 7 Heures · Journée</div>
+                        <div class="sec-card-badge">7 Heures · Journée</div>
                     </div>
                     <div class="sec-card-body">
                         <div class="sec-card-header">
@@ -707,10 +700,10 @@
                         </div>
                         <p>Route scénique vers la communauté chatina de San Juan Lachao. Baignade dans des piscines naturelles d'eau cristalline entourées de jungle tropicale.</p>
                         <div class="sec-card-route">
-                            <span>Sierra Chatina</span> ➔ <span>Randonnée</span> ➔ <span>Piscines Jungle</span>
+                            <span>Sierra Chatina</span> <span>Randonnée</span> <span>Piscines Jungle</span>
                         </div>
                         <div class="sec-card-footer">
-                            <span class="sec-card-more">Voir l'itinéraire complet ➔</span>
+                            <span class="sec-card-more">Voir l'itinéraire complet</span>
                         </div>
                     </div>
                 </div>
@@ -719,7 +712,7 @@
                 <div class="glass-card sec-exp-card" id="tour-card-tirolesa" onclick="openTourModal('tirolesa')">
                     <div class="sec-card-media">
                         <img src="/assets/images/tours/tirolesa/tirolesa-selva-puerto-escondido.webp" alt="Circuit de Tyroliennes dans les Canyons" class="sec-card-img" loading="lazy" width="800" height="533">
-                        <div class="sec-card-badge">🕒 7 Heures · Adrénaline</div>
+                        <div class="sec-card-badge">7 Heures · Adrénaline</div>
                     </div>
                     <div class="sec-card-body">
                         <div class="sec-card-header">
@@ -728,10 +721,10 @@
                         </div>
                         <p>5 tyroliennes survolant la canopée et les gorges montagneuses profondes, combinées à une marche en forêt et une baignade revigorante.</p>
                         <div class="sec-card-route">
-                            <span>Vol Aérien</span> ➔ <span>5 Tyroliennes</span> ➔ <span>Baignade Rivière</span>
+                            <span>Vol Aérien</span> <span>5 Tyroliennes</span> <span>Baignade Rivière</span>
                         </div>
                         <div class="sec-card-footer">
-                            <span class="sec-card-more">Voir l'itinéraire complet ➔</span>
+                            <span class="sec-card-more">Voir l'itinéraire complet</span>
                         </div>
                     </div>
                 </div>
@@ -740,7 +733,7 @@
                 <div class="glass-card sec-exp-card" id="tour-card-termales" onclick="openTourModal('termales')">
                     <div class="sec-card-media">
                         <img src="/assets/images/tours/aguas-termales/poza-rectangular.webp" alt="Sources thermales minérales d'Atotonilco" class="sec-card-img" loading="lazy" width="800" height="533">
-                        <div class="sec-card-badge">🕒 7 Heures · Spa Naturel</div>
+                        <div class="sec-card-badge">7 Heures · Spa Naturel</div>
                     </div>
                     <div class="sec-card-body">
                         <div class="sec-card-header">
@@ -749,10 +742,10 @@
                         </div>
                         <p>Balade à cheval sur des sentiers montagneux jusqu'à des bassins d'eaux thermales sulfureuses en plein air. Détente totale.</p>
                         <div class="sec-card-route">
-                            <span>Balade Cheval</span> ➔ <span>Bassins Chauds</span> ➔ <span>Spa Libre</span>
+                            <span>Balade Cheval</span> <span>Bassins Chauds</span> <span>Spa Libre</span>
                         </div>
                         <div class="sec-card-footer">
-                            <span class="sec-card-more">Voir l'itinéraire complet ➔</span>
+                            <span class="sec-card-more">Voir l'itinéraire complet</span>
                         </div>
                     </div>
                 </div>
@@ -761,7 +754,7 @@
                 <div class="glass-card sec-exp-card" id="tour-card-mazunte" onclick="openTourModal('mazunte')">
                     <div class="sec-card-media">
                         <img src="/assets/images/tours/mazunte/letrero-punta-cometa.webp" alt="Punta Cometa et la Côte Sauvage d'Oaxaca" class="sec-card-img" loading="lazy" width="800" height="533">
-                        <div class="sec-card-badge">🕒 9 Heures · Grande Traversée</div>
+                        <div class="sec-card-badge">9 Heures · Grande Traversée</div>
                     </div>
                     <div class="sec-card-body">
                         <div class="sec-card-header">
@@ -770,10 +763,10 @@
                         </div>
                         <p>4 escales incontournables : réserve de crocodiles de La Ventanilla, plages mythiques de Mazunte et Zipolite, et coucher de soleil à Punta Cometa.</p>
                         <div class="sec-card-route">
-                            <span>Ventanilla</span> ➔ <span>Mazunte</span> ➔ <span>Punta Cometa</span>
+                            <span>Ventanilla</span> <span>Mazunte</span> <span>Punta Cometa</span>
                         </div>
                         <div class="sec-card-footer">
-                            <span class="sec-card-more">Voir l'itinéraire complet ➔</span>
+                            <span class="sec-card-more">Voir l'itinéraire complet</span>
                         </div>
                     </div>
                 </div>
@@ -782,7 +775,7 @@
                 <div class="glass-card sec-exp-card" id="tour-card-laguna-sunset" onclick="openTourModal('laguna-sunset')">
                     <div class="sec-card-media">
                         <img src="/assets/images/tours/atardecer-laguna/atardecer-puerto-suelo-fogata.webp" alt="Coucher de soleil dans les mangroves et feu de camp" class="sec-card-img" loading="lazy" width="800" height="533">
-                        <div class="sec-card-badge">🕒 5-6 Heures · Soirée Magique</div>
+                        <div class="sec-card-badge">5-6 Heures · Soirée Magique</div>
                     </div>
                     <div class="sec-card-body">
                         <div class="sec-card-header">
@@ -791,14 +784,73 @@
                         </div>
                         <p>13 km de croisière crépusculaire dans les mangroves, feu de camp et guimauves grillées sur la plage sauvage de Puerto Suelo et lueur nocturne.</p>
                         <div class="sec-card-route">
-                            <span>13 km Mangroves</span> ➔ <span>Feu de Plage</span> ➔ <span>Bioluminescence</span>
+                            <span>13 km Mangroves</span> <span>Feu de Plage</span> <span>Bioluminescence</span>
                         </div>
                         <div class="sec-card-footer">
-                            <span class="sec-card-more">Voir l'itinéraire complet ➔</span>
+                            <span class="sec-card-more">Voir l'itinéraire complet</span>
                         </div>
                     </div>
                 </div>
             </div>
+        </section>
+
+        <section id="un-dia" class="day-strip" aria-labelledby="day-title">
+            <div class="day-head">
+                <h2 id="day-title">Un jour sur la lagune, de la première lueur à la dernière étincelle</h2>
+                <p>La même eau change complètement selon l'heure. Choisissez le moment qui vous attire.</p>
+            </div>
+            <ol class="day-track" tabindex="0" aria-label="Moments de la journée sur la lagune">
+                <li class="day-moment">
+                    <a href="/fr/kayak-lagune-manialtepec/">
+                        <img src="/assets/images/tours/kayak/kayak-silueta-amanecer.webp" alt="" loading="lazy" decoding="async" width="900" height="1200">
+                        <span class="day-copy">
+                            <span class="day-when">Tôt le matin</span>
+                            <strong>L'eau est un miroir</strong>
+                            <span class="day-tour">Kayak</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="day-moment">
+                    <a href="/fr/kayak-lagune-manialtepec/">
+                        <img src="/assets/images/tours/kayak/kayak-canales-manialtepec.webp" alt="" loading="lazy" decoding="async" width="1200" height="1200">
+                        <span class="day-copy">
+                            <span class="day-when">Le matin</span>
+                            <strong>Entre les canaux de mangrove</strong>
+                            <span class="day-tour">Kayak</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="day-moment">
+                    <a href="/fr/coucher-soleil-lagune-manialtepec/">
+                        <img src="/assets/images/tours/atardecer-laguna/atardecer-embarcadero-manialtepec.webp" alt="" loading="lazy" decoding="async" width="1200" height="1200">
+                        <span class="day-copy">
+                            <span class="day-when">Au coucher du soleil</span>
+                            <strong>L'embarcadère se dore</strong>
+                            <span class="day-tour">Coucher de soleil</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="day-moment">
+                    <a href="/fr/coucher-soleil-lagune-manialtepec/">
+                        <img src="/assets/images/tours/atardecer-laguna/fogata-playa-grupo.webp" alt="" loading="lazy" decoding="async" width="720" height="960">
+                        <span class="day-copy">
+                            <span class="day-when">Au crépuscule</span>
+                            <strong>Feu de camp sur la plage</strong>
+                            <span class="day-tour">Coucher de soleil et feu</span>
+                        </span>
+                    </a>
+                </li>
+                <li class="day-moment">
+                    <a href="/fr/bioluminescence-oaxaca/">
+                        <img src="/assets/images/tours/bioluminiscencia/estela-bioluminiscente-manialtepec.webp" alt="" loading="lazy" decoding="async" width="1200" height="1200">
+                        <span class="day-copy">
+                            <span class="day-when">La nuit</span>
+                            <strong>Le sillage s'illumine</strong>
+                            <span class="day-tour">Bioluminescence</span>
+                        </span>
+                    </a>
+                </li>
+            </ol>
         </section>
 
         <section id="paquetes" class="container reveal">
@@ -807,6 +859,7 @@
 
             <div class="pkg-grid">
                 <article class="glass-card pkg-card">
+                    <img class="pkg-photo" src="/assets/images/tours/atardecer-laguna/atardecer-paddle-pareja.webp" alt="" loading="lazy" decoding="async" width="1200" height="1200">
                     <span class="exp-tag">Soirée Étoilée</span>
                     <h3>Nuit Lumineuse</h3>
                     <p>Navigation au coucher du soleil, feu de camp sur la plage et baignade dans les eaux bioluminescentes.</p>
@@ -820,7 +873,8 @@
                 </article>
 
                 <article class="glass-card pkg-card pkg-featured">
-                    <span class="pkg-flag">⭐ La Plus Demandée</span>
+                    <img class="pkg-photo" src="/assets/images/tours/delfines-ballenas/delfines-junto-lancha.webp" alt="" loading="lazy" decoding="async" width="1024" height="1024">
+                    <span class="pkg-flag">La Plus Demandée</span>
                     <span class="exp-tag green">Journée Complète</span>
                     <h3>Pacifique Sauvage</h3>
                     <p>Dauphins au lever du soleil, kayak dans les mangroves à midi et libération de tortues au crépuscule.</p>
@@ -834,6 +888,7 @@
                 </article>
 
                 <article class="glass-card pkg-card">
+                    <img class="pkg-photo" src="/assets/images/tours/cascadas/cascadas-copalita-poza.webp" alt="" loading="lazy" decoding="async" width="1200" height="1200">
                     <span class="exp-tag sunset">2 Jours Complets</span>
                     <h3>Oaxaca Total</h3>
                     <p>Parc National de Chacahua, cascades de Copalita ou sources thermales, et bioluminescence magique.</p>
@@ -854,77 +909,69 @@
             
             <!-- Category Filters -->
             <div class="gallery-filters" id="gallery-category-filters">
-                <button type="button" class="filter-btn active" onclick="filterGallery('todos')">✨ Toutes les photos</button>
-                <button type="button" class="filter-btn" onclick="filterGallery('biolum')">🌌 Bioluminescence</button>
-                <button type="button" class="filter-btn" onclick="filterGallery('turtles')">🐢 Tortues & Dauphins</button>
-                <button type="button" class="filter-btn" onclick="filterGallery('landscapes')">🌅 Couchers de Soleil & Paysages</button>
-                <button type="button" class="filter-btn" onclick="filterGallery('adventures')">🛶 Kayak & Aventure</button>
+                <button type="button" class="filter-btn active" onclick="filterGallery('todos')">Toutes les photos</button>
+                <button type="button" class="filter-btn" onclick="filterGallery('biolum')">Bioluminescence</button>
+                <button type="button" class="filter-btn" onclick="filterGallery('turtles')">Tortues & Dauphins</button>
+                <button type="button" class="filter-btn" onclick="filterGallery('landscapes')">Couchers de Soleil & Paysages</button>
+                <button type="button" class="filter-btn" onclick="filterGallery('adventures')">Kayak & Aventure</button>
             </div>
 
             <!-- Dynamic Masonry Gallery Grid -->
             <div class="gallery-grid" id="photos-grid-wrapper">
-                <!-- First 8 images loaded from real tour photos -->
-                <div class="gallery-item span-featured" onclick="openLightbox(0)">
-                    <img src="/assets/images/tours/bioluminiscencia/estela-bioluminiscente-manialtepec.webp" alt="Sillage du bateau illuminé de bleu par la bioluminescence à Manialtepec" loading="lazy" width="1200" height="1200">
+                <div class="gallery-item mosaic-lead" onclick="openLightbox(0)">
+                    <img src="/assets/images/tours/bioluminiscencia/estela-bioluminiscente-manialtepec.webp" alt="Le sillage du bateau illuminé" loading="lazy" decoding="async" width="1200" height="1200">
                     <div class="gallery-overlay">
                         <span class="photo-tag">Bioluminescence</span>
-                        <p>Manialtepec, 21h40 — Le sillage illuminé 🌌</p>
+                        <p>Le sillage du bateau illuminé</p>
                     </div>
                 </div>
-
-                <div class="gallery-item span-v" onclick="openLightbox(1)">
-                    <img src="/assets/images/tours/bioluminiscencia/bioluminiscencia-laguna-manialtepec.webp" alt="Bioluminescence nocturne dans la lagune de Manialtepec" loading="lazy" width="1200" height="1200">
+                <div class="gallery-item mosaic-tall" onclick="openLightbox(1)">
+                    <img src="/assets/images/tours/kayak/kayak-silueta-amanecer.webp" alt="Kayak au lever du soleil, en silence" loading="lazy" decoding="async" width="900" height="1200">
                     <div class="gallery-overlay">
-                        <span class="photo-tag">Bioluminescence</span>
-                        <p>La lagune qui s'illumine la nuit ✨</p>
+                        <span class="photo-tag">Aventure</span>
+                        <p>Kayak au lever du soleil, en silence</p>
                     </div>
                 </div>
-
                 <div class="gallery-item" onclick="openLightbox(2)">
-                    <img src="/assets/images/tours/tortugas/tortugas-crias-la-escobilla.webp" alt="Bébés tortues marines nouveau-nées à La Escobilla" loading="lazy" width="1200" height="1200">
+                    <img src="/assets/images/tours/delfines-ballenas/delfines-junto-lancha.webp" alt="Pleine mer, 06h50 — Dauphins près du bateau" loading="lazy" decoding="async" width="1024" height="1024">
                     <div class="gallery-overlay">
-                        <span class="photo-tag">Écologie</span>
-                        <p>La Escobilla, 18h20 — Bébés tortues vers la mer 🐢</p>
+                        <span class="photo-tag">Vie Marine</span>
+                        <p>Pleine mer, 06h50 — Dauphins près du bateau</p>
                     </div>
                 </div>
-
                 <div class="gallery-item" onclick="openLightbox(3)">
-                    <img src="/assets/images/tours/tortugas/integracion-tortugas-marinas-oaxaca.webp" alt="Jeunes tortues rejoignant les vagues du Pacifique" loading="lazy" width="1200" height="1200">
+                    <img src="/assets/images/tours/atardecer-caballo/cabalgata-el-aguaje.webp" alt="El Aguaje, 17h10 — Chevauchée vers la rivière" loading="lazy" decoding="async" width="1200" height="1200">
                     <div class="gallery-overlay">
-                        <span class="photo-tag">Écologie</span>
-                        <p>Libération des Tortues 🐢</p>
+                        <span class="photo-tag">Aventure</span>
+                        <p>El Aguaje, 17h10 — Chevauchée vers la rivière</p>
                     </div>
                 </div>
-
-                <div class="gallery-item span-h" onclick="openLightbox(4)">
-                    <img src="/assets/images/tours/tortugas/tortugas-crias-la-escobilla.webp" alt="Sanctuaire communautaire de tortues sur la côte d'Oaxaca" loading="lazy" width="1200" height="1200">
+                <div class="gallery-item" onclick="openLightbox(4)">
+                    <img src="/assets/images/tours/tortugas/crias-caminando-amanecer.webp" alt="En route vers l'océan, seules" loading="lazy" decoding="async" width="768" height="1024">
                     <div class="gallery-overlay">
                         <span class="photo-tag">Écologie</span>
-                        <p>Sanctuaire des Tortues 🐢</p>
+                        <p>En route vers l'océan, seules</p>
                     </div>
                 </div>
-
                 <div class="gallery-item" onclick="openLightbox(5)">
-                    <img src="/assets/images/tours/delfines-ballenas/delfines-junto-lancha.webp" alt="Dauphins sauvages sautant à côté du bateau dans le Pacifique" loading="lazy" width="1024" height="1024">
+                    <img src="/assets/images/tours/atardecer-laguna/atardecer-embarcadero-manialtepec.webp" alt="Manialtepec, 19h05 — L'embarcadère au crépuscule" loading="lazy" decoding="async" width="1200" height="1200">
                     <div class="gallery-overlay">
-                        <span class="photo-tag">Vie Marine</span>
-                        <p>Pleine mer, 06h50 — Dauphins près du bateau 🐬</p>
+                        <span class="photo-tag">Paysage</span>
+                        <p>Manialtepec, 19h05 — L'embarcadère au crépuscule</p>
                     </div>
                 </div>
-
-                <div class="gallery-item span-v" onclick="openLightbox(6)">
-                    <img src="/assets/images/tours/delfines-ballenas/avistamiento-delfines-ballenas-puerto-escondido.webp" alt="Observation des dauphins et baleines à Puerto Escondido" loading="lazy" width="1024" height="1024">
+                <div class="gallery-item" onclick="openLightbox(6)">
+                    <img src="/assets/images/tours/chacahua/chacahua-canal-manglar.webp" alt="Chacahua — Labyrinthes de mangroves" loading="lazy" decoding="async" width="1200" height="1200">
                     <div class="gallery-overlay">
-                        <span class="photo-tag">Vie Marine</span>
-                        <p>Observation des Dauphins 🐬</p>
+                        <span class="photo-tag">Paysage</span>
+                        <p>Chacahua — Labyrinthes de mangroves</p>
                     </div>
                 </div>
-
                 <div class="gallery-item" onclick="openLightbox(7)">
-                    <img src="/assets/images/tours/delfines-ballenas/delfines-junto-lancha.webp" alt="Dauphins sauvages dans l'océan Pacifique" loading="lazy" width="1024" height="1024">
+                    <img src="/assets/images/tours/bioluminiscencia/bioluminiscencia-laguna-manialtepec.webp" alt="Nager dans la lumière" loading="lazy" decoding="async" width="1200" height="1200">
                     <div class="gallery-overlay">
-                        <span class="photo-tag">Vie Marine</span>
-                        <p>Dauphins du Pacifique 🐬</p>
+                        <span class="photo-tag">Bioluminescence</span>
+                        <p>Nager dans la lumière</p>
                     </div>
                 </div>
             </div>
@@ -932,7 +979,7 @@
             <!-- Expand Gallery Button -->
             <div class="gallery-load-more" id="gallery-load-more-container">
                 <button type="button" class="btn btn-secondary" id="gallery-load-btn" onclick="expandGallery()">
-                    📷 Voir les 32 photos réelles
+                    Voir les 32 photos réelles
                 </button>
             </div>
         </section>
@@ -966,19 +1013,19 @@
 
             <div class="why-grid">
                 <div class="glass-card why-card">
-                    <h3>🧭 Des Guides Nés Ici</h3>
+                    <h3>Des Guides Nés Ici</h3>
                     <p>Capitaines et naturalistes officiellement certifiés qui connaissent ces eaux depuis toujours. Ils partagent leur véritable chez-soi.</p>
                 </div>
                 <div class="glass-card why-card">
-                    <h3>💧 Zéro Produit Chimique</h3>
+                    <h3>Zéro Produit Chimique</h3>
                     <p>Crème solaire et répulsif interdits lors de la baignade pour préserver les organismes bioluminescents.</p>
                 </div>
                 <div class="glass-card why-card">
-                    <h3>🐢 Protection Concrète</h3>
+                    <h3>Protection Concrète</h3>
                     <p>Une partie de chaque réservation finance les sanctuaires officiels. Observation strictement éthique sans harceler la faune.</p>
                 </div>
                 <div class="glass-card why-card">
-                    <h3>🏡 Retombées Locales Directes</h3>
+                    <h3>Retombées Locales Directes</h3>
                     <p>Excursions opérées par les communautés Chatino et familles locales, soutenant l'économie locale côtière.</p>
                 </div>
             </div>
@@ -1055,7 +1102,7 @@
                 <div class="aggregate-rating-badge" style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 3rem; padding: 1rem; background: rgba(255,255,255,0.4); border-radius: 30px; border: 1px solid rgba(0,0,0,0.03); max-width: 500px; margin-left: auto; margin-right: auto; text-align: center; flex-wrap: wrap;">
                     <span style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">Excellent 5.0 / 5.0</span>
                     <span style="color: var(--accent-orange, #FF7A00); font-size: 1.1rem;">★★★★★</span>
-                    <a href="https://maps.app.goo.gl/qfz93511MBGykmCL6" target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem; color: var(--accent-cyan); text-decoration: underline;">Voir les 11 avis réels sur Google Maps ➔</a>
+                    <a href="https://maps.app.goo.gl/qfz93511MBGykmCL6" target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem; color: var(--accent-cyan); text-decoration: underline;">Voir les 11 avis réels sur Google Maps</a>
                 </div>
             </div>
 
@@ -1199,7 +1246,7 @@
                     <!-- Mapa interactivo de confianza -->
                     <div style="margin-top: 2.5rem; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: relative; background: #e6eff3;">
                         <iframe src="https://maps.google.com/maps?q=15.8616351,-97.0754351&hl=fr&z=15&output=embed" width="100%" height="250" style="border:0; display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Localisation Paraíso Laguna sur Google Maps"></iframe>
-                        <a href="https://maps.app.goo.gl/qfz93511MBGykmCL6" target="_blank" rel="noopener noreferrer" style="display: block; text-align: center; background: #fff; padding: 0.75rem; font-weight: 600; color: var(--accent-cyan); text-decoration: none; border-top: 1px solid rgba(0,0,0,0.05); font-size: 0.9rem;">📍 Ouvrir dans Google Maps ➔</a>
+                        <a href="https://maps.app.goo.gl/qfz93511MBGykmCL6" target="_blank" rel="noopener noreferrer" style="display: block; text-align: center; background: #fff; padding: 0.75rem; font-weight: 600; color: var(--accent-cyan); text-decoration: none; border-top: 1px solid rgba(0,0,0,0.05); font-size: 0.9rem;">Ouvrir dans Google Maps</a>
                     </div>
                 </div>
 
@@ -1217,21 +1264,21 @@
                             <label for="booking-experience">Expérience Souhaitée</label>
                                                         <select id="booking-experience" class="form-control" required>
                                 <option value="" disabled selected>Choisissez votre excursion...</option>
-                                <option value="Tour Bioluminiscencia">🌌 Bioluminescence à Manialtepec</option>
-                                <option value="Libération des Tortues">🐢 Libération des Tortues Marines</option>
-                                <option value="Avistamiento de Delfines">🐬 Observation des Dauphins &amp; Baleines</option>
-                                <option value="Cheval au Coucher du Soleil">🐎 Cheval au Coucher du Soleil</option>
-                                <option value="Paseo en Kayak">🛶 Kayak dans les Mangroves</option>
-                                <option value="Tour Chacahua">🏝️ Journée Parc National de Chacahua</option>
-                                <option value="Cascadas Mágicas">🌊 Cascades Magiques de Copalita</option>
-                                <option value="Tirolesa">🧗 Tyrolienne Extrême en Canyon</option>
-                                <option value="Aguas Termales">🌋 Sources Thermales d'Atotonilco</option>
-                                <option value="Tour de Mazunte">🐢 Côte d'Oaxaca : Mazunte &amp; Punta Cometa</option>
-                                <option value="Atardecer en la Laguna">🌅 Coucher de Soleil &amp; Feu de Camp</option>
-                                <option value="Expedición Noche Lumínica">🌙 Forfait Nuit Lumineuse (Cheval + Bio)</option>
-                                <option value="Expedición Pacífico Salvaje">🐬 Forfait Pacifique Sauvage</option>
-                                <option value="Expedición Oaxaca Total">🗺️ Forfait Oaxaca Total (2 Jours)</option>
-                                <option value="Paquete Completo Aventura">📦 Forfait Multi-Aventures sur Mesure</option>
+                                <option value="Tour Bioluminiscencia">Bioluminescence à Manialtepec</option>
+                                <option value="Libération des Tortues">Libération des Tortues Marines</option>
+                                <option value="Avistamiento de Delfines">Observation des Dauphins &amp; Baleines</option>
+                                <option value="Cheval au Coucher du Soleil">Cheval au Coucher du Soleil</option>
+                                <option value="Paseo en Kayak">Kayak dans les Mangroves</option>
+                                <option value="Tour Chacahua">Journée Parc National de Chacahua</option>
+                                <option value="Cascadas Mágicas">Cascades Magiques de Copalita</option>
+                                <option value="Tirolesa">Tyrolienne Extrême en Canyon</option>
+                                <option value="Aguas Termales">Sources Thermales d'Atotonilco</option>
+                                <option value="Tour de Mazunte">Côte d'Oaxaca : Mazunte &amp; Punta Cometa</option>
+                                <option value="Atardecer en la Laguna">Coucher de Soleil &amp; Feu de Camp</option>
+                                <option value="Expedición Noche Lumínica">Forfait Nuit Lumineuse (Cheval + Bio)</option>
+                                <option value="Expedición Pacífico Salvaje">Forfait Pacifique Sauvage</option>
+                                <option value="Expedición Oaxaca Total">Forfait Oaxaca Total (2 Jours)</option>
+                                <option value="Paquete Completo Aventura">Forfait Multi-Aventures sur Mesure</option>
                             </select>
                         </div>
 
@@ -1263,7 +1310,7 @@
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 0.25rem"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.324 5.328 0 11.832 0c3.152.001 6.116 1.229 8.349 3.463 2.233 2.235 3.46 5.201 3.46 8.354-.003 6.507-5.329 11.83-11.833 11.83-2.007-.001-3.98-.512-5.724-1.488L0 24zm6.09-3.722c1.677.995 3.325 1.52 5.679 1.522 5.378 0 9.756-4.374 9.759-9.754.002-2.607-1.012-5.059-2.857-6.905C16.828 3.292 14.382 2.28 11.782 2.28c-5.38 0-9.759 4.374-9.762 9.754-.001 2.254.587 4.453 1.705 6.382l-.991 3.614 3.708-.972zm11.378-5.395c-.328-.164-1.942-.959-2.242-1.069-.3-.11-.518-.165-.736.165-.219.329-.848 1.069-1.039 1.288-.19.219-.382.247-.71.082-.328-.164-1.386-.511-2.641-1.63-1.04-.927-1.742-2.073-1.946-2.402-.204-.329-.022-.507.142-.671.147-.148.328-.384.492-.575.164-.192.219-.329.328-.549.11-.219.055-.411-.027-.575-.082-.164-.736-1.77-.996-2.42-.266-.65-.558-.56-.763-.571-.19-.01-.41-.012-.628-.012-.218 0-.573.082-.873.411-.3.329-1.147 1.123-1.147 2.738 0 1.616 1.173 3.178 1.337 3.397.164.22 2.307 3.524 5.59 4.945.781.338 1.39.54 1.867.691.784.249 1.498.214 2.062.13.629-.094 1.942-.795 2.216-1.56.273-.767.273-1.424.19-1.56-.081-.137-.3-.219-.628-.383z"/></svg>
                             Réserver via WhatsApp
                         </button>
-                        <p class="cta-trust-microcopy">⚡ Réponse moyenne en moins de 10 min · Sans acompte · Tarifs de groupe</p>
+                        <p class="cta-trust-microcopy">Réponse moyenne en moins de 10 min · Sans acompte · Tarifs de groupe</p>
                         <p class="booking-hint" style="text-align: center; font-size: 0.85rem; color: var(--text-secondary); margin-top: 1rem;">Ouvre votre WhatsApp avec le message pré-rempli. Aucun paiement immédiat requis.</p>
                         <p class="booking-privacy-note" style="text-align: center; font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.4rem;">En continuant, vous acceptez de recevoir votre devis sur WhatsApp. <a href="/fr/politique-confidentialite/" style="color: var(--accent-cyan-text); text-decoration: underline;">Confidentialité</a>.</p>
                     </form>
@@ -1288,8 +1335,8 @@
                 </a>
                 <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; text-align: left;">Nous concevons des éco-expériences d'exception à Puerto Escondido, favorisant la conservation et le tourisme durable.</p>
                 <div class="footer-partner-badges">
-                    <div class="footer-badge-item">🌳 Partenaire CONANP</div>
-                    <div class="footer-badge-item">🌊 Label SEMARNAT</div>
+                    <div class="footer-badge-item">Partenaire CONANP</div>
+                    <div class="footer-badge-item">Label SEMARNAT</div>
                 </div>
             </div>
 
@@ -1297,12 +1344,12 @@
             <div class="footer-col">
                 <h3>Collection d'Excursions</h3>
                 <ul>
-                    <li><a href="/fr/bioluminescence-oaxaca/">🌌 Bioluminescence</a></li>
-                    <li><a href="/fr/liberation-tortues-puerto-escondido/">🐢 Libération des Tortues</a></li>
-                    <li><a href="/fr/parc-national-chacahua-tour/">🏝️ Parc de Chacahua</a></li>
-                    <li><a href="/fr/kayak-lagune-manialtepec/">🛶 Kayak dans les Mangroves</a></li>
-                    <li><a href="/fr/balade-cheval-coucher-soleil/">🐎 Balade à Cheval</a></li>
-                    <li><a href="/fr/dauphins-baleines-puerto-escondido/">🐬 Dauphins &amp; Baleines</a></li>
+                    <li><a href="/fr/bioluminescence-oaxaca/">Bioluminescence</a></li>
+                    <li><a href="/fr/liberation-tortues-puerto-escondido/">Libération des Tortues</a></li>
+                    <li><a href="/fr/parc-national-chacahua-tour/">Parc de Chacahua</a></li>
+                    <li><a href="/fr/kayak-lagune-manialtepec/">Kayak dans les Mangroves</a></li>
+                    <li><a href="/fr/balade-cheval-coucher-soleil/">Balade à Cheval</a></li>
+                    <li><a href="/fr/dauphins-baleines-puerto-escondido/">Dauphins &amp; Baleines</a></li>
                 </ul>
             </div>
 
@@ -1327,9 +1374,9 @@
                     <a href="https://www.facebook.com/profile.php?id=61587637104410" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg> Facebook</a>
                 </div>
                 <address class="footer-address" style="font-style: normal; font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; line-height: 1.7; text-align: left;">
-                    📍 Laguna de Manialtepec, Km 16 Carr. Federal 200, Puerto Escondido, Oaxaca. C.P. 71980<br>
-                    💬 <a href="https://wa.me/529541611334" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: none;">+52 954 161 1334</a><br>
-                    ✉️ <a href="mailto:reilyvica@gmail.com" style="color: var(--accent-cyan); text-decoration: none;">reilyvica@gmail.com</a>
+                    Laguna de Manialtepec, Km 16 Carr. Federal 200, Puerto Escondido, Oaxaca. C.P. 71980<br>
+                    <a href="https://wa.me/529541611334" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: none;">+52 954 161 1334</a><br>
+                    <a href="mailto:reilyvica@gmail.com" style="color: var(--accent-cyan); text-decoration: none;">reilyvica@gmail.com</a>
                 </address>
             </div>
         </div>
@@ -1366,16 +1413,16 @@
             <p id="modal-tour-desc" style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 2rem; font-weight: 300;">Description de l'excursion...</p>
             
             <div class="modal-details-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2.5rem; padding: 1.5rem; background: rgba(5, 19, 26, 0.4); border-radius: var(--radius-md); border: 1px solid var(--border-glass);">
-                <div><strong style="color: var(--accent-cyan); display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.25rem;">🕒 Durée</strong><span id="modal-tour-duration" style="color: var(--text-primary); font-weight: 500;">3 Heures</span></div>
+                <div><strong style="color: var(--accent-cyan); display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.25rem;">Durée</strong><span id="modal-tour-duration" style="color: var(--text-primary); font-weight: 500;">3 Heures</span></div>
                 <div><strong style="color: var(--accent-cyan); display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.25rem;">⏰ Horaires</strong><span id="modal-tour-time" style="color: var(--text-primary); font-weight: 500;">19h00 (Nocturne)</span></div>
-                <div style="grid-column: span 2;"><strong style="color: var(--accent-cyan); display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.25rem;">🛶 Inclus</strong><span id="modal-tour-includes" style="color: var(--text-secondary); font-size: 0.95rem;">Transport A/C, guide certifié, bateau, gilet de sauvetage.</span></div>
-                <div style="grid-column: span 2;"><strong style="color: var(--accent-cyan); display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.25rem;">🎒 À apporter</strong><span id="modal-tour-bring" style="color: var(--text-secondary); font-size: 0.95rem;">Maillot de bain, serviette, tenue confortable, zéro produit chimique.</span></div>
+                <div style="grid-column: span 2;"><strong style="color: var(--accent-cyan); display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.25rem;">Inclus</strong><span id="modal-tour-includes" style="color: var(--text-secondary); font-size: 0.95rem;">Transport A/C, guide certifié, bateau, gilet de sauvetage.</span></div>
+                <div style="grid-column: span 2;"><strong style="color: var(--accent-cyan); display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.25rem;">À apporter</strong><span id="modal-tour-bring" style="color: var(--text-secondary); font-size: 0.95rem;">Maillot de bain, serviette, tenue confortable, zéro produit chimique.</span></div>
             </div>
             
             <button type="button" id="modal-cta-btn" class="btn btn-primary submit-btn" style="width: 100%; display: flex; justify-content: center; background: linear-gradient(135deg, #25D366, #128C7E); box-shadow: 0 0 25px rgba(37, 211, 102, 0.25);">
                 Demander un Devis via WhatsApp
             </button>
-            <a id="modal-guide-link" class="modal-guide-link" href="#" style="display: none;">Voir le guide complet →</a>
+            <a id="modal-guide-link" class="modal-guide-link" href="#" style="display: none;">Voir le guide complet</a>
         </div>
     </div>
 
@@ -1398,7 +1445,7 @@
             
             <div class="wa-chat-body">
                 <div class="wa-chat-msg">
-                    <span class="bot-name">Guide Expert Local 🐊</span>
+                    <span class="bot-name">Guide Expert Local </span>
                     Bonjour ! Je suis Misael, votre guide local. Nous serions ravis de vous faire découvrir la côte d'Oaxaca. Quelle aventure souhaitez-vous explorer aujourd'hui ?
                 </div>
                 
@@ -1417,7 +1464,7 @@
         <div class="wa-floating-bubble" id="wa-chat-bubble" onclick="toggleWaChat()">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.324 5.328 0 11.832 0c3.152.001 6.116 1.229 8.349 3.463 2.233 2.235 3.46 5.201 3.46 8.354-.003 6.507-5.329 11.83-11.833 11.83-2.007-.001-3.98-.512-5.724-1.488L0 24zm6.09-3.722c1.677.995 3.325 1.52 5.679 1.522 5.378 0 9.756-4.374 9.759-9.754.002-2.607-1.012-5.059-2.857-6.905C16.828 3.292 14.382 2.28 11.782 2.28c-5.38 0-9.759 4.374-9.762 9.754-.001 2.254.587 4.453 1.705 6.382l-.991 3.614 3.708-.972zm11.378-5.395c-.328-.164-1.942-.959-2.242-1.069-.3-.11-.518-.165-.736.165-.219.329-.848 1.069-1.039 1.288-.19.219-.382.247-.71.082-.328-.164-1.386-.511-2.641-1.63-1.04-.927-1.742-2.073-1.946-2.402-.204-.329-.022-.507.142-.671.147-.148.328-.384.492-.575.164-.192.219-.329.328-.549.11-.219.055-.411-.027-.575-.082-.164-.736-1.77-.996-2.42-.266-.65-.558-.56-.763-.571-.19-.01-.41-.012-.628-.012-.218 0-.573.082-.873.411-.3.329-1.147 1.123-1.147 2.738 0 1.616 1.173 3.178 1.337 3.397.164.22 2.307 3.524 5.59 4.945.781.338 1.39.54 1.867.691.784.249 1.498.214 2.062.13.629-.094 1.942-.795 2.216-1.56.273-.767.273-1.424.19-1.56-.081-.137-.3-.219-.628-.383z"/></svg>
             <div class="wa-pulse-dot"></div>
-            <div class="wa-tooltip">Réservez sur WhatsApp 💬</div>
+            <div class="wa-tooltip">Réservez sur WhatsApp </div>
         </div>
     </div>
 
@@ -1436,7 +1483,7 @@
             <button type="button" class="drawer-close-btn" onclick="closeMobileMenu()" style="background: none; border: none; color: #fff; font-size: 2.2rem; cursor: pointer;">&times;</button>
         </div>
         <nav class="drawer-nav" style="padding: 2rem;">
-            <span style="display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); margin-bottom: 2rem;">✧ MENU DE NAVIGATION</span>
+            <span style="display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); margin-bottom: 2rem;">MENU DE NAVIGATION</span>
             <ul style="list-style: none; display: flex; flex-direction: column; gap: 2rem;">
                 <li><a href="#experiencias" onclick="closeMobileMenu()" style="font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 600; color: #fff;">01. Expériences</a></li>
                 <li><a href="#galeria" onclick="closeMobileMenu()" style="font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 600; color: #fff;">02. Galerie</a></li>
@@ -1446,7 +1493,7 @@
             </ul>
             <div style="margin-top: 3.5rem;">
                 <a href="#contacto" class="btn btn-primary submit-btn" onclick="closeMobileMenu()" style="width: 100%; display: flex; justify-content: center; background: linear-gradient(135deg, #25D366, #128C7E); box-shadow: 0 0 25px rgba(37, 211, 102, 0.25);">
-                    Réserver via WhatsApp ➔
+                    Réserver via WhatsApp
                 </a>
             </div>
         </nav>
@@ -1461,6 +1508,6 @@
     </div>
 
     <!-- Scripts -->
-    <script src="/app.js?v=2.8.7" defer></script>
+    <script src="/app.js?v=2.9.0" defer></script>
 </body>
 </html>

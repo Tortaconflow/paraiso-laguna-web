@@ -65,7 +65,7 @@ test.describe('Etapa 2 · i18n, SEO, Schema, OG y Paginas Legales', () => {
       expect(enOptions.join(' | ')).not.toContain(leak);
     }
     const enGallery = await page.$$eval('#photos-grid-wrapper .gallery-item', (els) => els.map((e) => e.innerText.trim()));
-    expect(enGallery.join(' | ')).toContain('The water answers with light');
+    expect(enGallery.join(' | ')).toContain('Sunrise kayaking in total serenity');
     expect(enGallery.join(' | ')).not.toContain('El agua responde con luz');
 
     await page.evaluate(() => window.selectTourAndScroll('Tour Bioluminiscencia'));
@@ -78,7 +78,7 @@ test.describe('Etapa 2 · i18n, SEO, Schema, OG y Paginas Legales', () => {
       expect(frOptions.join(' | ')).not.toContain(leak);
     }
     const frGallery = await page.$$eval('#photos-grid-wrapper .gallery-item', (els) => els.map((e) => e.innerText.trim()));
-    expect(frGallery.join(' | ')).toContain("L'eau répond par la lumière");
+    expect(frGallery.join(' | ')).toContain("Kayak au lever du soleil, en silence");
     expect(frGallery.join(' | ')).not.toContain('El agua responde con luz');
   });
 

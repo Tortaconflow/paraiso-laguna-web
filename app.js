@@ -684,292 +684,292 @@ let activeTourKey = null;
 
 const GALLERY_PHOTOS = [
     {
-        src: "tours/bioluminiscencia/mano-brillo-real-1.webp",
-        w: 768, h: 1024,
-        tag: "biolum",
-        tagTitle: "Bioluminiscencia",
-        title: "El agua responde con luz ✨",
-        en: { tagTitle: "Bioluminescence", title: "The water answers with light ✨" },
-        fr: { tagTitle: "Bioluminescence", title: "L'eau répond par la lumière ✨" }
-    },
-    {
-        src: "tours/bioluminiscencia/estela-lancha-brillo.webp",
-        w: 540, h: 720,
-        tag: "biolum",
-        tagTitle: "Bioluminiscencia",
-        title: "La estela de la lancha, encendida 🌌",
-        en: { tagTitle: "Bioluminescence", title: "The boat's wake, glowing in neon blue 🌌" },
-        fr: { tagTitle: "Bioluminescence", title: "Le sillage du bateau illuminé 🌌" }
-    },
-    {
-        src: "tours/bioluminiscencia/grupo-letrero-bioluminiscencia.webp",
-        w: 720, h: 960,
-        tag: "biolum",
-        tagTitle: "Bioluminiscencia",
-        title: "Antes de zarpar a la laguna 🌙",
-        en: { tagTitle: "Bioluminescence", title: "Before setting sail on the lagoon 🌙" },
-        fr: { tagTitle: "Bioluminescence", title: "Avant de partir sur la lagune 🌙" }
-    },
-    {
-        src: "tours/bioluminiscencia/mano-brillo-real-2.webp",
-        w: 768, h: 768,
-        tag: "biolum",
-        tagTitle: "Bioluminiscencia",
-        title: "Nadie sale igual de esta noche ✨",
-        en: { tagTitle: "Bioluminescence", title: "Nobody leaves this night unchanged ✨" },
-        fr: { tagTitle: "Bioluminescence", title: "Personne ne ressort inchangé de cette nuit ✨" }
-    },
-    {
-        src: "tours/tortugas/crias-caminando-amanecer.webp",
-        w: 768, h: 1024,
-        tag: "turtles",
-        tagTitle: "Ecológico",
-        title: "Rumbo al mar, solas 🐢",
-        en: { tagTitle: "Conservation", title: "Heading to the sea on their own 🐢" },
-        fr: { tagTitle: "Écologie", title: "En route vers l'océan, seules 🐢" }
-    },
-    {
-        src: "tours/tortugas/cria-en-concha-coco.webp",
-        w: 768, h: 1024,
-        tag: "turtles",
-        tagTitle: "Ecológico",
-        title: "Una cría, en la palma de la mano 🐢",
-        en: { tagTitle: "Conservation", title: "A hatchling cradled in a coconut shell 🐢" },
-        fr: { tagTitle: "Écologie", title: "Un bébé tortue dans une coque de coco 🐢" }
-    },
-    {
-        src: "tours/tortugas/cubeta-crias-verde.webp",
-        w: 900, h: 1200,
-        tag: "turtles",
-        tagTitle: "Ecológico",
-        title: "Listas para su primera nadada 🐢",
-        en: { tagTitle: "Conservation", title: "Ready for their very first swim 🐢" },
-        fr: { tagTitle: "Écologie", title: "Prêtes pour leur première baignade 🐢" }
-    },
-    {
-        src: "tours/tortugas/grupo-liberacion-playa.webp",
-        w: 768, h: 1024,
-        tag: "turtles",
-        tagTitle: "Ecológico",
-        title: "Todos juntos, al atardecer 🐢",
-        en: { tagTitle: "Conservation", title: "Everyone gathered together at sunset 🐢" },
-        fr: { tagTitle: "Écologie", title: "Tous réunis au coucher du soleil 🐢" }
-    },
-    {
-        src: "tours/tortugas/crias-laud-canasta-1.webp",
-        w: 768, h: 1024,
-        tag: "turtles",
-        tagTitle: "Ecológico",
-        title: "Tortugas laúd recién nacidas 🐢",
-        en: { tagTitle: "Conservation", title: "Newly hatched leatherback sea turtles 🐢" },
-        fr: { tagTitle: "Écologie", title: "Bébés tortues luth nouveau-nées 🐢" }
-    },
-    {
-        src: "tours/delfines-ballenas/ballenas-aereo-1.webp",
-        w: 784, h: 1200,
-        tag: "turtles",
-        tagTitle: "Vida Marina",
-        title: "Dos ballenas, vistas desde arriba 🐋",
-        en: { tagTitle: "Marine Life", title: "Two humpback whales seen from above 🐋" },
-        fr: { tagTitle: "Vie Marine", title: "Deux baleines vues d'en haut 🐋" }
-    },
-    {
-        src: "tours/delfines-ballenas/ballenas-aereo-soplo.webp",
-        w: 799, h: 1200,
-        tag: "turtles",
-        tagTitle: "Vida Marina",
-        title: "El soplo antes de sumergirse 🐋",
-        en: { tagTitle: "Marine Life", title: "The spout just before diving deep 🐋" },
-        fr: { tagTitle: "Vie Marine", title: "Le souffle juste avant de plonger 🐋" }
-    },
-    {
-        src: "tours/delfines-ballenas/delfines-junto-lancha.webp",
-        w: 1024, h: 1024,
-        tag: "turtles",
-        tagTitle: "Vida Marina",
-        title: "Mar abierto, 06:50 — Delfines junto a la lancha 🐬",
-        en: { tagTitle: "Marine Life", title: "Open Pacific, 06:50 — Wild dolphins beside the boat 🐬" },
-        fr: { tagTitle: "Vie Marine", title: "Pleine mer, 06h50 — Dauphins près du bateau 🐬" }
-    },
-    {
-        src: "tours/atardecer-caballo/cruzando-rio-dos-jinetes.webp",
-        w: 675, h: 1200,
-        tag: "adventures",
-        tagTitle: "Aventura",
-        title: "Cruzando el río a caballo 🐎",
-        en: { tagTitle: "Adventure", title: "Crossing the river on horseback 🐎" },
-        fr: { tagTitle: "Aventure", title: "Traversée de la rivière à cheval 🐎" }
-    },
-    {
-        src: "tours/atardecer-caballo/jinete-playa-rio-montanas.webp",
-        w: 768, h: 1024,
-        tag: "landscapes",
-        tagTitle: "Paisaje",
-        title: "Donde el río se junta con la playa 🐎",
-        en: { tagTitle: "Landscape", title: "Where the river meets the ocean beach 🐎" },
-        fr: { tagTitle: "Paysage", title: "Là où la rivière rejoint la plage 🐎" }
-    },
-    {
-        src: "tours/atardecer-caballo/dos-mujeres-a-caballo.webp",
-        w: 768, h: 1024,
-        tag: "adventures",
-        tagTitle: "Aventura",
-        title: "Cabalgando entre palmeras 🐎",
-        en: { tagTitle: "Adventure", title: "Horseback riding among palm groves 🐎" },
-        fr: { tagTitle: "Aventure", title: "Balade à cheval parmi les palmiers 🐎" }
-    },
-    {
-        src: "tours/atardecer-caballo/cabalgata-el-aguaje.webp",
+        src: "tours/bioluminiscencia/estela-bioluminiscente-manialtepec.webp",
         w: 1200, h: 1200,
-        tag: "adventures",
-        tagTitle: "Aventura",
-        title: "El Aguaje, 17:10 — Cabalgata rumbo al río 🐎",
-        en: { tagTitle: "Adventure", title: "El Aguaje, 17:10 — Riding toward the river mouth 🐎" },
-        fr: { tagTitle: "Aventure", title: "El Aguaje, 17h10 — Chevauchée vers la rivière 🐎" }
+        tag: "biolum",
+        tagTitle: "Bioluminiscencia",
+        title: "La estela de la lancha, encendida",
+        en: { tagTitle: "Bioluminescence", title: "The boat's wake, lit up" },
+        fr: { tagTitle: "Bioluminescence", title: "Le sillage du bateau illuminé" }
     },
     {
         src: "tours/kayak/kayak-silueta-amanecer.webp",
         w: 900, h: 1200,
         tag: "adventures",
         tagTitle: "Aventura",
-        title: "Kayak al amanecer, en silencio 🛶",
-        en: { tagTitle: "Adventure", title: "Sunrise kayaking in total serenity 🛶" },
-        fr: { tagTitle: "Aventure", title: "Kayak au lever du soleil, en silence 🛶" }
+        title: "Kayak al amanecer, en silencio",
+        en: { tagTitle: "Adventure", title: "Sunrise kayaking in total serenity" },
+        fr: { tagTitle: "Aventure", title: "Kayak au lever du soleil, en silence" }
     },
     {
-        src: "tours/kayak/kayak-entrando-tunel-manglar.webp",
-        w: 768, h: 1024,
-        tag: "adventures",
-        tagTitle: "Aventura",
-        title: "Entrando al túnel de manglar 🛶",
-        en: { tagTitle: "Adventure", title: "Entering the red mangrove tunnel 🛶" },
-        fr: { tagTitle: "Aventure", title: "Entrée dans le tunnel de mangroves 🛶" }
+        src: "tours/delfines-ballenas/delfines-junto-lancha.webp",
+        w: 1024, h: 1024,
+        tag: "turtles",
+        tagTitle: "Vida Marina",
+        title: "Mar abierto, 06:50 — Delfines junto a la lancha",
+        en: { tagTitle: "Marine Life", title: "Open Pacific, 06:50 — Wild dolphins beside the boat" },
+        fr: { tagTitle: "Vie Marine", title: "Pleine mer, 06h50 — Dauphins près du bateau" }
     },
     {
-        src: "tours/kayak/kayak-resplandor-sol.webp",
-        w: 768, h: 1024,
-        tag: "adventures",
-        tagTitle: "Aventura",
-        title: "De frente al sol 🛶",
-        en: { tagTitle: "Adventure", title: "Paddling straight into golden light 🛶" },
-        fr: { tagTitle: "Aventure", title: "Face au soleil doré sur la lagune 🛶" }
-    },
-    {
-        src: "tours/kayak/espatulas-rosadas-volando.webp",
-        w: 768, h: 1024,
-        tag: "adventures",
-        tagTitle: "Aventura",
-        title: "Espátulas rosadas sobre el manglar 🦩",
-        en: { tagTitle: "Adventure", title: "Roseate spoonbills soaring above mangroves 🦩" },
-        fr: { tagTitle: "Aventure", title: "Spatules rosées survolant la mangrove 🦩" }
-    },
-    {
-        src: "tours/kayak/kayak-canales-manialtepec.webp",
+        src: "tours/atardecer-caballo/cabalgata-el-aguaje.webp",
         w: 1200, h: 1200,
         tag: "adventures",
         tagTitle: "Aventura",
-        title: "Manialtepec, 09:45 — Kayak entre canales 🛶",
-        en: { tagTitle: "Adventure", title: "Manialtepec, 09:45 — Paddling the lagoon channels 🛶" },
-        fr: { tagTitle: "Aventure", title: "Manialtepec, 09h45 — Kayak dans les canaux 🛶" }
+        title: "El Aguaje, 17:10 — Cabalgata rumbo al río",
+        en: { tagTitle: "Adventure", title: "El Aguaje, 17:10 — Riding toward the river mouth" },
+        fr: { tagTitle: "Aventure", title: "El Aguaje, 17h10 — Chevauchée vers la rivière" }
     },
     {
-        src: "tours/aguas-termales/poza-forma-corazon.webp",
-        w: 540, h: 960,
-        tag: "landscapes",
-        tagTitle: "Bienestar",
-        title: "Una poza natural en forma de corazón ♥️",
-        en: { tagTitle: "Wellness", title: "A heart-shaped natural thermal pool ♥️" },
-        fr: { tagTitle: "Bien-être", title: "Un bassin thermal naturel en forme de cœur ♥️" }
+        src: "tours/tortugas/crias-caminando-amanecer.webp",
+        w: 768, h: 1024,
+        tag: "turtles",
+        tagTitle: "Ecológico",
+        title: "Rumbo al mar, solas",
+        en: { tagTitle: "Conservation", title: "Heading to the sea on their own" },
+        fr: { tagTitle: "Écologie", title: "En route vers l'océan, seules" }
     },
     {
-        src: "tours/aguas-termales/poza-redonda.webp",
-        w: 552, h: 740,
-        tag: "landscapes",
-        tagTitle: "Bienestar",
-        title: "Aguas termales, entre la selva 🌿",
-        en: { tagTitle: "Wellness", title: "Volcanic hot springs hidden in the jungle 🌿" },
-        fr: { tagTitle: "Bien-être", title: "Sources thermales volcaniques en pleine jungle 🌿" }
-    },
-    {
-        src: "tours/chacahua/cocodrilo-pasto.webp",
-        w: 720, h: 480,
+        src: "tours/atardecer-laguna/atardecer-embarcadero-manialtepec.webp",
+        w: 1200, h: 1200,
         tag: "landscapes",
         tagTitle: "Paisaje",
-        title: "Un cocodrilo tomando el sol 🐊",
-        en: { tagTitle: "Landscape", title: "Wild crocodile basking in the sun 🐊" },
-        fr: { tagTitle: "Paysage", title: "Crocodile sauvage se réchauffant au soleil 🐊" }
-    },
-    {
-        src: "tours/chacahua/dos-cocodrilos-manglar.webp",
-        w: 702, h: 468,
-        tag: "landscapes",
-        tagTitle: "Paisaje",
-        title: "Chacahua, entre los manglares 🐊",
-        en: { tagTitle: "Landscape", title: "Chacahua National Park among the mangroves 🐊" },
-        fr: { tagTitle: "Paysage", title: "Parc de Chacahua, au cœur des mangroves 🐊" }
+        title: "Manialtepec, 19:05 — El embarcadero al caer el sol",
+        en: { tagTitle: "Landscape", title: "Manialtepec, 19:05 — Dusk over the lagoon pier" },
+        fr: { tagTitle: "Paysage", title: "Manialtepec, 19h05 — L'embarcadère au crépuscule" }
     },
     {
         src: "tours/chacahua/chacahua-canal-manglar.webp",
         w: 1200, h: 1200,
         tag: "landscapes",
         tagTitle: "Paisaje",
-        title: "Chacahua — Laberintos de manglar 🏝️",
-        en: { tagTitle: "Landscape", title: "Chacahua — Emerald mangrove labyrinths 🏝️" },
-        fr: { tagTitle: "Paysage", title: "Chacahua — Labyrinthes de mangroves 🏝️" }
+        title: "Chacahua — Laberintos de manglar",
+        en: { tagTitle: "Landscape", title: "Chacahua — Emerald mangrove labyrinths" },
+        fr: { tagTitle: "Paysage", title: "Chacahua — Labyrinthes de mangroves" }
+    },
+    {
+        src: "tours/bioluminiscencia/bioluminiscencia-laguna-manialtepec.webp",
+        w: 1200, h: 1200,
+        tag: "biolum",
+        tagTitle: "Bioluminiscencia",
+        title: "Nadar rodeada de luz",
+        en: { tagTitle: "Bioluminescence", title: "Swimming in light" },
+        fr: { tagTitle: "Bioluminescence", title: "Nager dans la lumière" }
+    },
+    {
+        src: "tours/bioluminiscencia/mano-brillo-real-1.webp",
+        w: 768, h: 1024,
+        tag: "biolum",
+        tagTitle: "Bioluminiscencia",
+        title: "El agua responde con luz",
+        en: { tagTitle: "Bioluminescence", title: "The water answers with light" },
+        fr: { tagTitle: "Bioluminescence", title: "L'eau répond par la lumière" }
+    },
+    {
+        src: "tours/bioluminiscencia/mano-agua-encendida.webp",
+        w: 540, h: 960,
+        tag: "biolum",
+        tagTitle: "Bioluminiscencia",
+        title: "Nadie sale igual de esta noche",
+        en: { tagTitle: "Bioluminescence", title: "Nobody leaves this night unchanged" },
+        fr: { tagTitle: "Bioluminescence", title: "Personne ne ressort inchangé de cette nuit" }
+    },
+    {
+        src: "tours/tortugas/cria-en-concha-coco.webp",
+        w: 768, h: 1024,
+        tag: "turtles",
+        tagTitle: "Ecológico",
+        title: "Una cría, en la palma de la mano",
+        en: { tagTitle: "Conservation", title: "A hatchling cradled in a coconut shell" },
+        fr: { tagTitle: "Écologie", title: "Un bébé tortue dans une coque de coco" }
+    },
+    {
+        src: "tours/tortugas/crias-en-cubeta.webp",
+        w: 768, h: 1024,
+        tag: "turtles",
+        tagTitle: "Ecológico",
+        title: "Listas para su primera nadada",
+        en: { tagTitle: "Conservation", title: "Ready for their very first swim" },
+        fr: { tagTitle: "Écologie", title: "Prêtes pour leur première baignade" }
+    },
+    {
+        src: "tours/tortugas/visitantes-con-crias.webp",
+        w: 1200, h: 1200,
+        tag: "turtles",
+        tagTitle: "Ecológico",
+        title: "Con las crías, antes de soltarlas",
+        en: { tagTitle: "Conservation", title: "With the hatchlings, just before release" },
+        fr: { tagTitle: "Écologie", title: "Avec les bébés tortues, juste avant le lâcher" }
+    },
+    {
+        src: "tours/tortugas/crias-laud-canasta-1.webp",
+        w: 768, h: 1024,
+        tag: "turtles",
+        tagTitle: "Ecológico",
+        title: "Tortugas laúd recién nacidas",
+        en: { tagTitle: "Conservation", title: "Newly hatched leatherback sea turtles" },
+        fr: { tagTitle: "Écologie", title: "Bébés tortues luth nouveau-nées" }
+    },
+    {
+        src: "tours/delfines-ballenas/ballenas-aereo-1.webp",
+        w: 784, h: 1200,
+        tag: "turtles",
+        tagTitle: "Vida Marina",
+        title: "Dos ballenas, vistas desde arriba",
+        en: { tagTitle: "Marine Life", title: "Two humpback whales seen from above" },
+        fr: { tagTitle: "Vie Marine", title: "Deux baleines vues d'en haut" }
+    },
+    {
+        src: "tours/delfines-ballenas/ballenas-aereo-soplo.webp",
+        w: 799, h: 1200,
+        tag: "turtles",
+        tagTitle: "Vida Marina",
+        title: "El soplo antes de sumergirse",
+        en: { tagTitle: "Marine Life", title: "The spout just before diving deep" },
+        fr: { tagTitle: "Vie Marine", title: "Le souffle juste avant de plonger" }
+    },
+    {
+        src: "tours/atardecer-caballo/cruzando-rio-dos-jinetes.webp",
+        w: 675, h: 1200,
+        tag: "adventures",
+        tagTitle: "Aventura",
+        title: "Cruzando el río a caballo",
+        en: { tagTitle: "Adventure", title: "Crossing the river on horseback" },
+        fr: { tagTitle: "Aventure", title: "Traversée de la rivière à cheval" }
+    },
+    {
+        src: "tours/atardecer-caballo/jinete-playa-rio-montanas.webp",
+        w: 768, h: 1024,
+        tag: "landscapes",
+        tagTitle: "Paisaje",
+        title: "Donde el río se junta con la playa",
+        en: { tagTitle: "Landscape", title: "Where the river meets the ocean beach" },
+        fr: { tagTitle: "Paysage", title: "Là où la rivière rejoint la plage" }
+    },
+    {
+        src: "tours/atardecer-caballo/dos-mujeres-a-caballo.webp",
+        w: 768, h: 1024,
+        tag: "adventures",
+        tagTitle: "Aventura",
+        title: "Cabalgando entre palmeras",
+        en: { tagTitle: "Adventure", title: "Horseback riding among palm groves" },
+        fr: { tagTitle: "Aventure", title: "Balade à cheval parmi les palmiers" }
+    },
+    {
+        src: "tours/kayak/kayak-entrando-tunel-manglar.webp",
+        w: 768, h: 1024,
+        tag: "adventures",
+        tagTitle: "Aventura",
+        title: "Entrando al túnel de manglar",
+        en: { tagTitle: "Adventure", title: "Entering the red mangrove tunnel" },
+        fr: { tagTitle: "Aventure", title: "Entrée dans le tunnel de mangroves" }
+    },
+    {
+        src: "tours/kayak/kayak-resplandor-sol.webp",
+        w: 768, h: 1024,
+        tag: "adventures",
+        tagTitle: "Aventura",
+        title: "De frente al sol",
+        en: { tagTitle: "Adventure", title: "Paddling straight into golden light" },
+        fr: { tagTitle: "Aventure", title: "Face au soleil doré sur la lagune" }
+    },
+    {
+        src: "tours/kayak/observacion-aves-laguna.webp",
+        w: 768, h: 1024,
+        tag: "adventures",
+        tagTitle: "Aventura",
+        title: "Observando aves desde la lancha",
+        en: { tagTitle: "Adventure", title: "Birdwatching from the boat" },
+        fr: { tagTitle: "Aventure", title: "Observation des oiseaux depuis le bateau" }
+    },
+    {
+        src: "tours/kayak/kayak-canales-manialtepec.webp",
+        w: 1200, h: 1200,
+        tag: "adventures",
+        tagTitle: "Aventura",
+        title: "Manialtepec, 09:45 — Kayak entre canales",
+        en: { tagTitle: "Adventure", title: "Manialtepec, 09:45 — Paddling the lagoon channels" },
+        fr: { tagTitle: "Aventure", title: "Manialtepec, 09h45 — Kayak dans les canaux" }
+    },
+    {
+        src: "tours/aguas-termales/poza-corazon-atotonilco.webp",
+        w: 768, h: 768,
+        tag: "landscapes",
+        tagTitle: "Bienestar",
+        title: "Una poza en forma de corazón",
+        en: { tagTitle: "Wellness", title: "A heart-shaped pool" },
+        fr: { tagTitle: "Bien-être", title: "Un bassin en forme de cœur" }
+    },
+    {
+        src: "tours/aguas-termales/poza-redonda.webp",
+        w: 552, h: 740,
+        tag: "landscapes",
+        tagTitle: "Bienestar",
+        title: "Aguas termales, entre la selva",
+        en: { tagTitle: "Wellness", title: "Volcanic hot springs hidden in the jungle" },
+        fr: { tagTitle: "Bien-être", title: "Sources thermales volcaniques en pleine jungle" }
+    },
+    {
+        src: "tours/chacahua/cocodrilo-pasto.webp",
+        w: 720, h: 480,
+        tag: "landscapes",
+        tagTitle: "Paisaje",
+        title: "Un cocodrilo tomando el sol",
+        en: { tagTitle: "Landscape", title: "Wild crocodile basking in the sun" },
+        fr: { tagTitle: "Paysage", title: "Crocodile sauvage se réchauffant au soleil" }
+    },
+    {
+        src: "tours/chacahua/dos-cocodrilos-manglar.webp",
+        w: 702, h: 468,
+        tag: "landscapes",
+        tagTitle: "Paisaje",
+        title: "Chacahua, entre los manglares",
+        en: { tagTitle: "Landscape", title: "Chacahua National Park among the mangroves" },
+        fr: { tagTitle: "Paysage", title: "Parc de Chacahua, au cœur des mangroves" }
     },
     {
         src: "tours/mazunte/letrero-punta-cometa.webp",
         w: 768, h: 614,
         tag: "landscapes",
         tagTitle: "Costa",
-        title: "Llegando a Punta Cometa 🌅",
-        en: { tagTitle: "Coast", title: "Arriving at Punta Cometa cliffs 🌅" },
-        fr: { tagTitle: "Côte", title: "Arrivée aux falaises de Punta Cometa 🌅" }
+        title: "Llegando a Punta Cometa",
+        en: { tagTitle: "Coast", title: "Arriving at Punta Cometa cliffs" },
+        fr: { tagTitle: "Côte", title: "Arrivée aux falaises de Punta Cometa" }
     },
     {
-        src: "tours/mazunte/mono-arana-santuario.webp",
+        src: "tours/mazunte/visitantes-con-venado.webp",
         w: 768, h: 1024,
         tag: "turtles",
         tagTitle: "Vida Silvestre",
-        title: "Mono araña en La Ventanilla 🐒",
-        en: { tagTitle: "Wildlife", title: "Spider monkey at La Ventanilla sanctuary 🐒" },
-        fr: { tagTitle: "Faune Sauvage", title: "Singe araignée au sanctuaire de La Ventanilla 🐒" }
+        title: "La hora de comer de los venados",
+        en: { tagTitle: "Wildlife", title: "Feeding time for the deer" },
+        fr: { tagTitle: "Faune Sauvage", title: "L'heure du repas des cerfs" }
     },
     {
         src: "tours/mazunte/alimentando-venado-1.webp",
         w: 768, h: 1024,
         tag: "turtles",
         tagTitle: "Vida Silvestre",
-        title: "Cara a cara con un venado cola blanca 🦌",
-        en: { tagTitle: "Wildlife", title: "Up close with a white-tailed deer 🦌" },
-        fr: { tagTitle: "Faune Sauvage", title: "Face à face avec un cerf de Virginie 🦌" }
+        title: "Cara a cara con un venado cola blanca",
+        en: { tagTitle: "Wildlife", title: "Up close with a white-tailed deer" },
+        fr: { tagTitle: "Faune Sauvage", title: "Face à face avec un cerf de Virginie" }
     },
     {
-        src: "tours/mazunte/degustacion-mezcal-chocolate.webp",
-        w: 768, h: 576,
+        src: "tours/mazunte/degustacion-mezcal-visitantes.webp",
+        w: 900, h: 1200,
         tag: "landscapes",
         tagTitle: "Costa",
-        title: "Mezcal y chocolate de la región 🍫",
-        en: { tagTitle: "Coast", title: "Artisanal Oaxacan mezcal and chocolate tasting 🍫" },
-        fr: { tagTitle: "Côte", title: "Dégustation de mezcal et chocolat artisanal 🍫" }
+        title: "Degustación de mezcal de la región",
+        en: { tagTitle: "Coast", title: "Tasting local mezcal" },
+        fr: { tagTitle: "Côte", title: "Dégustation de mezcal local" }
     },
     {
-        src: "tours/atardecer-laguna/atardecer-embarcadero-manialtepec.webp",
-        w: 1200, h: 1200,
+        src: "tours/atardecer-laguna/fogata-playa-grupo.webp",
+        w: 720, h: 960,
         tag: "landscapes",
         tagTitle: "Paisaje",
-        title: "Manialtepec, 19:05 — El embarcadero al caer el sol 🌅",
-        en: { tagTitle: "Landscape", title: "Manialtepec, 19:05 — Dusk over the lagoon pier 🌅" },
-        fr: { tagTitle: "Paysage", title: "Manialtepec, 19h05 — L'embarcadère au crépuscule 🌅" }
-    },
-    {
-        src: "tours/atardecer-laguna/atardecer-embarcadero-manialtepec.webp",
-        w: 1200, h: 1200,
-        tag: "landscapes",
-        tagTitle: "Paisaje",
-        title: "Fogata en la Playa 🔥",
-        en: { tagTitle: "Landscape", title: "Beach campfire at sunset 🔥" },
-        fr: { tagTitle: "Paysage", title: "Feu de camp sur la plage 🔥" }
+        title: "Fogata en la Playa",
+        en: { tagTitle: "Landscape", title: "Beach campfire at sunset" },
+        fr: { tagTitle: "Paysage", title: "Feu de camp sur la plage" }
     }
 ];
 
@@ -1008,8 +1008,17 @@ function renderGalleryGrid() {
         const itemDiv = document.createElement('div');
         itemDiv.className = 'gallery-item';
         
-        if (i % 5 === 0) itemDiv.classList.add('span-h');
-        else if (i % 7 === 0) itemDiv.classList.add('span-v');
+        /* Mosaico sin huecos: cada bloque de 8 llena 4x3 (o 2x6 en movil);
+         * en el bloque incompleto, la ultima foto se estira hasta cerrar la fila. */
+        const blockStart = i - (i % 8);
+        if (itemsToShow - blockStart >= 8) {
+            if (i % 8 === 0) itemDiv.classList.add('mosaic-lead');
+            else if (i % 8 === 1) itemDiv.classList.add('mosaic-tall');
+        } else if (i === itemsToShow - 1) {
+            const rest = itemsToShow - blockStart;
+            itemDiv.style.setProperty('--fill', 1 + (4 - rest % 4) % 4);
+            itemDiv.style.setProperty('--fill-m', 1 + rest % 2);
+        }
         
         itemDiv.setAttribute('onclick', 'openLightbox(' + i + ')');
 
