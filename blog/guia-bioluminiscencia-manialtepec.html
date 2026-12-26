@@ -451,13 +451,13 @@
     </div>
 
     <!-- Scripts -->
-    <script src="../app.js?v=2.9.0"></script>
+    <script src="../app.js?v=2.9.0-geo5"></script>
     
     <script>
         function waQuickChat(experienceName) {
             const waNumber = "+529541611334";
             const greeting = `¡Hola Paraíso Laguna! 🌴 Vengo de leer su artículo sobre Bioluminiscencia en el Blog y me interesa mucho agendar un tour. ¿Me podrían dar disponibilidad y cotización? ¡Gracias!`;
-            const encodedText = encodeURIComponent(greeting);
+            const encodedText = encodeURIComponent(typeof withOrigin === 'function' ? withOrigin(greeting, 'blog') : greeting);
             window.open(`https://wa.me/${waNumber.replace('+', '')}?text=${encodedText}`, '_blank');
         }
     </script>

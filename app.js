@@ -10,6 +10,51 @@ function getCurrentLang() {
     return 'es';
 }
 
+// A source is evidence of an entry, never of a sale. No user IDs, prompts or form values.
+const plAttribution = (() => {
+    const hosts = new Map([
+        ['chatgpt.com','chatgpt'], ['chat.openai.com','chatgpt'],
+        ['gemini.google.com','gemini'], ['perplexity.ai','perplexity']
+    ]);
+    const codes = {chatgpt:'GPT', gemini:'GEM', perplexity:'PPLX'};
+    const clean = host => host.toLowerCase().replace(/^www\./,'');
+    const params = new URLSearchParams(location.search);
+    const utm = clean(params.get('utm_source') || '');
+    const tagged = hosts.get(utm) || (Object.prototype.hasOwnProperty.call(codes,utm) ? utm : '');
+    let ref = '';
+    try { ref = clean(new URL(document.referrer).hostname); } catch {}
+    const reload = performance.getEntriesByType?.('navigation')?.[0]?.type === 'reload';
+    const inside = ref === clean(location.hostname);
+    const incoming = hosts.get(ref) || tagged;
+    const key = 'pl_origin_v1';
+    let source = incoming, method = hosts.has(ref) ? 'referrer' : 'utm';
+    const now = Date.now();
+    try {
+        const old = JSON.parse(sessionStorage.getItem(key) || 'null');
+        if (!source && (inside || reload) && !utm && old && Object.prototype.hasOwnProperty.call(codes,old.source)
+            && ['referrer','utm'].includes(old.method) && now < old.until) {
+            source = old.source;
+            method = old.method;
+        }
+        if (source) sessionStorage.setItem(key, JSON.stringify({source,method,until:now+1800000}));
+        else sessionStorage.removeItem(key);
+    } catch {} // Storage may be blocked. Current-page attribution still works.
+    function track(action) {
+        if (!source || typeof window.gtag !== 'function') return;
+        const path = location.pathname;
+        const area = /delfines|dolphin|dauphins/.test(path) ? 'delfines' :
+            /biolumin/.test(path) ? 'bioluminiscencia' : 'otra';
+        try {
+            window.gtag('event', 'pl_' + action + '_' + source, {
+                pl_method: method, pl_page: area, language: getCurrentLang()
+            });
+        } catch {} // Analytics must never block contacting the operator.
+    }
+    if (incoming && !inside && !reload) track('entrada');
+    return {label:source ? ' · PL-' + codes[source] + (method === 'utm' ? '-U' : '-R') : '',
+        click:() => track('wa')};
+})();
+
 (function initHeroBioParticles() {
     const canvas = document.getElementById('hero-bio-canvas');
     const hero = document.getElementById('inicio');
@@ -348,7 +393,7 @@ const TOURS_DATA_I18N = {
             desc: "Experiencia nocturna en la Laguna de Manialtepec, a solo 14 km de Puerto Escondido. Se visita la comunidad del Aguaje del Zapote, donde se aborda una embarcación para observar y nadar en aguas bioluminiscentes. El fenómeno se produce gracias a microorganismos llamados dinoflagelados (Pyrodinium bahamense) que emiten luz azul-verdosa al ser perturbados.",
             duration: "3 Horas",
             time: "7:00 PM (Nocturno)",
-            includes: "✅ Transporte de ida y vuelta desde Puerto Escondido\n✅ Guía certificado\n✅ Chaleco salvavidas\n✅ Tiempo libre para nadar en la laguna",
+            includes: "Salida nocturna en lancha. Confirma traslado, chaleco, seguro y condiciones para nadar.",
             bring: "Traje de baño, toalla, ropa cómoda que se pueda mojar. MUY IMPORTANTE: no usar repelentes ni protectores químicos para proteger el ecosistema lagunar.",
             whatsappName: "Tour Bioluminiscencia"
         },
@@ -367,8 +412,8 @@ const TOURS_DATA_I18N = {
             tag: "Aventura Marina",
             desc: "Navega en las aguas del Océano Pacífico y descubre nuestra fauna marina rodeado de hermosos delfines, mantarrayas, tortugas y ballenas. Navegaremos aproximadamente dos horas y media para observar el espectáculo de hermosos ejemplares marinos, también disfrutarás de un cálido amanecer y conocerás las diferentes playas que nos rodean.",
             duration: "3–4 Horas",
-            time: "7:00 AM (Salida diaria)",
-            includes: "✅ Chaleco salvavidas\n✅ Seguro de viajero\n✅ Guía certificado\n✅ Transporte viaje redondo",
+            time: "7:00 AM",
+            includes: "Salida desde Bahía Principal. Confirma cupo, chaleco, seguro y traslado.",
             bring: "Bloqueador biodegradable, gorra, lentes de sol y ropa ligera que se pueda mojar.",
             whatsappName: "Avistamiento de Delfines"
         },
@@ -460,7 +505,7 @@ const TOURS_DATA_I18N = {
             desc: "Night adventure in Manialtepec Lagoon, only 14 km from Puerto Escondido. Visit the community of El Aguaje del Zapote and board a boat to admire and swim in glowing bioluminescent waters caused by dinoflagellates.",
             duration: "3 Hours",
             time: "7:00 PM (Night tour)",
-            includes: "✅ Roundtrip transportation from Puerto Escondido\n✅ Certified bilingual guide\n✅ Life jacket\n✅ Free time to swim in the lagoon",
+            includes: "Night boat trip. Confirm pickup, life jacket, insurance and swimming conditions.",
             bring: "Swimsuit, towel, comfortable clothes. IMPORTANT: Avoid chemical sunscreens and bug sprays to protect the lagoon ecosystem.",
             whatsappName: "Bioluminescence Tour"
         },
@@ -480,7 +525,7 @@ const TOURS_DATA_I18N = {
             desc: "Sail the open Pacific Ocean at sunrise to encounter wild spinner dolphins, spotted dolphins, rays, sea turtles, and migrating humpback whales.",
             duration: "3–4 Hours",
             time: "7:00 AM (Daily departure)",
-            includes: "✅ Life jacket\n✅ Travel insurance\n✅ Certified guide & captain\n✅ Roundtrip transportation",
+            includes: "Departure from Bahía Principal. Confirm capacity, life jacket, insurance and pickup.",
             bring: "Biodegradable sunscreen, cap, sunglasses, and light clothes that can get wet.",
             whatsappName: "Dolphin Watching"
         },
@@ -572,7 +617,7 @@ const TOURS_DATA_I18N = {
             desc: "Aventure nocturne sur la lagune de Manialtepec, à seulement 14 km de Puerto Escondido. Embarquez à bord d'un bateau pour observer et nager dans des eaux bioluminescentes étincelantes sous l'effet des dinoflagellés.",
             duration: "3 Heures",
             time: "19h00 (Nocturne)",
-            includes: "✅ Transport aller-retour depuis Puerto Escondido\n✅ Guide certifié\n✅ Gilet de sauvetage\n✅ Temps libre pour nager dans la lagune",
+            includes: "Sortie nocturne en bateau. Confirmez transfert, gilet, assurance et baignade.",
             bring: "Maillot de bain, serviette, vêtements confortables. IMPORTANT : Pas de répulsif chimique afin de préserver l'écosystème.",
             whatsappName: "Tour Bioluminescence"
         },
@@ -591,8 +636,8 @@ const TOURS_DATA_I18N = {
             tag: "Aventure Marine",
             desc: "Naviguez sur l'Océan Pacifique à l'aube pour observer des groupes de dauphins sauvages, raies mantas, tortues et baleines à bosse en saison.",
             duration: "3–4 Heures",
-            time: "07h00 (Départ quotidien)",
-            includes: "✅ Gilet de sauvetage\n✅ Assurance voyageur\n✅ Capitaine et guide certifié\n✅ Transport aller-retour",
+            time: "07h00",
+            includes: "Départ de Bahía Principal. Confirmez capacité, gilet, assurance et transfert.",
             bring: "Crème solaire biodégradable, casquette, lunettes de soleil et vêtements pouvant être mouillés.",
             whatsappName: "Observation des Dauphins"
         },
@@ -1349,6 +1394,7 @@ function openWhatsAppIntent(tourLabel, source) {
     const build = CONTACT_INTENT_I18N[lang] || CONTACT_INTENT_I18N.es;
     const clean = tourLabel ? normalizeTourNameDisplay(tourLabel) : '';
 
+    plAttribution.click();
     if (typeof gtag === 'function') {
         gtag('event', 'whatsapp_click', {
             'tour_name': clean || 'general',
@@ -1959,7 +2005,7 @@ function withOrigin(message, button) {
     const lang = getCurrentLang().toUpperCase();
     const path = location.pathname.replace(/^\/(en\/|fr\/)?/, '').replace(/(index)?\.html$|\/$/g, '');
     const page = /^[a-z0-9/-]{1,80}$/.test(path) ? path.replace(/-/g, ' ') : 'Paraíso Laguna';
-    return message + '\n\n[' + lang + ' · ' + page + ' · ' + button + ']';
+    return message + '\n\n[' + lang + ' · ' + page + ' · ' + button + plAttribution.label + ']';
 }
 
 function initReservationLinks() {
@@ -1981,6 +2027,11 @@ function initReservationLinks() {
         const url = new URL(link.href);
         if (!['wa.me','api.whatsapp.com'].includes(url.hostname)) return;
         const message = url.searchParams.get('text');
+        if (!message && plAttribution.label && url.pathname === '/529541611334') {
+            url.searchParams.set('text', withOrigin('Paraíso Laguna', 'contacto'));
+            link.href = url.href;
+            return;
+        }
         if (!message || /\n\n\[(ES|EN|FR) · .*\]$/.test(message)) return;
         const source = detectWhatsAppSource(link);
         url.searchParams.set('text', withOrigin(message, labels[source] || source));
@@ -2157,6 +2208,7 @@ function initApp() {
             const message = currentConfig.buildMessage(name, experience, guests, formattedDate, notes);
             const encodedMessage = encodeURIComponent(withOrigin(message, 'cotizador'));
 
+            plAttribution.click();
             if (typeof gtag === 'function') {
                 gtag('event', 'generate_lead', {
                     'event_category': 'Engagement',
@@ -2193,6 +2245,7 @@ function initApp() {
             const message = currentConfig.buildModalMessage(tour);
             const encodedMessage = encodeURIComponent(withOrigin(message, 'ficha de tour'));
 
+            plAttribution.click();
             if (typeof gtag === 'function') {
                 gtag('event', 'generate_lead', {
                     'event_category': 'Engagement',
@@ -2321,7 +2374,9 @@ function initWhatsAppClickTracking() {
             sourceSection = detectWhatsAppSource(inlineBlogTrigger);
         }
 
-        if (!targetEl || typeof window.gtag !== 'function') return;
+        if (!targetEl) return;
+        plAttribution.click();
+        if (typeof window.gtag !== 'function') return;
 
         window.gtag('event', 'whatsapp_click', {
             'event_category': 'Conversion',
@@ -2329,7 +2384,7 @@ function initWhatsAppClickTracking() {
             'source_section': sourceSection,
             'page_path': window.location.pathname,
             'language': getCurrentLang(),
-            'link_url': directLink ? rawUrl : (rawUrl || window.location.href)
+            'link_url': 'https://wa.me/'
         });
     });
 }
