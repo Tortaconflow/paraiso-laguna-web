@@ -51,11 +51,11 @@
                   "@type": "TouristTrip",
                   "@id": "https://paraisolaguna.com/fr/parc-national-chacahua-tour/#tour",
                   "name": "Excursion Parc National des Lagunes de Chacahua",
-                  "description": "Excursion guidée de 6 heures au Parc National des Lagunes de Chacahua à Oaxaca : transfert climatisé depuis Puerto Escondido, navigation de 2h dans les mangroves et baignade.",
+                  "description": "Excursion guidée au Parc National des Lagunes de Chacahua à Oaxaca : transfert climatisé depuis Puerto Escondido, navigation de 2h dans les mangroves et baignade.",
                   "touristType": "Écotourisme en parc national",
                   "image": "https://paraisolaguna.com/assets/images/tours/chacahua/chacahua-canal-manglar.webp",
                   "provider": {
-                        "@type": "TravelAgency",
+                        "@id": "https://paraisolaguna.com/#organization", "@type": "TravelAgency",
                         "name": "Paraíso Laguna",
                         "url": "https://paraisolaguna.com",
                         "telephone": "+529541611334"
@@ -64,8 +64,7 @@
                         "@type": "Offer",
                         "description": "Devis personnalisé via WhatsApp selon la taille du groupe.",
                         "url": "https://paraisolaguna.com/fr/parc-national-chacahua-tour/#reservar",
-                        "priceCurrency": "MXN",
-                        "availability": "https://schema.org/InStock"
+                        "priceCurrency": "MXN"
                   },
                   "itinerary": {
                         "@type": "ItemList",
@@ -102,7 +101,6 @@
                               }
                         ]
                   },
-                  "duration": "PT6H",
                   "touristDestination": {
                         "@type": "TouristDestination",
                         "name": "Parc National Lagunes de Chacahua",
@@ -128,7 +126,7 @@
                               "name": "Combien de temps dure l'excursion à Chacahua ?",
                               "acceptedAnswer": {
                                     "@type": "Answer",
-                                    "text": "L'excursion complète dure environ 6 heures (trajets aller-retour inclus), avec départ vers 12h30 et retour en soirée après le coucher du soleil."
+                                    "text": "L’itinéraire indicatif va de 12h30 à 19h45, transferts inclus. Confirmez les horaires pour votre date."
                               }
                         },
                         {
@@ -256,7 +254,7 @@
                     <h1>Parc National de Chacahua depuis Puerto Escondido : Lagunes &amp; Mangroves</h1>
                     <p class="tour-hero-lead">Pénétrez dans les tunnels végétaux du <strong>Parc National des Lagunes de Chacahua</strong>, l'une des réserves côtières les plus intactes du Mexique. Naviguez parmi les oiseaux migrateurs et les iguanes sauvages avant de profiter d'une baie préservée face au Pacifique.</p>
                     <div class="tour-hero-facts">
-                    <div><strong>🕒 Durée</strong><span>6 Heures</span></div>
+                    <div><strong>🕒 Durée</strong><span>À confirmer</span></div>
                     <div><strong>☀️ Horaires</strong><span>12h30 — Après-midi</span></div>
                     <div><strong>📍 Départ</strong><span>Puerto Escondido</span></div>
                     </div>
@@ -351,7 +349,7 @@
                 <div style="display: flex; flex-direction: column; gap: 1.5rem;">
                     <details style="background: var(--bg-surface); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; cursor: pointer;">
                         <summary style="font-weight: 600; color: var(--text-primary); font-size: 1.05rem;">Combien de temps dure l'excursion à Chacahua ?</summary>
-                        <p style="margin-top: 1rem; color: var(--text-secondary); line-height: 1.7;">L'excursion complète dure environ 6 heures (trajets aller-retour inclus), avec départ vers 12h30 et retour en soirée après le coucher du soleil.</p>
+                        <p style="margin-top: 1rem; color: var(--text-secondary); line-height: 1.7;">L’itinéraire indicatif va de 12h30 à 19h45, transferts inclus. Confirmez les horaires pour votre date.</p>
                     </details>
                     <details style="background: var(--bg-surface); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; cursor: pointer;">
                         <summary style="font-weight: 600; color: var(--text-primary); font-size: 1.05rem;">Peut-on se baigner en sécurité dans la lagune ?</summary>
@@ -391,6 +389,7 @@
 
             <!-- Bottom CTA -->
             <footer class="post-footer-cta" style="margin-top: 4rem;">
+                <p><strong>Paraíso Laguna · Puerto Escondido, Oaxaca</strong><br>Contact direct · WhatsApp +52 954 161 1334</p>
                 <h3>Prêt à explorer le Parc National de Chacahua ? 🏝️</h3>
                 <p>Écrivez-nous sur WhatsApp pour réserver vos places sur le bateau et coordonner la prise en charge à votre hôtel.</p>
                 <a href="https://wa.me/529541611334?text=Bonjour%20Para%C3%ADso%20Laguna%20%21%20%F0%9F%8F%9D%EF%B8%8F%20Je%20souhaite%20r%C3%A9server%20le%20tour%20au%20Parc%20de%20Chacahua%20cette%20semaine.%20Quelles%20dates%20sont%20disponibles%20%3F" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background: linear-gradient(135deg, #25D366, #128C7E); box-shadow: 0 0 25px rgba(37, 211, 102, 0.25);">
@@ -523,7 +522,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="/app.js?v=2.9.0"></script>
+    <script src="/app.js?v=2.9.0-geo3"></script>
 
     <!-- CTA persistente en movil: antes esta pagina no ofrecia ningun
          punto de contacto durante la mayor parte del scroll. -->
